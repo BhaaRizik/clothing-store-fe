@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { updateCartItem } from '../api/cartApi'
-import { applyCartResponse, syncCartAfterError } from './cartCache'
+import { applyCartResponse, inOperationLanguage, syncCartAfterError } from './cartCache'
 
 type UpdateCartItemVariables = {
   variantId: string
@@ -12,8 +12,9 @@ type UpdateCartItemVariables = {
 export function useUpdateCartItem(cartId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ variantId, quantity }: UpdateCartItemVariables) => updateCartItem(cartId, variantId, { quantity }),
-    onSuccess: (cart) => applyCartResponse(queryClient, cart),
+    mutationFn: ({ variantId, quantity }: UpdateCartItemVariables) =>
+      inOperationLanguage((language) => updateCartItem(cartId, variantId, { quantity }, language)),
+    onSuccess: (result) => applyCartResponse(queryClient, result),
     onError: (error) => syncCartAfterError(queryClient, error, cartId),
   })
 }

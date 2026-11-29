@@ -12,7 +12,7 @@ export function makeCartItem(overrides: Partial<CartItem> = {}): CartItem {
     productName: 'Linen Shirt',
     image: { url: 'https://cdn.example.com/linen.jpg', alt: 'Linen shirt, front' },
     size: 'M',
-    color: { name: 'Navy', hexCode: '#1f2a44' },
+    color: { code: 'navy', name: 'Navy', hexCode: '#1f2a44' },
     quantity: 2,
     unitPrice: ils('149.90'),
     originalPrice: null,

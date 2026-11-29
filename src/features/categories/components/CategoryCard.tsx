@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import styled from 'styled-components'
 import { ImageWithFallback } from '@/shared/components/ImageWithFallback'
@@ -23,6 +24,7 @@ const Card = styled.article`
 
 const Name = styled.h2`
   font-size: ${({ theme }) => theme.fontSizes.lg};
+  overflow-wrap: anywhere;
 `
 
 /** Stretched link: the whole card is clickable while the link's accessible name stays the category name. */
@@ -47,6 +49,7 @@ const CardLink = styled(Link)`
 `
 
 const Description = styled.p`
+  overflow-wrap: anywhere;
   font-size: ${({ theme }) => theme.fontSizes.sm};
   color: ${({ theme }) => theme.colors.textMuted};
 `
@@ -58,18 +61,21 @@ type CategoryCardProps = {
 }
 
 export function CategoryCard({ category, titleAs = 'h2' }: CategoryCardProps) {
+  const { t } = useTranslation('common')
   return (
     <Card>
       <ImageWithFallback
         src={category.imageUrl}
         alt={category.name}
-        fallbackLabel={`No image available for ${category.name}`}
+        fallbackLabel={t('image.unavailableFor', { name: category.name })}
         aspectRatio="4 / 3"
       />
       <Name as={titleAs}>
-        <CardLink to={`/categories/${encodeURIComponent(category.slug)}`}>{category.name}</CardLink>
+        <CardLink to={`/categories/${encodeURIComponent(category.slug)}`}>
+          <bdi>{category.name}</bdi>
+        </CardLink>
       </Name>
-      {category.description && <Description>{category.description}</Description>}
+      {category.description && <Description dir="auto">{category.description}</Description>}
     </Card>
   )
 }

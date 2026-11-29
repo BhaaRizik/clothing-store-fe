@@ -1,14 +1,14 @@
 import type { RouteObject } from 'react-router'
-import { LoadingState } from '@/shared/components/LoadingState'
 import { RootLayout } from '../layouts/RootLayout'
 import { NotFoundPage } from '../pages/NotFoundPage'
+import { PageLoading } from '../pages/PageLoading'
 import { RouteErrorPage } from '../pages/RouteErrorPage'
 
 export const routes: RouteObject[] = [
   {
     path: '/',
     Component: RootLayout,
-    hydrateFallbackElement: <LoadingState label="Loading page" />,
+    hydrateFallbackElement: <PageLoading />,
     children: [
       {
         // Pathless boundary keeps the header/footer visible when a page fails.

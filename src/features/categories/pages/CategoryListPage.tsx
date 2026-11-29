@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { ErrorState } from '@/shared/components/ErrorState'
 import { LoadingState } from '@/shared/components/LoadingState'
@@ -21,23 +22,24 @@ const Intro = styled.p`
 `
 
 function CategoryListContent() {
+  const { t } = useTranslation('categories')
   const { data: categories, error, isError, isRefetchError, refetch } = useCategories()
 
   // Error state only when nothing was loaded; a failed background refetch keeps the content.
   if (!categories) {
     if (isError) {
-      return <ErrorState title="We couldn't load the categories" error={error} onRetry={() => void refetch()} />
+      return <ErrorState title={t('error')} error={error} onRetry={() => void refetch()} />
     }
-    return <LoadingState label="Loading categories" />
+    return <LoadingState label={t('loading')} />
   }
 
   if (categories.length === 0) {
     return (
       <StateMessage
         role="status"
-        title="No categories yet"
-        description="We're getting the collection ready. Please check back soon."
-        actions={<ButtonLink to="/">Back to home</ButtonLink>}
+        title={t('emptyTitle')}
+        description={t('emptyDescription')}
+        actions={<ButtonLink to="/">{t('backHome')}</ButtonLink>}
       />
     )
   }
@@ -57,12 +59,14 @@ function CategoryListContent() {
 }
 
 export function CategoryListPage() {
+  const { t } = useTranslation('categories')
+  const { t: tCommon } = useTranslation('common')
   return (
     <>
-      <title>Categories | Clothing Store</title>
+      <title>{tCommon('meta.pageTitle', { page: t('pageTitle') })}</title>
       <Header>
-        <PageTitle>Shop by category</PageTitle>
-        <Intro>Choose a category to see its products.</Intro>
+        <PageTitle>{t('title')}</PageTitle>
+        <Intro>{t('intro')}</Intro>
       </Header>
       <CategoryListContent />
     </>

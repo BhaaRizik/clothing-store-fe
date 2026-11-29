@@ -1,0 +1,22 @@
+{
+  "title": "Welcome to <brand>$t(common:brand.name)</brand>",
+  "lead": "Discover clothing and accessories for every occasion.",
+  "promotions": {
+    "heading": "Promotions"
+  },
+  "categories": {
+    "heading": "Shop by category",
+    "error": "We couldn't load the categories",
+    "loading": "Loading categories",
+    "emptyTitle": "No categories yet",
+    "emptyDescription": "We're getting the collection ready. Please check back soon."
+  },
+  "featured": {
+    "heading": "Featured products",
+    "error": "We couldn't load the featured products",
+    "loading": "Loading featured products",
+    "emptyTitle": "No featured products right now",
+    "emptyDescription": "Explore our categories to find something you like.",
+    "viewAllCategories": "View all categories"
+  }
+}

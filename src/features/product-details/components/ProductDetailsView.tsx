@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import styled from 'styled-components'
 import { Price } from '@/shared/components/Price'
@@ -24,6 +25,11 @@ const Info = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.space.md};
+  min-width: 0;
+`
+
+const Name = styled(PageTitle)`
+  overflow-wrap: anywhere;
 `
 
 const BackLink = styled(Link)`
@@ -64,6 +70,7 @@ const Unavailable = styled.p`
 const Description = styled.p`
   white-space: pre-line;
   max-width: 65ch;
+  overflow-wrap: anywhere;
 `
 
 type ProductDetailsViewProps = {
@@ -75,6 +82,7 @@ type ProductDetailsViewProps = {
  * Mount with `key={product.id}` so the selection resets for another product.
  */
 export function ProductDetailsView({ product }: ProductDetailsViewProps) {
+  const { t } = useTranslation('productDetails')
   const selection = useVariantSelection(product.variants)
   const { selectedColor } = selection
   const images = imagesForColor(product.images, selectedColor)
@@ -86,13 +94,24 @@ export function ProductDetailsView({ product }: ProductDetailsViewProps) {
       <ProductGallery key={selectedColor ?? ''} images={images} productName={product.name} />
       <Info>
         <BackLink to={`/categories/${encodeURIComponent(product.category.slug)}`}>
-          Back to {product.category.name}
+          <Trans
+            t={t}
+            i18nKey="backTo"
+            values={{ category: product.category.name }}
+            components={{ name: <bdi /> }}
+          />
         </BackLink>
-        {product.brand && <Brand>{product.brand}</Brand>}
-        <PageTitle>{product.name}</PageTitle>
+        {product.brand && (
+          <Brand>
+            <bdi>{product.brand}</bdi>
+          </Brand>
+        )}
+        <Name>
+          <bdi>{product.name}</bdi>
+        </Name>
         <PriceRow>
           <Price price={product.price} salePrice={product.salePrice} size="lg" />
-          {soldOut && <StockBadge>Out of stock</StockBadge>}
+          {soldOut && <StockBadge>{t('outOfStock')}</StockBadge>}
         </PriceRow>
         {product.variants.length > 0 ? (
           <>
@@ -100,9 +119,9 @@ export function ProductDetailsView({ product }: ProductDetailsViewProps) {
             <AddToCartPanel selection={selection} />
           </>
         ) : (
-          <Unavailable>Currently unavailable</Unavailable>
+          <Unavailable>{t('currentlyUnavailable')}</Unavailable>
         )}
-        {product.description?.trim() && <Description>{product.description}</Description>}
+        {product.description?.trim() && <Description dir="auto">{product.description}</Description>}
       </Info>
     </Layout>
   )

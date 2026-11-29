@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { resolveAssetUrl } from '@/shared/api/assetUrl'
 
@@ -44,12 +45,13 @@ type ImageWithFallbackProps = {
 export function ImageWithFallback({
   src,
   alt,
-  fallbackLabel = 'No image available',
+  fallbackLabel,
   aspectRatio = '3 / 4',
   loading = 'lazy',
   className,
 }: ImageWithFallbackProps) {
   // Tracking the failed URL (instead of a boolean) resets the fallback automatically when `src` changes.
+  const { t } = useTranslation('common')
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const resolvedSrc = resolveAssetUrl(src)
   const showFallback = !resolvedSrc || failedSrc === resolvedSrc
@@ -57,8 +59,8 @@ export function ImageWithFallback({
   return (
     <Frame $aspectRatio={aspectRatio} className={className}>
       {showFallback ? (
-        <Placeholder role="img" aria-label={fallbackLabel}>
-          <span aria-hidden="true">No image</span>
+        <Placeholder role="img" aria-label={fallbackLabel ?? t('image.unavailable')}>
+          <span aria-hidden="true">{t('image.placeholder')}</span>
         </Placeholder>
       ) : (
         <Img src={resolvedSrc} alt={alt} loading={loading} decoding="async" onError={() => setFailedSrc(resolvedSrc)} />

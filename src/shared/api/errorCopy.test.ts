@@ -1,7 +1,10 @@
 import { AxiosError } from 'axios'
 import { describe, expect, it } from 'vitest'
 import { ApiError } from './apiError'
-import { describeError, errorKind, isOutcomeUnknown } from './errorCopy'
+import { i18n } from '../i18n/i18n'
+import { describeError as translatedDescribeError, errorKind, isOutcomeUnknown } from './errorCopy'
+
+const describeError = (error: unknown) => translatedDescribeError(error, i18n.getFixedT('en', 'common'))
 
 const apiError = (status: number, code: string) => new ApiError({ status, code, message: code })
 

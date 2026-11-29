@@ -1,12 +1,14 @@
 import type { ImageRef } from '@/shared/types/image'
 import type { Money } from '@/shared/types/money'
 
-/** A product-details image; `color` null = applies to every color, otherwise equals a variant `color.name`. */
+/** A product-details image; `color` null = applies to every color, otherwise equals a variant `color.code`. */
 export type ProductImage = ImageRef & {
   color: string | null
 }
 
+/** `code` is stable across languages (e.g. `light-blue`); `name` is in the requested language. */
 export type ProductColor = {
+  code: string
   name: string
   hexCode: string | null
 }

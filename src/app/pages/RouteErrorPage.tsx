@@ -1,19 +1,21 @@
+import { useTranslation } from 'react-i18next'
 import { StateMessage } from '@/shared/components/StateMessage'
 import { Button, ButtonLink } from '@/shared/components/ui/Button'
 
 /** Route error boundary: unexpected render/loader errors (e.g. a failed lazy chunk). */
 export function RouteErrorPage() {
+  const { t } = useTranslation('common')
   return (
     <StateMessage
       role="alert"
       titleAs="h1"
-      title="Something went wrong"
-      description="An unexpected error occurred while showing this page."
+      title={t('routeError.title')}
+      description={t('routeError.description')}
       actions={
         <>
-          <Button onClick={() => window.location.reload()}>Reload page</Button>
+          <Button onClick={() => window.location.reload()}>{t('actions.reloadPage')}</Button>
           <ButtonLink to="/categories" variant="secondary">
-            Browse categories
+            {t('actions.browseCategories')}
           </ButtonLink>
         </>
       }

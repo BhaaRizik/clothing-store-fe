@@ -1,7 +1,8 @@
+import { useTranslation } from 'react-i18next'
 import styled, { css } from 'styled-components'
 import type { VariantDimension, VariantSelection } from '../hooks/useVariantSelection'
 import type { ProductVariant } from '../types/productDetails'
-import { missingSelectionMessage } from '../utils/missingSelectionMessage'
+import { missingSelectionKey, type MissingSelectionKey } from '../utils/missingSelectionKey'
 import { VariantSelector } from './VariantSelector'
 
 const Section = styled.section`
@@ -33,11 +34,13 @@ const Status = styled.p<{ $tone: Tone }>`
     `}
 `
 
-function statusFor(missing: VariantDimension[], variant: ProductVariant | null): { tone: Tone; message: string } {
-  const missingMessage = missingSelectionMessage(missing)
-  if (missingMessage) return { tone: 'hint', message: missingMessage }
-  if (variant?.available) return { tone: 'inStock', message: 'In stock' }
-  return { tone: 'outOfStock', message: variant ? 'Out of stock' : 'Currently unavailable' }
+type StatusKey = MissingSelectionKey | 'inStock' | 'outOfStock' | 'currentlyUnavailable'
+
+function statusFor(missing: VariantDimension[], variant: ProductVariant | null): { tone: Tone; messageKey: StatusKey } {
+  const missingKey = missingSelectionKey(missing)
+  if (missingKey) return { tone: 'hint', messageKey: missingKey }
+  if (variant?.available) return { tone: 'inStock', messageKey: 'inStock' }
+  return { tone: 'outOfStock', messageKey: variant ? 'outOfStock' : 'currentlyUnavailable' }
 }
 
 const ICONS: Partial<Record<Tone, string>> = { inStock: '✓', outOfStock: '✕' }
@@ -49,11 +52,12 @@ type ProductVariantOptionsProps = {
 
 /** Variant selector plus the live availability status for the exact combination. */
 export function ProductVariantOptions({ selection }: ProductVariantOptionsProps) {
-  const { tone, message } = statusFor(selection.missingSelections, selection.selectedVariant)
+  const { t } = useTranslation('productDetails')
+  const { tone, messageKey } = statusFor(selection.missingSelections, selection.selectedVariant)
   const icon = ICONS[tone]
 
   return (
-    <Section aria-label="Product options">
+    <Section aria-label={t('options.label')}>
       <VariantSelector
         colors={selection.colors}
         sizes={selection.sizes}
@@ -64,7 +68,7 @@ export function ProductVariantOptions({ selection }: ProductVariantOptionsProps)
       />
       <Status $tone={tone} role="status" aria-live="polite">
         {icon && <span aria-hidden="true">{icon}</span>}
-        {message}
+        {t(messageKey)}
       </Status>
     </Section>
   )

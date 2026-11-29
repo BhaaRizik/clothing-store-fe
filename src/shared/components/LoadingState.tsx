@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import styled, { keyframes } from 'styled-components'
 import { VisuallyHidden } from './ui/VisuallyHidden'
 
@@ -24,11 +25,12 @@ type LoadingStateProps = {
   label?: string
 }
 
-export function LoadingState({ label = 'Loading' }: LoadingStateProps) {
+export function LoadingState({ label }: LoadingStateProps) {
+  const { t } = useTranslation('common')
   return (
     <Wrapper role="status">
       <Spinner aria-hidden="true" />
-      <VisuallyHidden>{label}</VisuallyHidden>
+      <VisuallyHidden>{label ?? t('state.loading')}</VisuallyHidden>
     </Wrapper>
   )
 }

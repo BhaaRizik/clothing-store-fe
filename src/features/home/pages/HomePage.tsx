@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { PageTitle } from '@/shared/components/ui/PageTitle'
 import { media } from '@/shared/theme/theme'
@@ -21,6 +22,11 @@ const Intro = styled.header`
   gap: ${({ theme }) => theme.space.xs};
 `
 
+/** The store name stays on one line and keeps its own direction inside Hebrew/Arabic text. */
+const StoreName = styled.bdi`
+  white-space: nowrap;
+`
+
 const Lead = styled.p`
   max-width: 50ch;
   font-size: ${({ theme }) => theme.fontSizes.lg};
@@ -29,12 +35,16 @@ const Lead = styled.p`
 
 /** Storefront homepage. Each section loads independently, so one failing request never hides the others. */
 export function HomePage() {
+  const { t } = useTranslation('home')
+  const { t: tCommon } = useTranslation('common')
   return (
     <Page>
-      <title>Clothing Store</title>
+      <title>{tCommon('brand.name')}</title>
       <Intro>
-        <PageTitle>Welcome to Clothing Store</PageTitle>
-        <Lead>Discover clothing and accessories for every occasion.</Lead>
+        <PageTitle>
+          <Trans t={t} i18nKey="title" components={{ brand: <StoreName /> }} />
+        </PageTitle>
+        <Lead>{t('lead')}</Lead>
       </Intro>
       <PromotionBanners />
       <CategoryHighlights />

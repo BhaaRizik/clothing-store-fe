@@ -1,6 +1,7 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { CART_ID, cartError, makeCart, makeCartItem } from '@/test/cart'
+import { i18n } from '@/shared/i18n/i18n'
 import { countH1, deferred, ils, notFound, serverError } from '@/test/fixtures'
 import { renderRoute } from '@/test/renderRoute'
 import { getCart, removeCartItem, updateCartItem } from '../api/cartApi'
@@ -103,6 +104,25 @@ describe('CartPage', () => {
     expect(getCart).toHaveBeenCalledTimes(1)
   })
 
+  it('shows the product and color names in the language the cart was requested in, direction-isolated', async () => {
+    await act(() => i18n.changeLanguage('ar'))
+    const localized = makeCartItem({
+      productName: 'قميص كتان',
+      image: { url: 'https://cdn.example.com/linen.jpg', alt: 'قميص كتان، من الأمام' },
+      color: { code: 'light-blue', name: 'أزرق فاتح', hexCode: '#add8e6' },
+    })
+    renderCart(cartWith([localized]))
+    await screen.findByRole('list', { name: 'منتجات السلة' })
+
+    const row = line('قميص كتان')
+    expect(row.getByRole('link', { name: 'قميص كتان' })).toHaveAttribute('href', '/products/linen-shirt')
+    expect(row.getByRole('img', { name: 'قميص كتان، من الأمام' })).toBeInTheDocument()
+    const color = row.getByText('اللون:').nextElementSibling
+    expect(color).toHaveTextContent('أزرق فاتح')
+    expect(color).toHaveAttribute('dir', 'auto')
+    expect(row.queryByText('light-blue')).not.toBeInTheDocument()
+  })
+
   it('lists the lines with options, prices and line totals, and the API subtotal', async () => {
     renderCart()
 
@@ -201,14 +221,14 @@ describe('CartPage', () => {
 
     await user.click(line('Linen Shirt').getByRole('button', { name: 'Increase quantity' }))
 
-    expect(updateCartItem).toHaveBeenCalledWith(CART_ID, 'v1', { quantity: 3 })
+    expect(updateCartItem).toHaveBeenCalledWith(CART_ID, 'v1', { quantity: 3 }, 'en')
     await waitFor(() => expect(line('Linen Shirt').getByRole('group', { name: /Quantity/ })).toHaveTextContent('3'))
     expect(line('Linen Shirt').getByText(/^Total:/)).toHaveTextContent('₪449.70')
     expect(summary().getByText('Subtotal').nextElementSibling).toHaveTextContent('₪648.70')
 
     vi.mocked(updateCartItem).mockResolvedValueOnce(cartWith())
     await user.click(line('Linen Shirt').getByRole('button', { name: 'Decrease quantity' }))
-    expect(updateCartItem).toHaveBeenLastCalledWith(CART_ID, 'v1', { quantity: 2 })
+    expect(updateCartItem).toHaveBeenLastCalledWith(CART_ID, 'v1', { quantity: 2 }, 'en')
   })
 
   it('disables decrease at 1 and increase at the cart maximum', async () => {
@@ -239,12 +259,12 @@ describe('CartPage', () => {
       .mockResolvedValueOnce(makeCart())
 
     await user.click(await screen.getByRole('button', { name: 'Remove Linen Shirt' }))
-    expect(removeCartItem).toHaveBeenCalledWith(CART_ID, 'v1')
+    expect(removeCartItem).toHaveBeenCalledWith(CART_ID, 'v1', 'en')
     await waitFor(() => expect(screen.queryByRole('heading', { name: 'Linen Shirt' })).not.toBeInTheDocument())
     expect(screen.getByRole('heading', { level: 1, name: 'Your cart' })).toHaveFocus()
 
     await user.click(screen.getByRole('button', { name: 'Remove Slim Jeans' }))
-    expect(removeCartItem).toHaveBeenLastCalledWith(CART_ID, 'v2')
+    expect(removeCartItem).toHaveBeenLastCalledWith(CART_ID, 'v2', 'en')
     expect(await screen.findByRole('heading', { name: 'Your cart is empty' })).toBeInTheDocument()
   })
 
@@ -297,7 +317,7 @@ describe('CartPage', () => {
 
     await user.click(line('Linen Shirt').getByRole('button', { name: 'Remove Linen Shirt' }))
 
-    expect(removeCartItem).toHaveBeenCalledWith(CART_ID, 'v1')
+    expect(removeCartItem).toHaveBeenCalledWith(CART_ID, 'v1', 'en')
     expect(await line('Linen Shirt').findByRole('alert')).toHaveTextContent(message)
     await waitFor(() => expect(getCart).toHaveBeenCalledTimes(2))
     expect(readCartId()).toBe(CART_ID)

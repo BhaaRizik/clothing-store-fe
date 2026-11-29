@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
+import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 
 const Group = styled.div`
   display: inline-flex;
@@ -48,7 +50,7 @@ type QuantityStepperProps = {
   /** Maximum quantity when known (e.g. the cart's `maxItemQuantity`). */
   max?: number | null
   disabled?: boolean
-  /** Accessible name of the group, e.g. "Quantity" or "Quantity for Linen Shirt". */
+  /** Accessible name of the group, e.g. "Quantity for Linen Shirt" (default: "Quantity"). */
   label?: string
   /** Id of a visible label for the group (takes precedence over `label`). */
   labelledBy?: string
@@ -60,24 +62,26 @@ const MIN_QUANTITY = 1
  * − / value / + quantity control. The minimum is 1: decreasing never removes an item.
  * Unavailable steps use `aria-disabled` (not `disabled`) so keyboard focus stays on the button.
  */
-export function QuantityStepper({ value, onChange, max, disabled = false, label = 'Quantity', labelledBy }: QuantityStepperProps) {
+export function QuantityStepper({ value, onChange, max, disabled = false, label, labelledBy }: QuantityStepperProps) {
+  const { t } = useTranslation('cart')
+  const { formatNumber } = useLocaleFormat()
   const canDecrease = !disabled && value > MIN_QUANTITY
   const canIncrease = !disabled && (max == null || value < max)
 
   return (
-    <Group role="group" aria-label={labelledBy ? undefined : label} aria-labelledby={labelledBy}>
+    <Group role="group" aria-label={labelledBy ? undefined : (label ?? t('stepper.label'))} aria-labelledby={labelledBy}>
       <StepButton
         type="button"
-        aria-label="Decrease quantity"
+        aria-label={t('stepper.decrease')}
         aria-disabled={!canDecrease}
         onClick={() => canDecrease && onChange(value - 1)}
       >
         <span aria-hidden="true">−</span>
       </StepButton>
-      <Value aria-live="polite">{value}</Value>
+      <Value aria-live="polite">{formatNumber(value)}</Value>
       <StepButton
         type="button"
-        aria-label="Increase quantity"
+        aria-label={t('stepper.increase')}
         aria-disabled={!canIncrease}
         onClick={() => canIncrease && onChange(value + 1)}
       >

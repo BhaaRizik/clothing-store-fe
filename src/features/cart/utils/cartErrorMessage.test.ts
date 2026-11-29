@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/shared/api/apiError'
 import { cartError } from '@/test/cart'
-import { cartErrorMessage, GENERIC_CART_ERROR } from './cartErrorMessage'
+import { i18n } from '@/shared/i18n/i18n'
+import { cartErrorMessage as translatedCartErrorMessage } from './cartErrorMessage'
+
+const GENERIC_CART_ERROR = 'Something went wrong. Please try again.'
+
+const translators = { cart: i18n.getFixedT('en', 'cart'), common: i18n.getFixedT('en', 'common') }
+const cartErrorMessage = (error: unknown, fallbackMaxQuantity?: number | null) =>
+  translatedCartErrorMessage(error, translators, fallbackMaxQuantity)
 
 describe('cartErrorMessage', () => {
   it.each([

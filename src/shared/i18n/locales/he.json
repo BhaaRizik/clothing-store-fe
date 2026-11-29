@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "Clothing Store"
+  },
+  "meta": {
+    "pageTitle": "{{page}} | $t(brand.name)"
+  },
+  "layout": {
+    "skipToContent": "דילוג לתוכן",
+    "mainNavigation": "ראשי",
+    "categories": "קטגוריות",
+    "copyright": "© {{year}} $t(brand.name)"
+  },
+  "languageSwitcher": {
+    "label": "שפה"
+  },
+  "actions": {
+    "tryAgain": "ניסיון נוסף",
+    "browseCategories": "לכל הקטגוריות",
+    "goHome": "לדף הבית",
+    "reloadPage": "טעינת הדף מחדש"
+  },
+  "state": {
+    "loading": "טוען",
+    "loadingPage": "טוען את הדף",
+    "refreshFailed": "לא הצלחנו לרענן את הדף. מוצג המידע האחרון שנטען."
+  },
+  "errors": {
+    "network": {
+      "title": "אין חיבור לשרת",
+      "description": "אין חיבור לשרת. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב."
+    },
+    "timeout": {
+      "title": "השרת מגיב לאט מדי",
+      "description": "השרת לא הגיב בזמן. נא לנסות שוב."
+    },
+    "server": {
+      "title": "משהו השתבש אצלנו",
+      "description": "יש תקלה אצלנו. נא לנסות שוב מאוחר יותר."
+    },
+    "other": {
+      "title": "משהו השתבש",
+      "description": "קרתה תקלה לא צפויה. נא לנסות שוב."
+    }
+  },
+  "price": {
+    "unavailable": "המחיר אינו זמין",
+    "sale": "מחיר מבצע:",
+    "original": "מחיר מקורי:"
+  },
+  "image": {
+    "placeholder": "אין תמונה",
+    "unavailable": "אין תמונה זמינה",
+    "unavailableFor": "אין תמונה זמינה עבור {{name}}"
+  },
+  "notFound": {
+    "pageTitle": "הדף לא נמצא",
+    "title": "הדף לא נמצא",
+    "description": "הדף שחיפשת לא קיים."
+  },
+  "routeError": {
+    "title": "משהו השתבש",
+    "description": "אירעה שגיאה לא צפויה בהצגת הדף."
+  }
+}

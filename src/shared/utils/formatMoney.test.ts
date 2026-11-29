@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Money } from '@/shared/types/money'
-import { formatMoney } from './formatMoney'
+import { formatMoney, formatNumber } from './formatMoney'
 
 /** Simulates malformed network data that does not match the static type. */
 const unsafe = (value: unknown) => value as Money
@@ -51,5 +51,40 @@ describe('formatMoney', () => {
     const result = formatMoney(unsafe({ amount, currency: 'ILS' }))
     expect(result).toBe('Price unavailable')
     expect(result).not.toMatch(/null|undefined|NaN/)
+  })
+
+  describe('per UI language (currency always from the API)', () => {
+    const ARABIC_INDIC_DIGITS = /[\u0660-\u0669\u06f0-\u06f9]/
+    const money = { amount: '1234.5', currency: 'ILS' }
+
+    it('formats Hebrew with he-IL', () => {
+      expect(formatMoney(money, 'he')).toBe(new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS' }).format(1234.5))
+      expect(formatMoney(money, 'he')).toContain('1,234.50')
+    })
+
+    it('formats English with en-IL', () => {
+      expect(formatMoney(money, 'en')).toBe('₪1,234.50')
+    })
+
+    it('formats Arabic with Western digits', () => {
+      const formatted = formatMoney(money, 'ar')
+      expect(formatted).toContain('1,234.50')
+      expect(formatted).toContain('₪')
+      expect(formatted).not.toMatch(ARABIC_INDIC_DIGITS)
+    })
+
+    it('keeps a non-ILS currency from the API', () => {
+      expect(formatMoney({ amount: '10', currency: 'USD' }, 'he')).toContain('$')
+    })
+
+    it('shows the translated text for a missing price', () => {
+      expect(formatMoney(null, 'he', 'המחיר אינו זמין')).toBe('המחיר אינו זמין')
+    })
+
+    it('formats counts with the language locale', () => {
+      expect(formatNumber(1200, 'ar')).toBe('1,200')
+      expect(formatNumber(1200, 'he')).toBe('1,200')
+      expect(formatNumber(1200, 'en')).toBe('1,200')
+    })
   })
 })

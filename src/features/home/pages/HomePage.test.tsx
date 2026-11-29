@@ -232,7 +232,7 @@ describe('HomePage', () => {
     const products = section('Featured products')
     expect(await within(products).findByRole('link', { name: 'Product 8' })).toBeInTheDocument()
     expect(within(products).getAllByRole('listitem')).toHaveLength(8)
-    expect(getProducts).toHaveBeenCalledWith(expect.objectContaining({ featured: true, size: 8, sort: 'newest' }))
+    expect(getProducts).toHaveBeenCalledWith(expect.objectContaining({ featured: true, size: 8, sort: 'newest' }), 'en')
     expect(within(products).getByRole('link', { name: 'View all categories' })).toHaveAttribute('href', '/categories')
   })
 

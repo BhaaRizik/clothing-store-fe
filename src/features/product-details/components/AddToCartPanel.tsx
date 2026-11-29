@@ -1,11 +1,12 @@
 import { useId, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import styled from 'styled-components'
-import { cartErrorMessage, QuantityStepper, useAddToCart, useCart } from '@/features/cart'
+import { QuantityStepper, useAddToCart, useCart, useCartErrorMessage } from '@/features/cart'
 import { Button } from '@/shared/components/ui/Button'
 import { media } from '@/shared/theme/theme'
 import type { VariantSelection } from '../hooks/useVariantSelection'
-import { missingSelectionMessage } from '../utils/missingSelectionMessage'
+import { missingSelectionKey } from '../utils/missingSelectionKey'
 
 const Section = styled.div`
   display: flex;
@@ -59,6 +60,8 @@ type AddToCartPanelProps = {
  */
 export function AddToCartPanel({ selection }: AddToCartPanelProps) {
   const labelId = useId()
+  const { t } = useTranslation('productDetails')
+  const errorMessage = useCartErrorMessage()
   const { cart } = useCart()
   const addToCart = useAddToCart()
   const [quantity, setQuantity] = useState(1)
@@ -67,7 +70,8 @@ export function AddToCartPanel({ selection }: AddToCartPanelProps) {
   const maxQuantity = cart?.maxItemQuantity ?? null
   const shownQuantity = maxQuantity !== null ? Math.min(quantity, maxQuantity) : quantity
   const variant = selection.selectedVariant
-  const missingMessage = missingSelectionMessage(selection.missingSelections)
+  const missingKey = missingSelectionKey(selection.missingSelections)
+  const missingMessage = missingKey ? t(missingKey) : null
   const unavailable = missingMessage === null && !variant?.available
   // Feedback belongs to the variant it was sent for; it disappears when another variant is selected.
   const forSelectedVariant = variant !== null && addToCart.variables?.variantId === variant.id
@@ -84,7 +88,7 @@ export function AddToCartPanel({ selection }: AddToCartPanelProps) {
 
   return (
     <Section>
-      <QuantityLabel id={labelId}>Quantity</QuantityLabel>
+      <QuantityLabel id={labelId}>{t('addToCart.quantity')}</QuantityLabel>
       <Row>
         <QuantityStepper
           value={shownQuantity}
@@ -96,19 +100,19 @@ export function AddToCartPanel({ selection }: AddToCartPanelProps) {
           }}
         />
         <AddButton disabled={unavailable} aria-disabled={addToCart.isPending} aria-busy={addToCart.isPending} onClick={handleAdd}>
-          Add to cart
+          {t('addToCart.add')}
         </AddButton>
       </Row>
       {showMissing && missingMessage && <Alert role="alert">{missingMessage}</Alert>}
       {addToCart.isError && forSelectedVariant && (
-        <Alert role="alert">{cartErrorMessage(addToCart.error, maxQuantity)}</Alert>
+        <Alert role="alert">{errorMessage(addToCart.error, maxQuantity)}</Alert>
       )}
       <Feedback role="status">
-        {addToCart.isPending && 'Adding to cart…'}
+        {addToCart.isPending && t('addToCart.adding')}
         {addToCart.isSuccess && forSelectedVariant && (
           <>
-            <span>Added to cart</span>
-            <Link to="/cart">View cart</Link>
+            <span>{t('addToCart.added')}</span>
+            <Link to="/cart">{t('addToCart.viewCart')}</Link>
           </>
         )}
       </Feedback>

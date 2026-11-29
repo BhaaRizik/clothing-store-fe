@@ -1,0 +1,25 @@
+{
+  "backToCategories": "כל הקטגוריות",
+  "categoryError": "לא הצלחנו לטעון את הקטגוריה",
+  "loadingCategory": "טוען קטגוריה",
+  "notFound": {
+    "pageTitle": "הקטגוריה לא נמצאה",
+    "title": "הקטגוריה לא נמצאה",
+    "description": "הקטגוריה הזו לא קיימת או שאינה זמינה עוד.",
+    "browseAll": "לכל הקטגוריות"
+  },
+  "products": {
+    "heading": "מוצרים",
+    "error": "לא הצלחנו לטעון את המוצרים",
+    "loading": "טוען מוצרים",
+    "resultCount_one": "מוצג {{shown, number}} מתוך מוצר אחד",
+    "resultCount_two": "מוצגים {{shown, number}} מתוך {{count, number}} מוצרים",
+    "resultCount_other": "מוצגים {{shown, number}} מתוך {{count, number}} מוצרים",
+    "emptyTitle": "אין עדיין מוצרים בקטגוריה הזו",
+    "emptyDescription": "פריטים חדשים מתווספים כל הזמן. בינתיים אפשר לעיין בקטגוריות אחרות.",
+    "browseOther": "לקטגוריות אחרות",
+    "loadMore": "הצגת עוד",
+    "loadingMore": "טוען…",
+    "loadMoreError": "לא הצלחנו לטעון מוצרים נוספים. {{reason}}"
+  }
+}

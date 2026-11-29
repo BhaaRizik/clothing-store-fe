@@ -1,6 +1,8 @@
-import { AxiosError, AxiosHeaders, type AxiosAdapter, type AxiosResponse } from 'axios'
+import { AxiosError, AxiosHeaders, type AxiosAdapter, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 import { describe, expect, it } from 'vitest'
+import { i18n } from '@/shared/i18n/i18n'
 import { ApiError } from './apiError'
+import { contentLanguageHeaders } from './contentLanguage'
 import { errorKind } from './errorCopy'
 import { httpClient } from './httpClient'
 
@@ -74,5 +76,48 @@ describe('httpClient errors', () => {
 
     expect(error).toMatchObject({ status: 0, code: 'NETWORK_ERROR' })
     expect(errorKind(error)).toBe('network')
+  })
+})
+
+describe('httpClient content language', () => {
+  /** Answers 200 and records the headers of every request, after the client's interceptors ran. */
+  function recordingAdapter() {
+    const sent: InternalAxiosRequestConfig[] = []
+    const adapter: AxiosAdapter = (config) => {
+      sent.push(config)
+      return Promise.resolve({ data: '[]', status: 200, statusText: '', headers: new AxiosHeaders(), config, request: {} })
+    }
+    const acceptLanguage = (index: number) => sent[index]?.headers.get('Accept-Language')
+    return { adapter, acceptLanguage }
+  }
+
+  it('sends Accept-Language with the current app language', async () => {
+    const { adapter, acceptLanguage } = recordingAdapter()
+
+    await httpClient.get('/categories', { adapter })
+
+    expect(acceptLanguage(0)).toBe('en')
+  })
+
+  it('follows a language switch on the very next request, for every method', async () => {
+    const { adapter, acceptLanguage } = recordingAdapter()
+
+    await i18n.changeLanguage('he')
+    await httpClient.get('/products/linen-shirt', { adapter })
+    await i18n.changeLanguage('ar')
+    await httpClient.post('/cart/items', { variantId: 'v1', quantity: 1 }, { adapter, headers: { 'X-Cart-Id': 'c-1' } })
+    await i18n.changeLanguage('en')
+    await httpClient.delete('/cart/items/v1', { adapter })
+
+    expect([acceptLanguage(0), acceptLanguage(1), acceptLanguage(2)]).toEqual(['he', 'ar', 'en'])
+  })
+
+  it("keeps the language a service set for its operation, whatever the UI language is", async () => {
+    const { adapter, acceptLanguage } = recordingAdapter()
+
+    await i18n.changeLanguage('he')
+    await httpClient.get('/cart', { adapter, headers: contentLanguageHeaders('en') })
+
+    expect(acceptLanguage(0)).toBe('en')
   })
 })

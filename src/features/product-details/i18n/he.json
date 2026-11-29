@@ -1,0 +1,39 @@
+{
+  "loading": "טוען מוצר",
+  "error": "לא הצלחנו לטעון את המוצר",
+  "notFound": {
+    "pageTitle": "המוצר לא נמצא",
+    "title": "המוצר לא נמצא",
+    "description": "המוצר הזה לא קיים או שאינו זמין עוד."
+  },
+  "backTo": "חזרה אל <name>{{category}}</name>",
+  "outOfStock": "אזל מהמלאי",
+  "currentlyUnavailable": "לא זמין כרגע",
+  "inStock": "במלאי",
+  "options": {
+    "label": "אפשרויות מוצר",
+    "color": "צבע",
+    "colorSelected": "צבע: <value>{{value}}</value>",
+    "size": "מידה",
+    "sizeSelected": "מידה: <value>{{value}}</value>",
+    "outOfStock": "(אזל מהמלאי)"
+  },
+  "select": {
+    "color": "נא לבחור צבע",
+    "size": "נא לבחור מידה",
+    "colorAndSize": "נא לבחור צבע ומידה"
+  },
+  "addToCart": {
+    "quantity": "כמות",
+    "add": "הוספה לעגלה",
+    "adding": "מוסיף לעגלה…",
+    "added": "נוסף לעגלה",
+    "viewCart": "מעבר לעגלה"
+  },
+  "gallery": {
+    "label": "תמונות המוצר",
+    "thumbnail": "הצגת תמונה {{index, number}} מתוך {{total, number}}",
+    "thumbnailWithAlt": "הצגת תמונה {{index, number}} מתוך {{total, number}}: {{alt}}",
+    "thumbnailUnavailable": "התמונה אינה זמינה"
+  }
+}

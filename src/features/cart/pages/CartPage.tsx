@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { ErrorState } from '@/shared/components/ErrorState'
 import { LoadingState } from '@/shared/components/LoadingState'
@@ -39,33 +40,35 @@ const Lines = styled.ul`
 export function CartPage() {
   const { cart, error, isLoading, isError, isRefetchError, refetch } = useCart()
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const { t } = useTranslation('cart')
+  const { t: tCommon } = useTranslation('common')
 
-  if (isLoading) return <LoadingState label="Loading cart" />
+  if (isLoading) return <LoadingState label={t('page.loading')} />
   if (!cart && isError) {
-    return <ErrorState titleAs="h1" title="We couldn't load your cart" error={error} onRetry={() => void refetch()} />
+    return <ErrorState titleAs="h1" title={t('page.error')} error={error} onRetry={() => void refetch()} />
   }
 
   const empty = !cart || cart.items.length === 0
 
   return (
     <>
-      <title>Your cart | Clothing Store</title>
+      <title>{tCommon('meta.pageTitle', { page: t('page.pageTitle') })}</title>
       <Header>
         {/* Focus target after a removal, so keyboard focus isn't lost with the removed line. */}
         <PageTitle ref={titleRef} tabIndex={-1}>
-          Your cart
+          {t('page.title')}
         </PageTitle>
       </Header>
       {isRefetchError && <RefreshErrorNotice />}
       {empty ? (
         <StateMessage
-          title="Your cart is empty"
-          description="Browse our categories to find something you like."
-          actions={<ButtonLink to="/categories">Continue shopping</ButtonLink>}
+          title={t('page.emptyTitle')}
+          description={t('page.emptyDescription')}
+          actions={<ButtonLink to="/categories">{t('page.continueShopping')}</ButtonLink>}
         />
       ) : (
         <Layout>
-          <Lines aria-label="Cart items">
+          <Lines aria-label={t('page.items')}>
             {cart.items.map((item) => (
               <CartItemRow
                 key={item.variantId}

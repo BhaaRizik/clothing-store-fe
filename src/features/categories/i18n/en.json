@@ -1,0 +1,10 @@
+{
+  "pageTitle": "Categories",
+  "title": "Shop by category",
+  "intro": "Choose a category to see its products.",
+  "error": "We couldn't load the categories",
+  "loading": "Loading categories",
+  "emptyTitle": "No categories yet",
+  "emptyDescription": "We're getting the collection ready. Please check back soon.",
+  "backHome": "Back to home"
+}

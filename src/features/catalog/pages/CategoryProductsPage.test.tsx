@@ -28,8 +28,8 @@ describe('CategoryProductsPage', () => {
     expect(screen.getByRole('link', { name: 'Product 2' })).toBeInTheDocument()
     expect(screen.getByText('Showing 2 of 2 products')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeInTheDocument()
-    expect(getCategory).toHaveBeenCalledWith('women')
-    expect(getProducts).toHaveBeenCalledWith({ category: 'women', page: 0, size: 20, sort: 'newest' })
+    expect(getCategory).toHaveBeenCalledWith('women', 'en')
+    expect(getProducts).toHaveBeenCalledWith({ category: 'women', page: 0, size: 20, sort: 'newest' }, 'en')
   })
 
   it('uses a heading hierarchy without skipped levels and a single h1', async () => {
@@ -158,7 +158,7 @@ describe('CategoryProductsPage', () => {
     expect(screen.getByRole('link', { name: 'Product 25' })).toBeInTheDocument()
     expect(screen.getByText('Showing 25 of 25 products')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeInTheDocument()
-    expect(getProducts).toHaveBeenLastCalledWith({ category: 'women', page: 1, size: 20, sort: 'newest' })
+    expect(getProducts).toHaveBeenLastCalledWith({ category: 'women', page: 1, size: 20, sort: 'newest' }, 'en')
   })
 
   it('keeps the button focusable with aria-disabled while loading and ignores repeated clicks', async () => {

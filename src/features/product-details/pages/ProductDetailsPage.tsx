@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { isUnknownResourceError } from '@/shared/api/apiError'
 import { ErrorState } from '@/shared/components/ErrorState'
@@ -10,6 +11,8 @@ import { useProductDetails } from '../hooks/useProductDetails'
 
 export function ProductDetailsPage() {
   const { slug = '' } = useParams()
+  const { t } = useTranslation('productDetails')
+  const { t: tCommon } = useTranslation('common')
   const { data: product, error, isError, isRefetchError, refetch } = useProductDetails(slug)
 
   // Not-found / error only when nothing was loaded; a failed background refetch keeps the content.
@@ -17,12 +20,12 @@ export function ProductDetailsPage() {
     if (isUnknownResourceError(error)) {
       return (
         <>
-          <title>Product not found | Clothing Store</title>
+          <title>{tCommon('meta.pageTitle', { page: t('notFound.pageTitle') })}</title>
           <StateMessage
             titleAs="h1"
-            title="Product not found"
-            description="This product doesn't exist or is no longer available."
-            actions={<ButtonLink to="/categories">Browse categories</ButtonLink>}
+            title={t('notFound.title')}
+            description={t('notFound.description')}
+            actions={<ButtonLink to="/categories">{tCommon('actions.browseCategories')}</ButtonLink>}
           />
         </>
       )
@@ -31,23 +34,23 @@ export function ProductDetailsPage() {
       return (
         <ErrorState
           titleAs="h1"
-          title="We couldn't load this product"
+          title={t('error')}
           error={error}
           onRetry={() => void refetch()}
           actions={
             <ButtonLink to="/categories" variant="secondary">
-              Browse categories
+              {tCommon('actions.browseCategories')}
             </ButtonLink>
           }
         />
       )
     }
-    return <LoadingState label="Loading product" />
+    return <LoadingState label={t('loading')} />
   }
 
   return (
     <>
-      <title>{`${product.name} | Clothing Store`}</title>
+      <title>{tCommon('meta.pageTitle', { page: product.name })}</title>
       {isRefetchError && <RefreshErrorNotice />}
       <ProductDetailsView key={product.id} product={product} />
     </>

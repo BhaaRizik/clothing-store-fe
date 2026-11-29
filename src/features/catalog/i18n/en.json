@@ -1,0 +1,24 @@
+{
+  "backToCategories": "All categories",
+  "categoryError": "We couldn't load this category",
+  "loadingCategory": "Loading category",
+  "notFound": {
+    "pageTitle": "Category not found",
+    "title": "Category not found",
+    "description": "This category doesn't exist or is no longer available.",
+    "browseAll": "Browse all categories"
+  },
+  "products": {
+    "heading": "Products",
+    "error": "We couldn't load the products",
+    "loading": "Loading products",
+    "resultCount_one": "Showing {{shown, number}} of {{count, number}} product",
+    "resultCount_other": "Showing {{shown, number}} of {{count, number}} products",
+    "emptyTitle": "No products in this category yet",
+    "emptyDescription": "New items are added regularly. In the meantime, explore our other categories.",
+    "browseOther": "Browse other categories",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "loadMoreError": "We couldn't load more products. {{reason}}"
+  }
+}
