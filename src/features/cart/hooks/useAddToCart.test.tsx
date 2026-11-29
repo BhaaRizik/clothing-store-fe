@@ -34,11 +34,28 @@ describe('useAddToCart', () => {
     await act(() => result.current.add.mutateAsync(item))
 
     expect(createCart).toHaveBeenCalledTimes(1)
-    expect(addCartItem).toHaveBeenCalledWith('new-cart', item)
+    expect(addCartItem).toHaveBeenCalledWith('new-cart', item, 'en')
     expect(readCartId()).toBe('new-cart')
-    expect(queryClient.getQueryData(cartKeys.detail('new-cart'))).toEqual(filled)
+    expect(queryClient.getQueryData(cartKeys.detail('new-cart', 'en'))).toEqual(filled)
     // Consumers (e.g. the header count) see the new cart.
     await waitFor(() => expect(result.current.cart.cart?.itemCount).toBe(2))
+  })
+
+  it('stores the response under the request language and marks the cart in other languages stale', async () => {
+    writeCartId('cart-1')
+    const filled = makeCart({ id: 'cart-1', items: [makeCartItem()], itemCount: 2 })
+    vi.mocked(getCart).mockResolvedValue(makeCart({ id: 'cart-1' }))
+    vi.mocked(addCartItem).mockResolvedValue(filled)
+    const { result, queryClient } = setup()
+    queryClient.setQueryData(cartKeys.detail('cart-1', 'he'), makeCart({ id: 'cart-1' }))
+    await waitFor(() => expect(result.current.cart.cart).not.toBeNull())
+
+    await act(() => result.current.add.mutateAsync(item))
+
+    expect(queryClient.getQueryData(cartKeys.detail('cart-1', 'en'))).toEqual(filled)
+    expect(queryClient.getQueryState(cartKeys.detail('cart-1', 'en'))?.isInvalidated).toBe(false)
+    // The Hebrew copy is outdated: it is refetched when Hebrew is shown again.
+    expect(queryClient.getQueryState(cartKeys.detail('cart-1', 'he'))?.isInvalidated).toBe(true)
   })
 
   it('adds to the stored cart without creating one', async () => {
@@ -51,7 +68,7 @@ describe('useAddToCart', () => {
     await act(() => result.current.add.mutateAsync(item))
 
     expect(createCart).not.toHaveBeenCalled()
-    expect(addCartItem).toHaveBeenCalledWith('cart-1', item)
+    expect(addCartItem).toHaveBeenCalledWith('cart-1', item, 'en')
     await waitFor(() => expect(result.current.cart.cart).toEqual(filled))
   })
 
@@ -65,8 +82,8 @@ describe('useAddToCart', () => {
 
     await act(() => result.current.add.mutateAsync(item))
 
-    expect(addCartItem).toHaveBeenNthCalledWith(1, 'stale-cart', item)
-    expect(addCartItem).toHaveBeenNthCalledWith(2, 'new-cart', item)
+    expect(addCartItem).toHaveBeenNthCalledWith(1, 'stale-cart', item, 'en')
+    expect(addCartItem).toHaveBeenNthCalledWith(2, 'new-cart', item, 'en')
     expect(createCart).toHaveBeenCalledTimes(1)
     expect(readCartId()).toBe('new-cart')
   })

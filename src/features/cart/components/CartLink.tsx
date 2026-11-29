@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
 import styled from 'styled-components'
+import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import { useCart } from '../hooks/useCart'
 
 const Link = styled(NavLink)`
@@ -28,18 +30,17 @@ const Count = styled.span`
   text-align: center;
 `
 
-const cartLinkLabel = (count: number): string =>
-  count > 0 ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart'
-
 /** Header link to the cart with the backend's item count (hidden when 0 or unknown). */
 export function CartLink() {
   const { cart } = useCart()
+  const { t } = useTranslation('cart')
+  const { formatNumber } = useLocaleFormat()
   const count = cart?.itemCount ?? 0
 
   return (
-    <Link to="/cart" aria-label={cartLinkLabel(count)}>
-      Cart
-      {count > 0 && <Count aria-hidden="true">{count}</Count>}
+    <Link to="/cart" aria-label={count > 0 ? t('link.labelWithCount', { count }) : t('link.label')}>
+      {t('link.label')}
+      {count > 0 && <Count aria-hidden="true">{formatNumber(count)}</Count>}
     </Link>
   )
 }

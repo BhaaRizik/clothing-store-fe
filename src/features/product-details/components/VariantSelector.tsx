@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import styled, { css } from 'styled-components'
 import { VisuallyHidden } from '@/shared/components/ui/VisuallyHidden'
 import type { ColorOption, VariantOption } from '../hooks/useVariantSelection'
@@ -111,6 +112,7 @@ type OptionProps = {
 }
 
 function Option({ name, option, checked, onSelect, children }: OptionProps) {
+  const { t } = useTranslation('productDetails')
   // An undefined combination (disabled) is not "out of stock"; it simply doesn't exist.
   const outOfStock = !option.disabled && !option.available
   return (
@@ -128,7 +130,7 @@ function Option({ name, option, checked, onSelect, children }: OptionProps) {
         {outOfStock && (
           <>
             {' '}
-            <VisuallyHidden>(out of stock)</VisuallyHidden>
+            <VisuallyHidden>{t('options.outOfStock')}</VisuallyHidden>
           </>
         )}
       </Chip>
@@ -139,9 +141,10 @@ function Option({ name, option, checked, onSelect, children }: OptionProps) {
 type VariantSelectorProps = {
   colors: ColorOption[]
   sizes: VariantOption[]
+  /** Selected color code; the legend shows that color's localized name. */
   selectedColor: string | null
   selectedSize: string | null
-  onSelectColor: (color: string) => void
+  onSelectColor: (colorCode: string) => void
   onSelectSize: (size: string) => void
 }
 
@@ -155,12 +158,20 @@ export function VariantSelector({
   onSelectSize,
 }: VariantSelectorProps) {
   const id = useId()
+  const { t } = useTranslation('productDetails')
+  const selectedColorName = colors.find((option) => option.value === selectedColor)?.label ?? null
 
   return (
     <Groups>
       {colors.length > 0 && (
         <Fieldset>
-          <Legend>{selectedColor ? `Color: ${selectedColor}` : 'Color'}</Legend>
+          <Legend>
+            {selectedColorName ? (
+              <Trans t={t} i18nKey="options.colorSelected" values={{ value: selectedColorName }} components={{ value: <bdi /> }} />
+            ) : (
+              t('options.color')
+            )}
+          </Legend>
           <Options>
             {colors.map((option) => (
               <Option
@@ -171,7 +182,7 @@ export function VariantSelector({
                 onSelect={onSelectColor}
               >
                 <Swatch $hex={safeHex(option.hexCode)} data-swatch={safeHex(option.hexCode) ?? 'fallback'} aria-hidden="true" />
-                {option.value}
+                <bdi>{option.label}</bdi>
               </Option>
             ))}
           </Options>
@@ -179,7 +190,13 @@ export function VariantSelector({
       )}
       {sizes.length > 0 && (
         <Fieldset>
-          <Legend>{selectedSize ? `Size: ${selectedSize}` : 'Size'}</Legend>
+          <Legend>
+            {selectedSize ? (
+              <Trans t={t} i18nKey="options.sizeSelected" values={{ value: selectedSize }} components={{ value: <bdi /> }} />
+            ) : (
+              t('options.size')
+            )}
+          </Legend>
           <Options>
             {sizes.map((option) => (
               <Option
@@ -189,7 +206,7 @@ export function VariantSelector({
                 checked={option.value === selectedSize}
                 onSelect={onSelectSize}
               >
-                {option.value}
+                <bdi>{option.value}</bdi>
               </Option>
             ))}
           </Options>

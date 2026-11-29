@@ -6,7 +6,7 @@ import { CART_ID, cartError, makeCart, makeCartItem } from '@/test/cart'
 import { ApiError } from '@/shared/api/apiError'
 import { countH1, deferred, ils, invalidSlug, notFound, serverError } from '@/test/fixtures'
 import { renderRoute } from '@/test/renderRoute'
-import { variant } from '@/test/variants'
+import { colorCode, variant } from '@/test/variants'
 import { getProductDetails } from '../api/productDetailsApi'
 import type { ProductDetailsResponse } from '../types/productDetails'
 import { ProductDetailsPage } from './ProductDetailsPage'
@@ -52,7 +52,7 @@ describe('ProductDetailsPage', () => {
     expect(screen.getByText('₪149.90')).toBeVisible()
     expect(screen.getByRole('link', { name: 'Back to Men' })).toHaveAttribute('href', '/categories/men')
     expect(screen.getByRole('img', { name: 'Linen shirt, front' })).toBeInTheDocument()
-    expect(getProductDetails).toHaveBeenCalledWith('linen-shirt')
+    expect(getProductDetails).toHaveBeenCalledWith('linen-shirt', 'en')
 
     await user.click(screen.getByRole('button', { name: 'Show image 2 of 2: Linen shirt, back' }))
     expect(screen.getByRole('img', { name: 'Linen shirt, back' })).toBeInTheDocument()
@@ -278,7 +278,7 @@ describe('ProductDetailsPage', () => {
       await user.click(within(quantity()).getByRole('button', { name: 'Increase quantity' }))
       await user.click(addButton())
 
-      expect(addCartItem).toHaveBeenCalledWith(CART_ID, { variantId: 'v3', quantity: 2 })
+      expect(addCartItem).toHaveBeenCalledWith(CART_ID, { variantId: 'v3', quantity: 2 }, 'en')
       const status = await screen.findByText('Added to cart')
       expect(status.closest('[role="status"]')).toBeInTheDocument()
       expect(screen.getByRole('link', { name: 'View cart' })).toHaveAttribute('href', '/cart')
@@ -379,7 +379,7 @@ describe('ProductDetailsPage', () => {
 
       await user.click(addButton())
 
-      expect(addCartItem).toHaveBeenCalledWith(CART_ID, { variantId: 'v3', quantity: 11 })
+      expect(addCartItem).toHaveBeenCalledWith(CART_ID, { variantId: 'v3', quantity: 11 }, 'en')
       expect(await screen.findByRole('alert')).toHaveTextContent('Quantity must be between 1 and 10.')
       // The failed add created the cart, so its maximum is now known and the quantity is capped.
       await waitFor(() => expect(quantity()).toHaveTextContent('10'))
@@ -410,7 +410,12 @@ describe('ProductDetailsPage', () => {
   })
 
   describe('gallery follows the selected color', () => {
-    const img = (name: string, color: string | null) => ({ url: `https://cdn.example.com/${name}.jpg`, alt: name, color })
+    /** `color` is the English color name; the image is tagged with its code, as the API sends it. */
+    const img = (name: string, color: string | null) => ({
+      url: `https://cdn.example.com/${name}.jpg`,
+      alt: name,
+      color: color === null ? null : colorCode(color),
+    })
     const colorful = makeDetails({
       images: [img('Shirt in White, front', 'White'), img('Shirt in Light blue, front', 'Light blue'), img('Shirt in White, back', 'White'), img('Fabric detail', null)],
       variants: [variant('v1', 'White', 'S'), variant('v2', 'Light blue', 'S'), variant('v3', 'Navy', 'S')],

@@ -1,19 +1,21 @@
+import { useTranslation } from 'react-i18next'
 import { StateMessage } from '@/shared/components/StateMessage'
 import { ButtonLink } from '@/shared/components/ui/Button'
 
 export function NotFoundPage() {
+  const { t } = useTranslation('common')
   return (
     <>
-      <title>Page not found | Clothing Store</title>
+      <title>{t('meta.pageTitle', { page: t('notFound.pageTitle') })}</title>
       <StateMessage
         titleAs="h1"
-        title="Page not found"
-        description="The page you're looking for doesn't exist."
+        title={t('notFound.title')}
+        description={t('notFound.description')}
         actions={
           <>
-            <ButtonLink to="/categories">Browse categories</ButtonLink>
+            <ButtonLink to="/categories">{t('actions.browseCategories')}</ButtonLink>
             <ButtonLink to="/" variant="secondary">
-              Go to home
+              {t('actions.goHome')}
             </ButtonLink>
           </>
         }

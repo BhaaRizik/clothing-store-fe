@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { ProductCard } from '@/features/catalog'
 import { ErrorState } from '@/shared/components/ErrorState'
@@ -16,6 +17,8 @@ const Actions = styled.div`
 `
 
 function FeaturedProductsContent() {
+  const { t } = useTranslation('home')
+  const { t: tCommon } = useTranslation('common')
   const { data: products, error, isError, isRefetchError, refetch } = useFeaturedProducts()
 
   if (!products) {
@@ -23,13 +26,13 @@ function FeaturedProductsContent() {
       return (
         <ErrorState
           titleAs="h3"
-          title="We couldn't load the featured products"
+          title={t('featured.error')}
           error={error}
           onRetry={() => void refetch()}
         />
       )
     }
-    return <LoadingState label="Loading featured products" />
+    return <LoadingState label={t('featured.loading')} />
   }
 
   if (products.length === 0) {
@@ -37,9 +40,9 @@ function FeaturedProductsContent() {
       <StateMessage
         role="status"
         titleAs="h3"
-        title="No featured products right now"
-        description="Explore our categories to find something you like."
-        actions={<ButtonLink to="/categories">Browse categories</ButtonLink>}
+        title={t('featured.emptyTitle')}
+        description={t('featured.emptyDescription')}
+        actions={<ButtonLink to="/categories">{tCommon('actions.browseCategories')}</ButtonLink>}
       />
     )
   }
@@ -56,7 +59,7 @@ function FeaturedProductsContent() {
       </ResponsiveGrid>
       <Actions>
         <ButtonLink to="/categories" variant="secondary">
-          View all categories
+          {t('featured.viewAllCategories')}
         </ButtonLink>
       </Actions>
     </>
@@ -64,8 +67,9 @@ function FeaturedProductsContent() {
 }
 
 export function FeaturedProducts() {
+  const { t } = useTranslation('home')
   return (
-    <HomeSection title="Featured products">
+    <HomeSection title={t('featured.heading')}>
       <FeaturedProductsContent />
     </HomeSection>
   )

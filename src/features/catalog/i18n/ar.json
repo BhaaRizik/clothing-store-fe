@@ -1,0 +1,28 @@
+{
+  "backToCategories": "كل الفئات",
+  "categoryError": "تعذّر تحميل هذه الفئة",
+  "loadingCategory": "جارٍ تحميل الفئة",
+  "notFound": {
+    "pageTitle": "الفئة غير موجودة",
+    "title": "الفئة غير موجودة",
+    "description": "هذه الفئة غير موجودة أو لم تعد متاحة.",
+    "browseAll": "تصفّح كل الفئات"
+  },
+  "products": {
+    "heading": "المنتجات",
+    "error": "تعذّر تحميل المنتجات",
+    "loading": "جارٍ تحميل المنتجات",
+    "resultCount_zero": "عرض {{shown, number}} من أصل {{count, number}} منتج",
+    "resultCount_one": "عرض {{shown, number}} من أصل منتج واحد",
+    "resultCount_two": "عرض {{shown, number}} من أصل منتجَين",
+    "resultCount_few": "عرض {{shown, number}} من أصل {{count, number}} منتجات",
+    "resultCount_many": "عرض {{shown, number}} من أصل {{count, number}} منتجًا",
+    "resultCount_other": "عرض {{shown, number}} من أصل {{count, number}} منتج",
+    "emptyTitle": "لا توجد منتجات في هذه الفئة بعد",
+    "emptyDescription": "نضيف منتجات جديدة باستمرار. في الأثناء، تصفّح فئاتنا الأخرى.",
+    "browseOther": "تصفّح فئات أخرى",
+    "loadMore": "عرض المزيد",
+    "loadingMore": "جارٍ التحميل…",
+    "loadMoreError": "تعذّر تحميل المزيد من المنتجات. {{reason}}"
+  }
+}

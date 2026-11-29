@@ -1,4 +1,6 @@
 import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
+import { keepAcrossLanguageSwitch } from '@/shared/i18n/localizedQuery'
+import { useLanguage } from '@/shared/i18n/useLanguage'
 import type { PageResponse } from '@/shared/types/page'
 import { getProducts } from '../api/productApi'
 import type { ProductCardResponse, ProductSort } from '../types/product'
@@ -25,13 +27,16 @@ function toListing(data: InfiniteData<PageResponse<ProductCardResponse>, number>
 
 /** Products of one category, newest first, loaded page by page ("Load more"). */
 export function useCategoryProducts(categorySlug: string) {
+  const { language } = useLanguage()
   const params = { category: categorySlug, size: PRODUCT_PAGE_SIZE, sort: LISTING_SORT }
+  const queryKey = catalogKeys.infiniteList(params, language)
   return useInfiniteQuery({
-    queryKey: catalogKeys.infiniteList(params),
-    queryFn: ({ pageParam }) => getProducts({ ...params, page: pageParam }),
+    queryKey,
+    queryFn: ({ pageParam, queryKey: [, , , keyParams, language] }) => getProducts({ ...keyParams, page: pageParam }, language),
     initialPageParam: 0,
     getNextPageParam: (lastPage) => (lastPage.page + 1 < lastPage.totalPages ? lastPage.page + 1 : undefined),
     select: toListing,
+    placeholderData: keepAcrossLanguageSwitch(queryKey),
     enabled: categorySlug.length > 0,
     staleTime: 60_000,
   })

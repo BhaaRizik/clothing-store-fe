@@ -1,6 +1,7 @@
 import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
-import { formatMoney } from '@/shared/utils/formatMoney'
+import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import type { CartResponse } from '../types/cart'
 
 const Section = styled.section`
@@ -50,23 +51,25 @@ type CartSummaryProps = {
 /** Item count and the backend-computed subtotal. There is no checkout yet, so there is no checkout action. */
 export function CartSummary({ cart }: CartSummaryProps) {
   const titleId = useId()
+  const { t } = useTranslation('cart')
+  const { formatMoney, formatNumber } = useLocaleFormat()
   const hasExcluded = cart.items.some((item) => item.status === 'UNAVAILABLE')
 
   return (
     <Section aria-labelledby={titleId}>
-      <Title id={titleId}>Summary</Title>
+      <Title id={titleId}>{t('summary.title')}</Title>
       <Rows>
         <div>
-          <dt>Items</dt>
-          <dd>{cart.itemCount}</dd>
+          <dt>{t('summary.items')}</dt>
+          <dd>{formatNumber(cart.itemCount)}</dd>
         </div>
         <Subtotal>
-          <dt>Subtotal</dt>
+          <dt>{t('summary.subtotal')}</dt>
           <dd>{formatMoney(cart.subtotal)}</dd>
         </Subtotal>
       </Rows>
-      {hasExcluded && <Note>Items that are no longer available are not included.</Note>}
-      <Note>Shipping and taxes are calculated at checkout.</Note>
+      {hasExcluded && <Note>{t('summary.excludedNote')}</Note>}
+      <Note>{t('summary.shippingNote')}</Note>
     </Section>
   )
 }

@@ -1,0 +1,55 @@
+{
+  "link": {
+    "label": "עגלה",
+    "labelWithCount_one": "עגלה, פריט אחד",
+    "labelWithCount_two": "עגלה, {{count, number}} פריטים",
+    "labelWithCount_other": "עגלה, {{count, number}} פריטים"
+  },
+  "stepper": {
+    "label": "כמות",
+    "labelFor": "כמות עבור {{name}}",
+    "decrease": "הפחתת כמות",
+    "increase": "הגדלת כמות"
+  },
+  "page": {
+    "pageTitle": "העגלה שלך",
+    "title": "העגלה שלך",
+    "loading": "טוען את העגלה",
+    "error": "לא הצלחנו לטעון את העגלה",
+    "emptyTitle": "העגלה שלך ריקה",
+    "emptyDescription": "אפשר לעיין בקטגוריות שלנו ולמצוא משהו שתאהבו.",
+    "continueShopping": "להמשך קנייה",
+    "items": "פריטים בעגלה"
+  },
+  "item": {
+    "unavailableName": "הפריט אינו זמין עוד",
+    "size": "מידה:",
+    "color": "צבע:",
+    "noLongerAvailable": "לא זמין עוד.",
+    "notInSubtotal": "לא נכלל בסכום הביניים.",
+    "insufficientStock": "אין מספיק מלאי לכמות הזו. אפשר להקטין את הכמות או להסיר את הפריט.",
+    "priceChanged": "המחיר השתנה מאז שהוספת את הפריט.",
+    "remove": "הסרה",
+    "removeLabel": "הסרת {{name}}",
+    "total": "סה״כ:",
+    "excluded": "לא נכלל:"
+  },
+  "summary": {
+    "title": "סיכום",
+    "items": "פריטים",
+    "subtotal": "סכום ביניים",
+    "excludedNote": "פריטים שאינם זמינים עוד לא נכללים.",
+    "shippingNote": "משלוח ומסים יחושבו בתשלום."
+  },
+  "errors": {
+    "generic": "משהו השתבש. נא לנסות שוב.",
+    "insufficientStock": "אין מספיק מלאי לכמות שנבחרה.",
+    "variantUnavailable": "האפשרות הזו אינה זמינה עוד.",
+    "itemNotFound": "הפריט הזה כבר לא בעגלה שלך.",
+    "conflict": "העגלה שלך עודכנה במקביל. נא לנסות שוב.",
+    "limit_one": "אפשר להוסיף לעגלה יחידה אחת לכל היותר מהפריט הזה.",
+    "limit_two": "אפשר להוסיף לעגלה עד {{count, number}} יחידות מהפריט הזה.",
+    "limit_other": "אפשר להוסיף לעגלה עד {{count, number}} יחידות מהפריט הזה.",
+    "limitUnknown": "הגעת לכמות המרבית של הפריט הזה."
+  }
+}

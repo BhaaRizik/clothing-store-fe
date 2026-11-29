@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { getProducts, type ProductCardResponse, type ProductListParams } from '@/features/catalog'
+import { keepAcrossLanguageSwitch } from '@/shared/i18n/localizedQuery'
+import { useLanguage } from '@/shared/i18n/useLanguage'
 import type { PageResponse } from '@/shared/types/page'
 import { homeKeys } from './homeKeys'
 
@@ -16,10 +18,13 @@ const toItems = (page: PageResponse<ProductCardResponse>) => page.items
 
 /** The newest featured products shown on the homepage (first page only). */
 export function useFeaturedProducts() {
+  const { language } = useLanguage()
+  const queryKey = homeKeys.featuredProducts(FEATURED_PARAMS, language)
   return useQuery({
-    queryKey: homeKeys.featuredProducts(FEATURED_PARAMS),
-    queryFn: () => getProducts(FEATURED_PARAMS),
+    queryKey,
+    queryFn: ({ queryKey: [, , params, language] }) => getProducts(params, language),
     select: toItems,
+    placeholderData: keepAcrossLanguageSwitch(queryKey),
     staleTime: 60_000,
   })
 }

@@ -33,7 +33,7 @@ describe('useCart', () => {
     const { result } = renderUseCart()
 
     await waitFor(() => expect(result.current.cart).toEqual(cart))
-    expect(getCart).toHaveBeenCalledWith(CART_ID)
+    expect(getCart).toHaveBeenCalledWith(CART_ID, 'en')
   })
 
   it('clears the stored id and treats CART_NOT_FOUND as an empty cart', async () => {

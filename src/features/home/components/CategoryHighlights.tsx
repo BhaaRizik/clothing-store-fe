@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { CategoryCard, useCategories } from '@/features/categories'
 import { ErrorState } from '@/shared/components/ErrorState'
 import { LoadingState } from '@/shared/components/LoadingState'
@@ -7,14 +8,15 @@ import { ResponsiveGrid } from '@/shared/components/ui/ResponsiveGrid'
 import { HomeSection } from './HomeSection'
 
 function CategoryHighlightsContent() {
+  const { t } = useTranslation('home')
   const { data: categories, error, isError, isRefetchError, refetch } = useCategories()
 
   // Error state only when nothing was loaded; a failed background refetch keeps the content.
   if (!categories) {
     if (isError) {
-      return <ErrorState titleAs="h3" title="We couldn't load the categories" error={error} onRetry={() => void refetch()} />
+      return <ErrorState titleAs="h3" title={t('categories.error')} error={error} onRetry={() => void refetch()} />
     }
-    return <LoadingState label="Loading categories" />
+    return <LoadingState label={t('categories.loading')} />
   }
 
   if (categories.length === 0) {
@@ -22,8 +24,8 @@ function CategoryHighlightsContent() {
       <StateMessage
         role="status"
         titleAs="h3"
-        title="No categories yet"
-        description="We're getting the collection ready. Please check back soon."
+        title={t('categories.emptyTitle')}
+        description={t('categories.emptyDescription')}
       />
     )
   }
@@ -43,8 +45,9 @@ function CategoryHighlightsContent() {
 }
 
 export function CategoryHighlights() {
+  const { t } = useTranslation('home')
   return (
-    <HomeSection title="Shop by category">
+    <HomeSection title={t('categories.heading')}>
       <CategoryHighlightsContent />
     </HomeSection>
   )

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import styled from 'styled-components'
 import { useCategory } from '@/features/categories'
@@ -30,6 +31,7 @@ const BackLink = styled(Link)`
 
 const Description = styled.p`
   max-width: 60ch;
+  overflow-wrap: anywhere;
   color: ${({ theme }) => theme.colors.textMuted};
 `
 
@@ -53,14 +55,16 @@ type CategoryNotFoundProps = {
 }
 
 function CategoryNotFound({ titleAs }: CategoryNotFoundProps) {
+  const { t } = useTranslation('catalog')
+  const { t: tCommon } = useTranslation('common')
   return (
     <>
-      <title>Category not found | Clothing Store</title>
+      <title>{tCommon('meta.pageTitle', { page: t('notFound.pageTitle') })}</title>
       <StateMessage
         titleAs={titleAs}
-        title="Category not found"
-        description="This category doesn't exist or is no longer available."
-        actions={<ButtonLink to="/categories">Browse all categories</ButtonLink>}
+        title={t('notFound.title')}
+        description={t('notFound.description')}
+        actions={<ButtonLink to="/categories">{t('notFound.browseAll')}</ButtonLink>}
       />
     </>
   )
@@ -71,6 +75,8 @@ type ProductsSectionProps = {
 }
 
 function ProductsSection({ categorySlug }: ProductsSectionProps) {
+  const { t } = useTranslation('catalog')
+  const { t: tCommon } = useTranslation('common')
   const products = useCategoryProducts(categorySlug)
   const headingId = useId()
   const gridRef = useRef<HTMLUListElement>(null)
@@ -91,13 +97,13 @@ function ProductsSection({ categorySlug }: ProductsSectionProps) {
     if (products.isError) {
       return (
         <ErrorState
-          title="We couldn't load the products"
+          title={t('products.error')}
           error={products.error}
           onRetry={() => void products.refetch()}
         />
       )
     }
-    return <LoadingState label="Loading products" />
+    return <LoadingState label={t('products.loading')} />
   }
 
   const { items, totalItems } = products.data
@@ -106,9 +112,9 @@ function ProductsSection({ categorySlug }: ProductsSectionProps) {
     return (
       <StateMessage
         role="status"
-        title="No products in this category yet"
-        description="New items are added regularly. In the meantime, explore our other categories."
-        actions={<ButtonLink to="/categories">Browse other categories</ButtonLink>}
+        title={t('products.emptyTitle')}
+        description={t('products.emptyDescription')}
+        actions={<ButtonLink to="/categories">{t('products.browseOther')}</ButtonLink>}
       />
     )
   }
@@ -123,11 +129,11 @@ function ProductsSection({ categorySlug }: ProductsSectionProps) {
   return (
     <section aria-labelledby={headingId}>
       <VisuallyHidden as="h2" id={headingId}>
-        Products
+        {t('products.heading')}
       </VisuallyHidden>
       {products.isRefetchError && <RefreshErrorNotice />}
       <ResultCount aria-live="polite">
-        Showing {items.length} of {totalItems} {totalItems === 1 ? 'product' : 'products'}
+        {t('products.resultCount', { count: totalItems, shown: items.length })}
       </ResultCount>
       <ResponsiveGrid ref={gridRef} $columns={{ base: 2, md: 3, lg: 4 }}>
         {items.map((product) => (
@@ -138,11 +144,11 @@ function ProductsSection({ categorySlug }: ProductsSectionProps) {
       </ResponsiveGrid>
       <LoadMoreArea>
         {products.isFetchNextPageError && (
-          <p role="alert">We couldn't load more products. {describeError(products.error).description}</p>
+          <p role="alert">{t('products.loadMoreError', { reason: describeError(products.error, tCommon).description })}</p>
         )}
         {products.hasNextPage && (
           <Button variant="secondary" onClick={loadMore} aria-disabled={products.isFetchingNextPage}>
-            {products.isFetchingNextPage ? 'Loading…' : 'Load more'}
+            {products.isFetchingNextPage ? t('products.loadingMore') : t('products.loadMore')}
           </Button>
         )}
       </LoadMoreArea>
@@ -152,6 +158,8 @@ function ProductsSection({ categorySlug }: ProductsSectionProps) {
 
 export function CategoryProductsPage() {
   const { slug = '' } = useParams()
+  const { t } = useTranslation('catalog')
+  const { t: tCommon } = useTranslation('common')
   const category = useCategory(slug)
 
   // Not-found / error only when nothing was loaded; a failed background refetch keeps the content.
@@ -161,22 +169,24 @@ export function CategoryProductsPage() {
       return (
         <ErrorState
           titleAs="h1"
-          title="We couldn't load this category"
+          title={t('categoryError')}
           error={category.error}
           onRetry={() => void category.refetch()}
         />
       )
     }
-    return <LoadingState label="Loading category" />
+    return <LoadingState label={t('loadingCategory')} />
   }
 
   return (
     <>
-      <title>{`${category.data.name} | Clothing Store`}</title>
+      <title>{tCommon('meta.pageTitle', { page: category.data.name })}</title>
       <Header>
-        <BackLink to="/categories">All categories</BackLink>
-        <PageTitle>{category.data.name}</PageTitle>
-        {category.data.description && <Description>{category.data.description}</Description>}
+        <BackLink to="/categories">{t('backToCategories')}</BackLink>
+        <PageTitle>
+          <bdi>{category.data.name}</bdi>
+        </PageTitle>
+        {category.data.description && <Description dir="auto">{category.data.description}</Description>}
       </Header>
       {category.isRefetchError && <RefreshErrorNotice />}
       <ProductsSection categorySlug={category.data.slug} />

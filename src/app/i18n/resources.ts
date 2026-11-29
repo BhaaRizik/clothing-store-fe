@@ -1,0 +1,30 @@
+import type { Resource } from 'i18next'
+import { cartTranslations } from '@/features/cart/i18n'
+import { catalogTranslations } from '@/features/catalog/i18n'
+import { categoriesTranslations } from '@/features/categories/i18n'
+import { homeTranslations } from '@/features/home/i18n'
+import { productDetailsTranslations } from '@/features/product-details/i18n'
+import { SUPPORTED_LANGUAGES, type Language } from '@/shared/i18n/language'
+import { commonTranslations } from '@/shared/i18n/locales'
+
+type Translations = Record<Language, Record<string, unknown>>
+
+/** Every namespace with its translations per language. English is the source; he and ar must have the same keys. */
+export const namespaces = {
+  common: commonTranslations,
+  home: homeTranslations,
+  categories: categoriesTranslations,
+  catalog: catalogTranslations,
+  productDetails: productDetailsTranslations,
+  cart: cartTranslations,
+} satisfies Record<string, Translations>
+
+export type Namespace = keyof typeof namespaces
+
+/** i18next resources: `{ [language]: { [namespace]: strings } }`, all bundled (no runtime loading). */
+export const resources: Resource = Object.fromEntries(
+  SUPPORTED_LANGUAGES.map((language) => [
+    language,
+    Object.fromEntries(Object.entries(namespaces).map(([namespace, translations]) => [namespace, translations[language]])),
+  ]),
+)

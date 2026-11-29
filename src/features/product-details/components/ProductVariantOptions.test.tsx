@@ -134,8 +134,8 @@ describe('ProductVariantOptions', () => {
   it('uses the hex code as the swatch color and a neutral fallback for a missing or unsafe value', () => {
     renderOptions([
       variant('v1', 'Navy', 'S'),
-      { id: 'v2', size: 'S', color: { name: 'Sand', hexCode: null }, available: true },
-      { id: 'v3', size: 'S', color: { name: 'Evil', hexCode: 'red;background:url(x)' }, available: true },
+      { id: 'v2', size: 'S', color: { code: 'sand', name: 'Sand', hexCode: null }, available: true },
+      { id: 'v3', size: 'S', color: { code: 'evil', name: 'Evil', hexCode: 'red;background:url(x)' }, available: true },
     ])
 
     const swatchOf = (name: string) => screen.getByRole('radio', { name }).parentElement?.querySelector('[data-swatch]')

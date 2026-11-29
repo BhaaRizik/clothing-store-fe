@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import styled from 'styled-components'
 import { CartLink } from '@/features/cart'
 import { media } from '@/shared/theme/theme'
+import { LanguageSwitcher } from './LanguageSwitcher'
 
-const STORE_NAME = 'Clothing Store'
 // Evaluated once at load; avoids an impure call during render.
 const COPYRIGHT_YEAR = new Date().getFullYear()
 
@@ -16,7 +17,7 @@ const Shell = styled.div`
 
 const SkipLink = styled.a`
   position: absolute;
-  left: ${({ theme }) => theme.space.md};
+  inset-inline-start: ${({ theme }) => theme.space.md};
   top: -100px;
   z-index: 10;
   padding: ${({ theme }) => `${theme.space.xs} ${theme.space.md}`};
@@ -44,27 +45,47 @@ const Header = styled.header`
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 `
 
+/** Wraps on narrow screens (brand above the navigation and language switcher) instead of overflowing. */
 const HeaderInner = styled(Container)`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: ${({ theme }) => theme.space.md};
+  gap: ${({ theme }) => `${theme.space.xs} ${theme.space.md}`};
   min-height: 64px;
+  padding-block: ${({ theme }) => theme.space.xs};
+`
+
+const HeaderEnd = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.md};
+
+  ${media.md} {
+    gap: ${({ theme }) => theme.space.lg};
+  }
 `
 
 const Brand = styled(Link)`
   font-size: ${({ theme }) => theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
   text-decoration: none;
+  overflow-wrap: anywhere;
 `
 
 const NavList = styled.ul`
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.space.lg};
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.space.md};
   list-style: none;
   margin: 0;
   padding: 0;
+
+  ${media.md} {
+    gap: ${({ theme }) => theme.space.lg};
+  }
 `
 
 const NavItem = styled(NavLink)`
@@ -112,23 +133,28 @@ function useFocusMainOnNavigation() {
 
 export function RootLayout() {
   const mainRef = useFocusMainOnNavigation()
+  const { t } = useTranslation('common')
+  const storeName = t('brand.name')
 
   return (
     <Shell>
-      <SkipLink href="#main-content">Skip to content</SkipLink>
+      <SkipLink href="#main-content">{t('layout.skipToContent')}</SkipLink>
       <Header>
         <HeaderInner>
-          <Brand to="/">{STORE_NAME}</Brand>
-          <nav aria-label="Main">
-            <NavList>
-              <li>
-                <NavItem to="/categories">Categories</NavItem>
-              </li>
-              <li>
-                <CartLink />
-              </li>
-            </NavList>
-          </nav>
+          <Brand to="/">{storeName}</Brand>
+          <HeaderEnd>
+            <nav aria-label={t('layout.mainNavigation')}>
+              <NavList>
+                <li>
+                  <NavItem to="/categories">{t('layout.categories')}</NavItem>
+                </li>
+                <li>
+                  <CartLink />
+                </li>
+              </NavList>
+            </nav>
+            <LanguageSwitcher />
+          </HeaderEnd>
         </HeaderInner>
       </Header>
       <Main id="main-content" ref={mainRef} tabIndex={-1}>
@@ -138,7 +164,7 @@ export function RootLayout() {
       </Main>
       <Footer>
         <Container>
-          © {COPYRIGHT_YEAR} {STORE_NAME}
+          {t('layout.copyright', { year: COPYRIGHT_YEAR })}
         </Container>
       </Footer>
       <ScrollRestoration />

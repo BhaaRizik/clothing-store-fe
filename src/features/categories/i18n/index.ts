@@ -1,0 +1,7 @@
+// i18n entry of the categories namespace, imported by the app's resource table (`src/app/i18n/resources.ts`).
+// Kept out of the feature's index.ts so bundling translations does not pull in the feature's pages.
+import ar from './ar.json'
+import en from './en.json'
+import he from './he.json'
+
+export const categoriesTranslations = { en, he, ar }

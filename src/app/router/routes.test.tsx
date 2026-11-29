@@ -86,7 +86,7 @@ describe('app routes', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Women' })).toBeInTheDocument()
     expect(await screen.findByRole('link', { name: 'Product 1' })).toHaveAttribute('href', '/products/product-1')
-    expect(getCategory).toHaveBeenCalledWith('women')
+    expect(getCategory).toHaveBeenCalledWith('women', 'en')
     expect(countH1()).toBe(1)
   })
 
@@ -95,7 +95,7 @@ describe('app routes', () => {
     renderApp('/products/product-1')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Product 1' })).toBeInTheDocument()
-    expect(getProductDetails).toHaveBeenCalledWith('product-1')
+    expect(getProductDetails).toHaveBeenCalledWith('product-1', 'en')
     expect(countH1()).toBe(1)
   })
 

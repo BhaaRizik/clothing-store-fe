@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next'
 import { toApiError } from './apiError'
 
 /**
@@ -27,24 +28,8 @@ export function errorKind(error: unknown): ErrorKind {
  */
 export const isOutcomeUnknown = (error: unknown): boolean => errorKind(error) !== 'other'
 
-const COPY: Record<ErrorKind, ErrorCopy> = {
-  network: {
-    title: "We can't reach the server",
-    description: "We can't reach the server. Check your internet connection and try again.",
-  },
-  timeout: {
-    title: 'The server is taking too long',
-    description: 'The server took too long to respond. Please try again.',
-  },
-  server: {
-    title: 'Something went wrong on our side',
-    description: "There's a problem on our side. Please try again later.",
-  },
-  other: {
-    title: 'Something went wrong',
-    description: 'Something unexpected happened. Please try again.',
-  },
+/** User-facing title and description for a failed request, by kind of failure, in the language of `t`. */
+export function describeError(error: unknown, t: TFunction<'common'>): ErrorCopy {
+  const kind = errorKind(error)
+  return { title: t(`errors.${kind}.title`), description: t(`errors.${kind}.description`) }
 }
-
-/** User-facing title and description for a failed request, by kind of failure. */
-export const describeError = (error: unknown): ErrorCopy => COPY[errorKind(error)]

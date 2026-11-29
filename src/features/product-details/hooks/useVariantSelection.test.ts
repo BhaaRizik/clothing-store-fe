@@ -18,7 +18,8 @@ describe('useVariantSelection', () => {
   it('derives distinct colors and sizes in first-appearance order with nothing preselected', () => {
     const { result } = render(twoDimensions)
 
-    expect(result.current.colors.map((c) => c.value)).toEqual(['Navy', 'White'])
+    expect(result.current.colors.map((c) => c.value)).toEqual(['navy', 'white'])
+    expect(result.current.colors.map((c) => c.label)).toEqual(['Navy', 'White'])
     expect(result.current.colors[0]?.hexCode).toBe('#1f2a44')
     expect(result.current.sizes.map((s) => s.value)).toEqual(['S', 'M', 'L'])
     expect(result.current.selectedColor).toBeNull()
@@ -39,7 +40,7 @@ describe('useVariantSelection', () => {
   it('resolves the exact variant once color and size are selected', () => {
     const { result } = render(twoDimensions)
 
-    act(() => result.current.selectColor('White'))
+    act(() => result.current.selectColor('white'))
     expect(result.current.missingSelections).toEqual(['size'])
     act(() => result.current.selectSize('L'))
 
@@ -50,7 +51,7 @@ describe('useVariantSelection', () => {
   it('disables sizes not defined for the selected color', () => {
     const { result } = render(twoDimensions)
 
-    act(() => result.current.selectColor('White'))
+    act(() => result.current.selectColor('white'))
 
     expect(result.current.sizes).toEqual([
       { value: 'S', disabled: true, available: false },
@@ -62,7 +63,7 @@ describe('useVariantSelection', () => {
   it('keeps an out-of-stock combination selectable and resolves it as unavailable', () => {
     const { result } = render(twoDimensions)
 
-    act(() => result.current.selectColor('Navy'))
+    act(() => result.current.selectColor('navy'))
     expect(result.current.sizes.find((s) => s.value === 'M')).toEqual({ value: 'M', disabled: false, available: false })
     act(() => result.current.selectSize('M'))
 
@@ -71,20 +72,20 @@ describe('useVariantSelection', () => {
 
   it('clears the selected size when the new color does not define it, and keeps it otherwise', () => {
     const { result } = render(twoDimensions)
-    act(() => result.current.selectColor('Navy'))
+    act(() => result.current.selectColor('navy'))
     act(() => result.current.selectSize('L'))
 
-    act(() => result.current.selectColor('White'))
+    act(() => result.current.selectColor('white'))
     expect(result.current.selectedSize).toBe('L')
     expect(result.current.selectedVariant?.id).toBe('v4')
 
-    act(() => result.current.selectColor('Navy'))
+    act(() => result.current.selectColor('navy'))
     act(() => result.current.selectSize('S'))
-    act(() => result.current.selectColor('White'))
+    act(() => result.current.selectColor('white'))
     expect(result.current.selectedSize).toBeNull()
     expect(result.current.missingSelections).toEqual(['size'])
 
-    act(() => result.current.selectColor('Navy'))
+    act(() => result.current.selectColor('navy'))
     expect(result.current.selectedSize).toBeNull()
   })
 
@@ -93,9 +94,23 @@ describe('useVariantSelection', () => {
     act(() => result.current.selectSize('M'))
 
     expect(result.current.colors).toEqual([
-      { value: 'Navy', hexCode: '#1f2a44', disabled: false, available: false },
-      { value: 'Red', hexCode: '#b0261c', disabled: false, available: true },
+      { value: 'navy', label: 'Navy', hexCode: '#1f2a44', disabled: false, available: false },
+      { value: 'red', label: 'Red', hexCode: '#b0261c', disabled: false, available: true },
     ])
+  })
+
+  it('groups and resolves colors by code, not by display name', () => {
+    const { result } = render([
+      variant('v1', { code: 'blue', name: 'Blue', hexCode: null }, 'S'),
+      variant('v2', { code: 'navy', name: 'Blue', hexCode: '#1f2a44' }, 'S'),
+      variant('v3', { code: 'blue', name: 'Blue', hexCode: null }, 'M'),
+    ])
+
+    expect(result.current.colors.map((c) => c.value)).toEqual(['blue', 'navy'])
+    act(() => result.current.selectColor('navy'))
+    expect(result.current.sizes.find((s) => s.value === 'M')?.disabled).toBe(true)
+    act(() => result.current.selectSize('S'))
+    expect(result.current.selectedVariant?.id).toBe('v2')
   })
 
   it('handles a color-only product', () => {
@@ -103,7 +118,7 @@ describe('useVariantSelection', () => {
 
     expect(result.current.sizes).toEqual([])
     expect(result.current.missingSelections).toEqual(['color'])
-    act(() => result.current.selectColor('Red'))
+    act(() => result.current.selectColor('red'))
     expect(result.current.missingSelections).toEqual([])
     expect(result.current.selectedVariant).toMatchObject({ id: 'v2', available: false })
   })
@@ -124,14 +139,14 @@ describe('useVariantSelection', () => {
   it('preselects a dimension that has exactly one value', () => {
     const { result } = render([variant('v1', 'Navy', 'S'), variant('v2', 'Navy', 'M')])
 
-    expect(result.current.selectedColor).toBe('Navy')
+    expect(result.current.selectedColor).toBe('navy')
     expect(result.current.missingSelections).toEqual(['size'])
   })
 
   it('fully preselects a single-variant product with both dimensions', () => {
     const { result } = render([variant('v1', 'Navy', 'One size')])
 
-    expect(result.current.selectedColor).toBe('Navy')
+    expect(result.current.selectedColor).toBe('navy')
     expect(result.current.selectedSize).toBe('One size')
     expect(result.current.selectedVariant?.id).toBe('v1')
   })
@@ -159,7 +174,7 @@ describe('useVariantSelection', () => {
 
     expect(result.current.colors.every((c) => !c.available && !c.disabled)).toBe(true)
     expect(result.current.sizes.every((s) => !s.available && !s.disabled)).toBe(true)
-    act(() => result.current.selectColor('Red'))
+    act(() => result.current.selectColor('red'))
     act(() => result.current.selectSize('M'))
     expect(result.current.selectedVariant).toMatchObject({ id: 'v2', available: false })
   })
@@ -170,7 +185,7 @@ describe('useVariantSelection', () => {
 
     it('drops a chosen color that is no longer offered and asks for a color again', () => {
       const { result, rerender } = rerenderable([variant('v1', 'Navy', 'M'), variant('v2', 'Red', 'M')])
-      act(() => result.current.selectColor('Red'))
+      act(() => result.current.selectColor('red'))
       act(() => result.current.selectSize('M'))
 
       rerender({ variants: [variant('v1', 'Navy', 'M'), variant('v3', 'White', 'M')] })
@@ -183,18 +198,38 @@ describe('useVariantSelection', () => {
 
     it('falls back to the single remaining color when the chosen one disappears', () => {
       const { result, rerender } = rerenderable([variant('v1', 'Navy', 'M'), variant('v2', 'Red', 'M')])
-      act(() => result.current.selectColor('Red'))
+      act(() => result.current.selectColor('red'))
       act(() => result.current.selectSize('M'))
 
       rerender({ variants: [variant('v1', 'Navy', 'M')] })
 
-      expect(result.current.selectedColor).toBe('Navy')
+      expect(result.current.selectedColor).toBe('navy')
       expect(result.current.selectedVariant?.id).toBe('v1')
+    })
+
+    it('keeps the selected color by code when the names change language, and shows the new names', () => {
+      const { result, rerender } = rerenderable([variant('v1', 'Navy', 'M'), variant('v2', 'Light blue', 'M')])
+      act(() => result.current.selectColor('light-blue'))
+      act(() => result.current.selectSize('M'))
+
+      rerender({
+        variants: [
+          variant('v1', { code: 'navy', name: 'כחול כהה', hexCode: '#1f2a44' }, 'M'),
+          variant('v2', { code: 'light-blue', name: 'תכלת', hexCode: null }, 'M'),
+        ],
+      })
+
+      expect(result.current.selectedColor).toBe('light-blue')
+      expect(result.current.colors.map((c) => [c.value, c.label])).toEqual([
+        ['navy', 'כחול כהה'],
+        ['light-blue', 'תכלת'],
+      ])
+      expect(result.current.selectedVariant?.id).toBe('v2')
     })
 
     it('keeps the selection and reflects new availability for the same combination', () => {
       const { result, rerender } = rerenderable([variant('v1', 'Navy', 'M'), variant('v2', 'Red', 'M')])
-      act(() => result.current.selectColor('Navy'))
+      act(() => result.current.selectColor('navy'))
       act(() => result.current.selectSize('M'))
 
       rerender({ variants: [variant('v1', 'Navy', 'M', false), variant('v2', 'Red', 'M')] })

@@ -1,0 +1,61 @@
+{
+  "link": {
+    "label": "السلة",
+    "labelWithCount_zero": "السلة، {{count, number}} منتج",
+    "labelWithCount_one": "السلة، منتج واحد",
+    "labelWithCount_two": "السلة، منتجان",
+    "labelWithCount_few": "السلة، {{count, number}} منتجات",
+    "labelWithCount_many": "السلة، {{count, number}} منتجًا",
+    "labelWithCount_other": "السلة، {{count, number}} منتج"
+  },
+  "stepper": {
+    "label": "الكمية",
+    "labelFor": "الكمية لـ {{name}}",
+    "decrease": "إنقاص الكمية",
+    "increase": "زيادة الكمية"
+  },
+  "page": {
+    "pageTitle": "سلة التسوق",
+    "title": "سلة التسوق",
+    "loading": "جارٍ تحميل السلة",
+    "error": "تعذّر تحميل سلتك",
+    "emptyTitle": "سلتك فارغة",
+    "emptyDescription": "تصفّح فئاتنا لتجد ما يعجبك.",
+    "continueShopping": "متابعة التسوق",
+    "items": "منتجات السلة"
+  },
+  "item": {
+    "unavailableName": "المنتج لم يعد متوفرًا",
+    "size": "المقاس:",
+    "color": "اللون:",
+    "noLongerAvailable": "لم يعد متوفرًا.",
+    "notInSubtotal": "غير محتسب في المجموع الفرعي.",
+    "insufficientStock": "المخزون غير كافٍ لهذه الكمية. قلّل الكمية أو أزل المنتج.",
+    "priceChanged": "تغيّر السعر منذ أن أضفت هذا المنتج.",
+    "remove": "إزالة",
+    "removeLabel": "إزالة {{name}}",
+    "total": "الإجمالي:",
+    "excluded": "غير محتسب:"
+  },
+  "summary": {
+    "title": "الملخص",
+    "items": "المنتجات",
+    "subtotal": "المجموع الفرعي",
+    "excludedNote": "المنتجات التي لم تعد متوفرة غير محتسبة.",
+    "shippingNote": "تُحتسب تكاليف الشحن والضرائب عند الدفع."
+  },
+  "errors": {
+    "generic": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "insufficientStock": "المخزون المتوفر غير كافٍ للكمية المختارة.",
+    "variantUnavailable": "هذا الخيار لم يعد متوفرًا.",
+    "itemNotFound": "هذا المنتج لم يعد في سلتك.",
+    "conflict": "تم تحديث سلتك في الوقت نفسه. يُرجى المحاولة مرة أخرى.",
+    "limit_zero": "يمكنك إضافة {{count, number}} قطعة كحد أقصى من هذا المنتج إلى سلتك.",
+    "limit_one": "يمكنك إضافة قطعة واحدة كحد أقصى من هذا المنتج إلى سلتك.",
+    "limit_two": "يمكنك إضافة قطعتين كحد أقصى من هذا المنتج إلى سلتك.",
+    "limit_few": "يمكنك إضافة {{count, number}} قطع كحد أقصى من هذا المنتج إلى سلتك.",
+    "limit_many": "يمكنك إضافة {{count, number}} قطعة كحد أقصى من هذا المنتج إلى سلتك.",
+    "limit_other": "يمكنك إضافة {{count, number}} قطعة كحد أقصى من هذا المنتج إلى سلتك.",
+    "limitUnknown": "وصلت إلى الحد الأقصى للكمية من هذا المنتج."
+  }
+}

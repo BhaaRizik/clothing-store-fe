@@ -1,6 +1,7 @@
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import type { Money } from '@/shared/types/money'
-import { formatMoney, PRICE_UNAVAILABLE } from '@/shared/utils/formatMoney'
+import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import { VisuallyHidden } from './ui/VisuallyHidden'
 
 type Size = 'md' | 'lg'
@@ -40,7 +41,9 @@ type PriceProps = {
  * A missing base price degrades to "Price unavailable" (a sale price alone is not shown without its base).
  */
 export function Price({ price, salePrice, size = 'md' }: PriceProps) {
-  if (!price) return <Unavailable>{PRICE_UNAVAILABLE}</Unavailable>
+  const { t } = useTranslation('common')
+  const { formatMoney } = useLocaleFormat()
+  if (!price) return <Unavailable>{t('price.unavailable')}</Unavailable>
 
   if (!salePrice) {
     return <Wrapper $size={size}>{formatMoney(price)}</Wrapper>
@@ -48,11 +51,11 @@ export function Price({ price, salePrice, size = 'md' }: PriceProps) {
   return (
     <Wrapper $size={size}>
       <SaleAmount>
-        <VisuallyHidden>Sale price: </VisuallyHidden>
+        <VisuallyHidden>{`${t('price.sale')} `}</VisuallyHidden>
         {formatMoney(salePrice)}
       </SaleAmount>
       <BaseAmount>
-        <VisuallyHidden>Original price: </VisuallyHidden>
+        <VisuallyHidden>{`${t('price.original')} `}</VisuallyHidden>
         {formatMoney(price)}
       </BaseAmount>
     </Wrapper>

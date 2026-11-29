@@ -4,7 +4,9 @@ import type { Money } from '@/shared/types/money'
 /** `UNAVAILABLE` lines are excluded from the subtotal; `INSUFFICIENT_STOCK` lines exceed current stock. */
 export type CartItemStatus = 'AVAILABLE' | 'INSUFFICIENT_STOCK' | 'UNAVAILABLE'
 
+/** `code` is stable across languages; `name` is in the requested language. */
 export type CartItemColor = {
+  code: string
   name: string
   hexCode: string | null
 }

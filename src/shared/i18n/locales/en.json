@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "Clothing Store"
+  },
+  "meta": {
+    "pageTitle": "{{page}} | $t(brand.name)"
+  },
+  "layout": {
+    "skipToContent": "Skip to content",
+    "mainNavigation": "Main",
+    "categories": "Categories",
+    "copyright": "© {{year}} $t(brand.name)"
+  },
+  "languageSwitcher": {
+    "label": "Language"
+  },
+  "actions": {
+    "tryAgain": "Try again",
+    "browseCategories": "Browse categories",
+    "goHome": "Go to home",
+    "reloadPage": "Reload page"
+  },
+  "state": {
+    "loading": "Loading",
+    "loadingPage": "Loading page",
+    "refreshFailed": "We couldn't refresh this page. Showing the last loaded information."
+  },
+  "errors": {
+    "network": {
+      "title": "We can't reach the server",
+      "description": "We can't reach the server. Check your internet connection and try again."
+    },
+    "timeout": {
+      "title": "The server is taking too long",
+      "description": "The server took too long to respond. Please try again."
+    },
+    "server": {
+      "title": "Something went wrong on our side",
+      "description": "There's a problem on our side. Please try again later."
+    },
+    "other": {
+      "title": "Something went wrong",
+      "description": "Something unexpected happened. Please try again."
+    }
+  },
+  "price": {
+    "unavailable": "Price unavailable",
+    "sale": "Sale price:",
+    "original": "Original price:"
+  },
+  "image": {
+    "placeholder": "No image",
+    "unavailable": "No image available",
+    "unavailableFor": "No image available for {{name}}"
+  },
+  "notFound": {
+    "pageTitle": "Page not found",
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist."
+  },
+  "routeError": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred while showing this page."
+  }
+}

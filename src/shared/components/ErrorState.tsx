@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { describeError } from '../api/errorCopy'
 import { StateMessage, type StateMessageProps } from './StateMessage'
 import { Button } from './ui/Button'
@@ -15,7 +16,8 @@ type ErrorStateProps = {
 }
 
 export function ErrorState({ title, description, error, onRetry, actions, titleAs }: ErrorStateProps) {
-  const copy = describeError(error)
+  const { t } = useTranslation('common')
+  const copy = describeError(error, t)
   return (
     <StateMessage
       role="alert"
@@ -24,7 +26,7 @@ export function ErrorState({ title, description, error, onRetry, actions, titleA
       titleAs={titleAs}
       actions={
         <>
-          <Button onClick={onRetry}>Try again</Button>
+          <Button onClick={onRetry}>{t('actions.tryAgain')}</Button>
           {actions}
         </>
       }

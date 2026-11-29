@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { ImageWithFallback } from '@/shared/components/ImageWithFallback'
 import { ButtonLink } from '@/shared/components/ui/Button'
@@ -49,6 +50,7 @@ const Content = styled.div`
 `
 
 const Title = styled.h3`
+  overflow-wrap: anywhere;
   font-size: ${({ theme }) => theme.fontSizes.xl};
   line-height: ${({ theme }) => theme.lineHeights.tight};
 
@@ -59,6 +61,7 @@ const Title = styled.h3`
 
 const Subtitle = styled.p`
   max-width: 45ch;
+  overflow-wrap: anywhere;
   color: ${({ theme }) => theme.colors.textMuted};
 `
 
@@ -69,6 +72,7 @@ type PromotionBannerProps = {
 }
 
 function PromotionBanner({ promotion, priority }: PromotionBannerProps) {
+  const { t } = useTranslation('common')
   const { title, subtitle, imageUrl, imageAlt, ctaLabel, ctaUrl } = promotion
   const ctaText = ctaLabel?.trim()
   // Defense in depth: only internal app paths become links, even though the backend validates ctaUrl.
@@ -79,14 +83,20 @@ function PromotionBanner({ promotion, priority }: PromotionBannerProps) {
       <BannerImage
         src={imageUrl}
         alt={imageAlt}
-        fallbackLabel={`No image available for ${title}`}
+        fallbackLabel={t('image.unavailableFor', { name: title })}
         aspectRatio="16 / 9"
         loading={priority ? 'eager' : 'lazy'}
       />
       <Content>
-        <Title>{title}</Title>
-        {subtitle && <Subtitle>{subtitle}</Subtitle>}
-        {ctaTo && <ButtonLink to={ctaTo}>{ctaText}</ButtonLink>}
+        <Title>
+          <bdi>{title}</bdi>
+        </Title>
+        {subtitle && <Subtitle dir="auto">{subtitle}</Subtitle>}
+        {ctaTo && (
+          <ButtonLink to={ctaTo}>
+            <bdi>{ctaText}</bdi>
+          </ButtonLink>
+        )}
       </Content>
     </Banner>
   )
@@ -97,12 +107,13 @@ function PromotionBanner({ promotion, priority }: PromotionBannerProps) {
  * no promotions, or when the request fails: promotions are optional and must never block the page.
  */
 export function PromotionBanners() {
+  const { t } = useTranslation('home')
   const { data: promotions } = usePromotions()
 
   if (!promotions || promotions.length === 0) return null
 
   return (
-    <HomeSection title="Promotions" hideTitle>
+    <HomeSection title={t('promotions.heading')} hideTitle>
       <BannerList>
         {promotions.map((promotion, index) => (
           <li key={promotion.id}>

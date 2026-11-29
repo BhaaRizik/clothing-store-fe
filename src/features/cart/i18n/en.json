@@ -1,0 +1,53 @@
+{
+  "link": {
+    "label": "Cart",
+    "labelWithCount_one": "Cart, {{count, number}} item",
+    "labelWithCount_other": "Cart, {{count, number}} items"
+  },
+  "stepper": {
+    "label": "Quantity",
+    "labelFor": "Quantity for {{name}}",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
+  },
+  "page": {
+    "pageTitle": "Your cart",
+    "title": "Your cart",
+    "loading": "Loading cart",
+    "error": "We couldn't load your cart",
+    "emptyTitle": "Your cart is empty",
+    "emptyDescription": "Browse our categories to find something you like.",
+    "continueShopping": "Continue shopping",
+    "items": "Cart items"
+  },
+  "item": {
+    "unavailableName": "Item no longer available",
+    "size": "Size:",
+    "color": "Color:",
+    "noLongerAvailable": "No longer available.",
+    "notInSubtotal": "Not included in the subtotal.",
+    "insufficientStock": "Not enough stock for this quantity. Lower the quantity or remove the item.",
+    "priceChanged": "The price has changed since you added this item.",
+    "remove": "Remove",
+    "removeLabel": "Remove {{name}}",
+    "total": "Total:",
+    "excluded": "Excluded:"
+  },
+  "summary": {
+    "title": "Summary",
+    "items": "Items",
+    "subtotal": "Subtotal",
+    "excludedNote": "Items that are no longer available are not included.",
+    "shippingNote": "Shipping and taxes are calculated at checkout."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "insufficientStock": "Not enough stock is available for the selected quantity.",
+    "variantUnavailable": "This option is no longer available.",
+    "itemNotFound": "This item is no longer in your cart.",
+    "conflict": "Your cart was updated at the same time. Please try again.",
+    "limit_one": "You can have up to {{count, number}} of this item in your cart.",
+    "limit_other": "You can have up to {{count, number}} of this item in your cart.",
+    "limitUnknown": "You have reached the maximum quantity for this item."
+  }
+}

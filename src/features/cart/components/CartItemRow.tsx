@@ -1,17 +1,16 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import styled, { css } from 'styled-components'
 import { ImageWithFallback } from '@/shared/components/ImageWithFallback'
 import { Price } from '@/shared/components/Price'
 import { Button } from '@/shared/components/ui/Button'
+import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import { media } from '@/shared/theme/theme'
-import { formatMoney } from '@/shared/utils/formatMoney'
+import { useCartErrorMessage } from '../hooks/useCartErrorMessage'
 import { useRemoveCartItem } from '../hooks/useRemoveCartItem'
 import { useUpdateCartItem } from '../hooks/useUpdateCartItem'
 import type { CartItem } from '../types/cart'
-import { cartErrorMessage } from '../utils/cartErrorMessage'
 import { QuantityStepper } from './QuantityStepper'
-
-export const UNAVAILABLE_ITEM_NAME = 'Item no longer available'
 
 const Row = styled.li<{ $excluded: boolean }>`
   display: grid;
@@ -63,6 +62,7 @@ const Attributes = styled.dl`
 
   dd {
     margin: 0;
+    overflow-wrap: anywhere;
   }
 `
 
@@ -108,13 +108,17 @@ type CartItemRowProps = {
 
 /** One cart line with its own pending and error state. Prices and totals are displayed as sent by the API. */
 export function CartItemRow({ item, cartId, maxItemQuantity, onRemoved }: CartItemRowProps) {
+  const { t } = useTranslation('cart')
+  const { t: tCommon } = useTranslation('common')
+  const { formatMoney } = useLocaleFormat()
+  const errorMessage = useCartErrorMessage()
   const update = useUpdateCartItem(cartId)
   const remove = useRemoveCartItem(cartId)
   const pending = update.isPending || remove.isPending
   const failure = update.error ?? remove.error
 
   const productGone = item.productName === null
-  const name = item.productName ?? UNAVAILABLE_ITEM_NAME
+  const name = item.productName ?? t('item.unavailableName')
   const unavailable = item.status === 'UNAVAILABLE'
   const onSale = item.originalPrice !== null
 
@@ -135,28 +139,30 @@ export function CartItemRow({ item, cartId, maxItemQuantity, onRemoved }: CartIt
       <ImageWithFallback
         src={item.image?.url}
         alt={item.image?.alt?.trim() || name}
-        fallbackLabel={`No image available for ${name}`}
+        fallbackLabel={tCommon('image.unavailableFor', { name })}
       />
       <Body>
         <Name>
           {!productGone && item.productSlug ? (
-            <Link to={`/products/${encodeURIComponent(item.productSlug)}`}>{name}</Link>
+            <Link to={`/products/${encodeURIComponent(item.productSlug)}`}>
+              <bdi>{name}</bdi>
+            </Link>
           ) : (
-            name
+            <bdi>{name}</bdi>
           )}
         </Name>
         {(item.size || item.color) && (
           <Attributes>
             {item.size && (
               <div>
-                <dt>Size:</dt>
-                <dd>{item.size}</dd>
+                <dt>{t('item.size')}</dt>
+                <dd dir="auto">{item.size}</dd>
               </div>
             )}
             {item.color && (
               <div>
-                <dt>Color:</dt>
-                <dd>{item.color.name}</dd>
+                <dt>{t('item.color')}</dt>
+                <dd dir="auto">{item.color.name}</dd>
               </div>
             )}
           </Attributes>
@@ -165,13 +171,13 @@ export function CartItemRow({ item, cartId, maxItemQuantity, onRemoved }: CartIt
 
         {unavailable && (
           <Note $tone="info">
-            <strong>No longer available.</strong> Not included in the subtotal.
+            <strong>{t('item.noLongerAvailable')}</strong> {t('item.notInSubtotal')}
           </Note>
         )}
         {item.status === 'INSUFFICIENT_STOCK' && (
-          <Note $tone="warning">Not enough stock for this quantity. Lower the quantity or remove the item.</Note>
+          <Note $tone="warning">{t('item.insufficientStock')}</Note>
         )}
-        {item.priceChanged && <Note $tone="info">The price has changed since you added this item.</Note>}
+        {item.priceChanged && <Note $tone="info">{t('item.priceChanged')}</Note>}
 
         <Controls>
           <Actions>
@@ -179,19 +185,18 @@ export function CartItemRow({ item, cartId, maxItemQuantity, onRemoved }: CartIt
               value={item.quantity}
               max={maxItemQuantity}
               disabled={unavailable || pending}
-              label={`Quantity for ${name}`}
+              label={t('stepper.labelFor', { name })}
               onChange={changeQuantity}
             />
-            <Button variant="secondary" aria-label={`Remove ${name}`} aria-disabled={pending} onClick={removeItem}>
-              Remove
+            <Button variant="secondary" aria-label={t('item.removeLabel', { name })} aria-disabled={pending} onClick={removeItem}>
+              {t('item.remove')}
             </Button>
           </Actions>
           <LineTotal>
-            {unavailable ? 'Excluded: ' : 'Total: '}
-            {formatMoney(item.lineTotal)}
+            {unavailable ? t('item.excluded') : t('item.total')} {formatMoney(item.lineTotal)}
           </LineTotal>
         </Controls>
-        {failure && <ErrorText role="alert">{cartErrorMessage(failure, maxItemQuantity)}</ErrorText>}
+        {failure && <ErrorText role="alert">{errorMessage(failure, maxItemQuantity)}</ErrorText>}
       </Body>
     </Row>
   )

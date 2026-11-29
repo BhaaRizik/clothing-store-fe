@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "Clothing Store"
+  },
+  "meta": {
+    "pageTitle": "{{page}} | $t(brand.name)"
+  },
+  "layout": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "mainNavigation": "الرئيسية",
+    "categories": "الفئات",
+    "copyright": "© {{year}} $t(brand.name)"
+  },
+  "languageSwitcher": {
+    "label": "اللغة"
+  },
+  "actions": {
+    "tryAgain": "حاول مرة أخرى",
+    "browseCategories": "تصفّح الفئات",
+    "goHome": "الذهاب إلى الصفحة الرئيسية",
+    "reloadPage": "إعادة تحميل الصفحة"
+  },
+  "state": {
+    "loading": "جارٍ التحميل",
+    "loadingPage": "جارٍ تحميل الصفحة",
+    "refreshFailed": "تعذّر تحديث هذه الصفحة. نعرض آخر المعلومات التي تم تحميلها."
+  },
+  "errors": {
+    "network": {
+      "title": "تعذّر الاتصال بالخادم",
+      "description": "تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى."
+    },
+    "timeout": {
+      "title": "الخادم يستغرق وقتًا طويلًا",
+      "description": "استغرق الخادم وقتًا طويلًا للرد. يُرجى المحاولة مرة أخرى."
+    },
+    "server": {
+      "title": "حدث خطأ من جهتنا",
+      "description": "هناك مشكلة من جهتنا. يُرجى المحاولة لاحقًا."
+    },
+    "other": {
+      "title": "حدث خطأ ما",
+      "description": "حدث أمر غير متوقع. يُرجى المحاولة مرة أخرى."
+    }
+  },
+  "price": {
+    "unavailable": "السعر غير متوفر",
+    "sale": "سعر التخفيض:",
+    "original": "السعر الأصلي:"
+  },
+  "image": {
+    "placeholder": "لا توجد صورة",
+    "unavailable": "لا توجد صورة متاحة",
+    "unavailableFor": "لا توجد صورة متاحة لـ {{name}}"
+  },
+  "notFound": {
+    "pageTitle": "الصفحة غير موجودة",
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها غير موجودة."
+  },
+  "routeError": {
+    "title": "حدث خطأ ما",
+    "description": "حدث خطأ غير متوقع أثناء عرض هذه الصفحة."
+  }
+}

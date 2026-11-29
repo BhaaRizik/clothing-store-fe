@@ -11,14 +11,16 @@ export type VariantOption = {
   available: boolean
 }
 
-export type ColorOption = VariantOption & { hexCode: string | null }
+/** `value` is the stable color code; `label` is the color name in the content language. */
+export type ColorOption = VariantOption & { label: string; hexCode: string | null }
 
 export type VariantSelection = {
   colors: ColorOption[]
   sizes: VariantOption[]
+  /** Code of the selected color; it survives a language switch because codes are not localized. */
   selectedColor: string | null
   selectedSize: string | null
-  selectColor: (color: string) => void
+  selectColor: (colorCode: string) => void
   selectSize: (size: string) => void
   /** The exact variant for the current selection, or null while a selection is missing. */
   selectedVariant: ProductVariant | null
@@ -27,20 +29,21 @@ export type VariantSelection = {
 }
 
 type Dimensions = {
-  colors: { value: string; hexCode: string | null }[]
+  colors: { value: string; label: string; hexCode: string | null }[]
   sizes: string[]
 }
 
-/** Distinct colors (by name) and sizes in first-appearance order; a dimension absent on every variant is empty. */
+/** Distinct colors (by code) and sizes in first-appearance order; a dimension absent on every variant is empty. */
 function deriveDimensions(variants: ProductVariant[]): Dimensions {
-  const colors = new Map<string, string | null>()
+  const colors = new Map<string, { label: string; hexCode: string | null }>()
   const sizes = new Set<string>()
   for (const variant of variants) {
-    if (variant.color && !colors.has(variant.color.name)) colors.set(variant.color.name, variant.color.hexCode)
+    const { color } = variant
+    if (color && !colors.has(color.code)) colors.set(color.code, { label: color.name, hexCode: color.hexCode })
     if (variant.size !== null) sizes.add(variant.size)
   }
   return {
-    colors: [...colors].map(([value, hexCode]) => ({ value, hexCode })),
+    colors: [...colors].map(([value, { label, hexCode }]) => ({ value, label, hexCode })),
     sizes: [...sizes],
   }
 }
@@ -65,8 +68,8 @@ export function useVariantSelection(variants: ProductVariant[]): VariantSelectio
   const isColorOffered = chosenColor !== null && dimensions.colors.some((c) => c.value === chosenColor)
   const selectedColor = hasColor ? (isColorOffered ? chosenColor : (onlyValue(dimensions.colors)?.value ?? null)) : null
 
-  const variantsForColor = (color: string | null) =>
-    hasColor && color !== null ? variants.filter((v) => v.color?.name === color) : variants
+  const variantsForColor = (colorCode: string | null) =>
+    hasColor && colorCode !== null ? variants.filter((v) => v.color?.code === colorCode) : variants
 
   const sizeCandidates = variantsForColor(selectedColor)
   const colorScoped = !hasColor || selectedColor !== null
@@ -86,11 +89,12 @@ export function useVariantSelection(variants: ProductVariant[]): VariantSelectio
         ? singleSize
         : null
 
-  const colors: ColorOption[] = dimensions.colors.map(({ value, hexCode }) => ({
+  const colors: ColorOption[] = dimensions.colors.map(({ value, label, hexCode }) => ({
     value,
+    label,
     hexCode,
     disabled: false,
-    available: variants.some((v) => v.color?.name === value && v.available),
+    available: variants.some((v) => v.color?.code === value && v.available),
   }))
 
   const missingSelections: VariantDimension[] = []
@@ -101,13 +105,13 @@ export function useVariantSelection(variants: ProductVariant[]): VariantSelectio
     missingSelections.length > 0
       ? null
       : (variants.find(
-          (v) => (!hasColor || v.color?.name === selectedColor) && (!hasSize || v.size === selectedSize),
+          (v) => (!hasColor || v.color?.code === selectedColor) && (!hasSize || v.size === selectedSize),
         ) ?? null)
 
-  const selectColor = (color: string) => {
-    setChosenColor(color)
+  const selectColor = (colorCode: string) => {
+    setChosenColor(colorCode)
     // Changing color clears a size that isn't defined for the new color.
-    if (chosenSize !== null && !variantsForColor(color).some((v) => v.size === chosenSize)) setChosenSize(null)
+    if (chosenSize !== null && !variantsForColor(colorCode).some((v) => v.size === chosenSize)) setChosenSize(null)
   }
 
   return {

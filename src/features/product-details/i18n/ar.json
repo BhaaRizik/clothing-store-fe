@@ -1,0 +1,39 @@
+{
+  "loading": "جارٍ تحميل المنتج",
+  "error": "تعذّر تحميل هذا المنتج",
+  "notFound": {
+    "pageTitle": "المنتج غير موجود",
+    "title": "المنتج غير موجود",
+    "description": "هذا المنتج غير موجود أو لم يعد متاحًا."
+  },
+  "backTo": "العودة إلى <name>{{category}}</name>",
+  "outOfStock": "نفد من المخزون",
+  "currentlyUnavailable": "غير متوفر حاليًا",
+  "inStock": "متوفر",
+  "options": {
+    "label": "خيارات المنتج",
+    "color": "اللون",
+    "colorSelected": "اللون: <value>{{value}}</value>",
+    "size": "المقاس",
+    "sizeSelected": "المقاس: <value>{{value}}</value>",
+    "outOfStock": "(نفد من المخزون)"
+  },
+  "select": {
+    "color": "اختر لونًا",
+    "size": "اختر مقاسًا",
+    "colorAndSize": "اختر اللون والمقاس"
+  },
+  "addToCart": {
+    "quantity": "الكمية",
+    "add": "أضف إلى السلة",
+    "adding": "جارٍ الإضافة إلى السلة…",
+    "added": "تمت الإضافة إلى السلة",
+    "viewCart": "عرض السلة"
+  },
+  "gallery": {
+    "label": "صور المنتج",
+    "thumbnail": "عرض الصورة {{index, number}} من {{total, number}}",
+    "thumbnailWithAlt": "عرض الصورة {{index, number}} من {{total, number}}: {{alt}}",
+    "thumbnailUnavailable": "الصورة غير متوفرة"
+  }
+}
