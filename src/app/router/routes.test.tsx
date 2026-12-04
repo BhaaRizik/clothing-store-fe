@@ -14,7 +14,7 @@ import { theme } from '@/shared/theme/theme'
 import { CART_ID, makeCart, makeCartItem } from '@/test/cart'
 import { countH1, ils, makeCategory, notFound } from '@/test/fixtures'
 import { makeProducts, productPage } from '@/test/products'
-import { routes } from './routes'
+import { createRoutes } from './routes'
 
 vi.mock('@/features/categories/api/categoryApi')
 vi.mock('@/features/catalog/api/productApi')
@@ -24,8 +24,8 @@ vi.mock('@/features/cart/api/cartApi')
 
 /** Renders the real route table (layout, lazy feature routes, not-found). */
 function renderApp(url: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [url] })
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const router = createMemoryRouter(createRoutes(queryClient), { initialEntries: [url] })
   const user = userEvent.setup()
   render(
     <QueryClientProvider client={queryClient}>

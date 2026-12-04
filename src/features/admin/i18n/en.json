@@ -1,0 +1,35 @@
+{
+  "layout": {
+    "area": "Admin",
+    "signedInLabel": "Signed in as",
+    "signOut": "Sign out"
+  },
+  "login": {
+    "pageTitle": "Admin sign in",
+    "title": "Admin sign in",
+    "description": "Sign in with your store administrator account.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "invalidCredentials": "Email or password is incorrect.",
+      "tooManyAttempts_one": "Too many sign-in attempts. Try again in {{count, number}} minute.",
+      "tooManyAttempts_other": "Too many sign-in attempts. Try again in {{count, number}} minutes.",
+      "tooManyAttemptsLater": "Too many sign-in attempts. Try again later."
+    }
+  },
+  "validation": {
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Enter a valid email address.",
+    "emailTooLong": "Email must be at most {{emailMax, number}} characters.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooLong": "Password must be at most {{passwordMax, number}} characters.",
+    "invalid": "Check this value and try again."
+  },
+  "home": {
+    "pageTitle": "Admin",
+    "title": "Store administration",
+    "signedInAs": "Signed in as {{email}}"
+  }
+}

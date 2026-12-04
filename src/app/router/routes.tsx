@@ -1,10 +1,15 @@
+import type { QueryClient } from '@tanstack/react-query'
 import type { RouteObject } from 'react-router'
 import { RootLayout } from '../layouts/RootLayout'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { PageLoading } from '../pages/PageLoading'
 import { RouteErrorPage } from '../pages/RouteErrorPage'
 
-export const routes: RouteObject[] = [
+/**
+ * The app's route table. Route loaders share `queryClient` with the components, so data a loader fetched
+ * (e.g. the signed-in admin) is read from the same cache.
+ */
+export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
   {
     path: '/',
     Component: RootLayout,
@@ -35,6 +40,40 @@ export const routes: RouteObject[] = [
             lazy: async () => ({ Component: (await import('@/features/cart/pages')).CartPage }),
           },
           { path: '*', Component: NotFoundPage },
+        ],
+      },
+    ],
+  },
+  {
+    // The admin area has its own layout (no storefront navigation or cart).
+    path: '/admin',
+    lazy: async () => ({ Component: (await import('../layouts/AdminLayout')).AdminLayout }),
+    hydrateFallbackElement: <PageLoading />,
+    children: [
+      {
+        errorElement: <RouteErrorPage />,
+        children: [
+          {
+            path: 'login',
+            lazy: async () => {
+              const { AdminLoginPage, adminLoginLoader } = await import('@/features/admin/routes')
+              return { Component: AdminLoginPage, loader: adminLoginLoader }
+            },
+          },
+          {
+            // Guard: nothing below renders, and no admin data is requested, without a valid admin session.
+            lazy: async () => {
+              const { AdminSessionGuard, createAdminGuardLoader } = await import('@/features/admin/routes')
+              return { Component: AdminSessionGuard, loader: createAdminGuardLoader(queryClient) }
+            },
+            children: [
+              {
+                index: true,
+                lazy: async () => ({ Component: (await import('@/features/admin/routes')).AdminHomePage }),
+              },
+              { path: '*', Component: NotFoundPage },
+            ],
+          },
         ],
       },
     ],

@@ -19,4 +19,6 @@ afterEach(async () => {
   vi.resetAllMocks()
   // The cart id is persisted in localStorage; no test may inherit another test's cart.
   localStorage.clear()
+  // The admin session is persisted in sessionStorage; no test may inherit another test's sign-in.
+  sessionStorage.clear()
 })

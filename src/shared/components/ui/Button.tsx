@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from 'react'
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef } from 'react'
 import { Link } from 'react-router'
 import styled, { css } from 'styled-components'
 
@@ -52,7 +52,7 @@ const StyledButtonLink = styled(Link)<{ $variant: Variant }>`
   ${buttonStyles}
 `
 
-type ButtonProps = { variant?: Variant } & ComponentPropsWithoutRef<'button'>
+type ButtonProps = { variant?: Variant } & ComponentPropsWithRef<'button'>
 
 export function Button({ variant = 'primary', type = 'button', ...rest }: ButtonProps) {
   return <StyledButton $variant={variant} type={type} {...rest} />

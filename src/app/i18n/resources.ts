@@ -1,4 +1,5 @@
 import type { Resource } from 'i18next'
+import { adminTranslations } from '@/features/admin/i18n'
 import { cartTranslations } from '@/features/cart/i18n'
 import { catalogTranslations } from '@/features/catalog/i18n'
 import { categoriesTranslations } from '@/features/categories/i18n'
@@ -17,6 +18,7 @@ export const namespaces = {
   catalog: catalogTranslations,
   productDetails: productDetailsTranslations,
   cart: cartTranslations,
+  admin: adminTranslations,
 } satisfies Record<string, Translations>
 
 export type Namespace = keyof typeof namespaces
