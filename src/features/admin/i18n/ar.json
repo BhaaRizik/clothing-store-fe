@@ -1,0 +1,39 @@
+{
+  "layout": {
+    "area": "الإدارة",
+    "signedInLabel": "تم تسجيل الدخول باسم",
+    "signOut": "تسجيل الخروج"
+  },
+  "login": {
+    "pageTitle": "دخول المسؤول",
+    "title": "دخول المسؤول",
+    "description": "سجّل الدخول بحساب مسؤول المتجر.",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "submit": "تسجيل الدخول",
+    "submitting": "جارٍ تسجيل الدخول…",
+    "errors": {
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "tooManyAttempts_zero": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد قليل.",
+      "tooManyAttempts_one": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد دقيقة واحدة.",
+      "tooManyAttempts_two": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد دقيقتين.",
+      "tooManyAttempts_few": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد {{count, number}} دقائق.",
+      "tooManyAttempts_many": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد {{count, number}} دقيقة.",
+      "tooManyAttempts_other": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد {{count, number}} دقيقة.",
+      "tooManyAttemptsLater": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى لاحقًا."
+    }
+  },
+  "validation": {
+    "emailRequired": "أدخل بريدك الإلكتروني.",
+    "emailInvalid": "أدخل عنوان بريد إلكتروني صالحًا.",
+    "emailTooLong": "يجب ألا يزيد البريد الإلكتروني عن {{emailMax, number}} حرفًا.",
+    "passwordRequired": "أدخل كلمة المرور.",
+    "passwordTooLong": "يجب ألا تزيد كلمة المرور عن {{passwordMax, number}} حرفًا.",
+    "invalid": "تحقق من هذه القيمة وحاول مرة أخرى."
+  },
+  "home": {
+    "pageTitle": "الإدارة",
+    "title": "إدارة المتجر",
+    "signedInAs": "تم تسجيل الدخول باسم {{email}}"
+  }
+}

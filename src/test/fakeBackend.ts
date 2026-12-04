@@ -16,6 +16,8 @@ export type SentRequest = {
   params: Record<string, unknown> | undefined
   body: unknown
   cartId: string | null
+  /** The raw Authorization header (null when missing). */
+  authorization: string | null
 }
 
 export type Reply = { status: number; body: unknown }
@@ -60,6 +62,7 @@ export function installFakeBackend(routes: Record<string, Handler>) {
     const url = config.url ?? ''
     const header = config.headers.get('Accept-Language')
     const cartIdHeader = config.headers.get('X-Cart-Id')
+    const authorizationHeader = config.headers.get('Authorization')
     const request: SentRequest = {
       method,
       url,
@@ -67,6 +70,7 @@ export function installFakeBackend(routes: Record<string, Handler>) {
       params: config.params as Record<string, unknown> | undefined,
       body: parseBody(config.data),
       cartId: typeof cartIdHeader === 'string' ? cartIdHeader : null,
+      authorization: typeof authorizationHeader === 'string' ? authorizationHeader : null,
     }
     sent.push(request)
     const route = `${method} ${url}`

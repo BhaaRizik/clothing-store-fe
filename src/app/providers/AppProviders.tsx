@@ -1,16 +1,16 @@
-import { QueryClientProvider } from '@tanstack/react-query'
-import { useState, type ReactNode } from 'react'
+import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
+import type { ReactNode } from 'react'
 import { ThemeProvider } from 'styled-components'
 import { GlobalStyle } from '@/shared/theme/GlobalStyle'
 import { theme } from '@/shared/theme/theme'
-import { createQueryClient } from './queryClient'
 
 type AppProvidersProps = {
+  /** Shared with the router, whose loaders read and fill the same cache. */
+  queryClient: QueryClient
   children: ReactNode
 }
 
-export function AppProviders({ children }: AppProvidersProps) {
-  const [queryClient] = useState(createQueryClient)
+export function AppProviders({ queryClient, children }: AppProvidersProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={theme}>

@@ -1,0 +1,36 @@
+{
+  "layout": {
+    "area": "ניהול",
+    "signedInLabel": "מחובר/ת בתור",
+    "signOut": "התנתקות"
+  },
+  "login": {
+    "pageTitle": "כניסת מנהל",
+    "title": "כניסת מנהל",
+    "description": "התחברו עם חשבון מנהל החנות שלכם.",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "submit": "כניסה",
+    "submitting": "מתחבר…",
+    "errors": {
+      "invalidCredentials": "האימייל או הסיסמה שגויים.",
+      "tooManyAttempts_one": "יותר מדי ניסיונות כניסה. נסו שוב בעוד דקה אחת.",
+      "tooManyAttempts_two": "יותר מדי ניסיונות כניסה. נסו שוב בעוד שתי דקות.",
+      "tooManyAttempts_other": "יותר מדי ניסיונות כניסה. נסו שוב בעוד {{count, number}} דקות.",
+      "tooManyAttemptsLater": "יותר מדי ניסיונות כניסה. נסו שוב מאוחר יותר."
+    }
+  },
+  "validation": {
+    "emailRequired": "הזינו את כתובת האימייל.",
+    "emailInvalid": "הזינו כתובת אימייל תקינה.",
+    "emailTooLong": "כתובת האימייל יכולה להכיל עד {{emailMax, number}} תווים.",
+    "passwordRequired": "הזינו את הסיסמה.",
+    "passwordTooLong": "הסיסמה יכולה להכיל עד {{passwordMax, number}} תווים.",
+    "invalid": "בדקו את הערך ונסו שוב."
+  },
+  "home": {
+    "pageTitle": "ניהול",
+    "title": "ניהול החנות",
+    "signedInAs": "מחובר/ת בתור {{email}}"
+  }
+}
