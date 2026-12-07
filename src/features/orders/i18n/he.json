@@ -1,0 +1,28 @@
+{
+  "confirmation": {
+    "pageTitle": "ההזמנה אושרה",
+    "title": "תודה, ההזמנה שלך אושרה",
+    "loading": "טוען את ההזמנה",
+    "orderNumber": "מספר הזמנה",
+    "placedOn": "תאריך ההזמנה",
+    "contactName": "שם",
+    "paid": "התשלום התקבל",
+    "items": "פריטים",
+    "size": "מידה:",
+    "color": "צבע:",
+    "quantity": "כמות:",
+    "unavailableName": "פריט",
+    "subtotal": "סכום ביניים",
+    "deliveryFee": "משלוח",
+    "total": "סה״כ",
+    "fulfillment": "משלוח או איסוף",
+    "delivery": "משלוח אל",
+    "pickup": "איסוף מהחנות",
+    "apartment": "דירה {{apartment}}",
+    "notes": "הערות:",
+    "continueShopping": "להמשך קנייה",
+    "error": "לא הצלחנו לטעון את ההזמנה",
+    "notFoundTitle": "ההזמנה לא נמצאה",
+    "notFoundDescription": "לא ניתן להציג את ההזמנה בלשונית הדפדפן הזו. אם שילמת, ההזמנה שמורה ומאושרת בחנות."
+  }
+}

@@ -38,7 +38,8 @@
     "items": "Items",
     "subtotal": "Subtotal",
     "excludedNote": "Items that are no longer available are not included.",
-    "shippingNote": "Shipping and taxes are calculated at checkout."
+    "shippingNote": "Shipping and taxes are calculated at checkout.",
+    "checkout": "Proceed to checkout"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

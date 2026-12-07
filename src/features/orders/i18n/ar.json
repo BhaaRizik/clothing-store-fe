@@ -1,0 +1,28 @@
+{
+  "confirmation": {
+    "pageTitle": "تم تأكيد الطلب",
+    "title": "شكرًا لك، تم تأكيد طلبك",
+    "loading": "جارٍ تحميل طلبك",
+    "orderNumber": "رقم الطلب",
+    "placedOn": "تاريخ الطلب",
+    "contactName": "الاسم",
+    "paid": "تم استلام الدفع",
+    "items": "المنتجات",
+    "size": "المقاس:",
+    "color": "اللون:",
+    "quantity": "الكمية:",
+    "unavailableName": "منتج",
+    "subtotal": "المجموع الفرعي",
+    "deliveryFee": "التوصيل",
+    "total": "الإجمالي",
+    "fulfillment": "التوصيل أو الاستلام",
+    "delivery": "التوصيل إلى",
+    "pickup": "الاستلام من المتجر",
+    "apartment": "شقة {{apartment}}",
+    "notes": "ملاحظات:",
+    "continueShopping": "متابعة التسوق",
+    "error": "تعذّر تحميل طلبك",
+    "notFoundTitle": "لم يتم العثور على الطلب",
+    "notFoundDescription": "لا يمكن عرض هذا الطلب في علامة التبويب هذه. إذا دفعت، فطلبك محفوظ ومؤكَّد لدى المتجر."
+  }
+}

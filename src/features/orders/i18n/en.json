@@ -1,0 +1,28 @@
+{
+  "confirmation": {
+    "pageTitle": "Order confirmed",
+    "title": "Thank you, your order is confirmed",
+    "loading": "Loading your order",
+    "orderNumber": "Order number",
+    "placedOn": "Placed on",
+    "contactName": "Name",
+    "paid": "Payment received",
+    "items": "Items",
+    "size": "Size:",
+    "color": "Color:",
+    "quantity": "Qty:",
+    "unavailableName": "Item",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery",
+    "total": "Total",
+    "fulfillment": "Fulfillment",
+    "delivery": "Delivery to",
+    "pickup": "Store pickup",
+    "apartment": "Apartment {{apartment}}",
+    "notes": "Notes:",
+    "continueShopping": "Continue shopping",
+    "error": "We couldn't load your order",
+    "notFoundTitle": "Order not found",
+    "notFoundDescription": "We can't show this order in this browser tab. If you paid, your order is saved and confirmed by the store."
+  }
+}

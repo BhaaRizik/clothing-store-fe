@@ -88,7 +88,8 @@ describe('CartPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Your cart' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Continue shopping' })).toHaveAttribute('href', '/categories')
     expect(screen.queryByRole('region', { name: 'Summary' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /checkout/i })).not.toBeInTheDocument()
+    // Nothing to check out: no checkout link.
+    expect(screen.queryByRole('link', { name: /checkout/i })).not.toBeInTheDocument()
     expect(countH1()).toBe(1)
   })
 
@@ -151,7 +152,7 @@ describe('CartPage', () => {
     expect(screen.queryByText('₪498.80')).not.toBeInTheDocument()
     expect(summary().getByText('Items').nextElementSibling).toHaveTextContent('3')
     expect(summary().getByText('Shipping and taxes are calculated at checkout.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /checkout/i })).not.toBeInTheDocument()
+    expect(summary().getByRole('link', { name: 'Proceed to checkout' })).toHaveAttribute('href', '/checkout')
   })
 
   it('marks unavailable, out-of-stock and repriced lines', async () => {
@@ -375,6 +376,14 @@ describe('CartPage', () => {
     expect(await line('Linen Shirt').findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.')
     expect(line('Linen Shirt').getByRole('group', { name: /Quantity/ })).toHaveTextContent('2')
     expect(getCart).toHaveBeenCalledTimes(1)
+  })
+
+  it('leads to checkout from the summary', async () => {
+    const { user } = await renderLoadedCart()
+
+    await user.click(summary().getByRole('link', { name: 'Proceed to checkout' }))
+
+    expect(await screen.findByTestId('location')).toHaveTextContent('/checkout')
   })
 
   it('marks the line busy and ignores further clicks while an update is pending', async () => {

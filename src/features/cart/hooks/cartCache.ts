@@ -56,3 +56,12 @@ export function syncCartAfterError(queryClient: QueryClient, error: unknown, car
     void queryClient.invalidateQueries({ queryKey: cartKeys.byId(cartId) })
   }
 }
+
+/**
+ * Forgets the current cart after it was turned into an order: the stored id is dropped (the header and the cart page
+ * show an empty cart) and every cached copy of the cart is removed.
+ */
+export function clearCompletedCart(queryClient: QueryClient): void {
+  cartIdStore.clear()
+  queryClient.removeQueries({ queryKey: cartKeys.all })
+}

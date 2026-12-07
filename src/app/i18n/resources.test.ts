@@ -78,6 +78,6 @@ describe('translation resources', () => {
     // @ts-expect-error -- not a key of the cart namespace
     expect(t('link.labell')).toBe('')
     // @ts-expect-error -- not a namespace
-    i18n.getFixedT('en', 'checkout')
+    i18n.getFixedT('en', 'wishlist')
   })
 })
