@@ -1,0 +1,137 @@
+{
+  "page": {
+    "pageTitle": "الدفع",
+    "title": "الدفع",
+    "loading": "جارٍ تحميل صفحة الدفع",
+    "cartError": "تعذّر تحميل سلة التسوق",
+    "optionsError": "تعذّر تحميل خيارات التوصيل",
+    "unavailableTitle": "الدفع غير متاح حاليًا",
+    "unavailableDescription": "لا يتوفر حاليًا خيار توصيل أو استلام. يُرجى المحاولة لاحقًا.",
+    "emptyTitle": "سلة التسوق فارغة",
+    "emptyDescription": "أضف منتجًا إلى السلة قبل الدفع.",
+    "continueShopping": "متابعة التسوق",
+    "backToCart": "العودة إلى السلة"
+  },
+  "contact": {
+    "legend": "بيانات التواصل",
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف"
+  },
+  "fulfillment": {
+    "legend": "التوصيل أو الاستلام",
+    "free": "مجانًا",
+    "method": {
+      "DELIVERY": "توصيل",
+      "PICKUP": "الاستلام من المتجر"
+    },
+    "instructions": {
+      "DELIVERY": "معلومات التوصيل:",
+      "PICKUP": "تعليمات الاستلام:"
+    }
+  },
+  "address": {
+    "legend": "عنوان التوصيل",
+    "city": "المدينة",
+    "street": "الشارع",
+    "houseNumber": "رقم المنزل",
+    "apartment": "الشقة (اختياري)",
+    "postalCode": "الرمز البريدي (اختياري)",
+    "notes": "ملاحظات لعامل التوصيل (اختياري)"
+  },
+  "summary": {
+    "title": "ملخص الطلب",
+    "items": "المنتجات في طلبك",
+    "chooseMethod": "اختر التوصيل أو الاستلام لعرض المبلغ الإجمالي.",
+    "loading": "جارٍ حساب المبلغ الإجمالي",
+    "error": "تعذّر حساب المبلغ الإجمالي",
+    "unavailableName": "المنتج لم يعد متوفرًا",
+    "size": "المقاس:",
+    "color": "اللون:",
+    "quantity": "الكمية:",
+    "itemUnavailable": "لم يعد متوفرًا.",
+    "itemInsufficientStock": "المخزون غير كافٍ لهذه الكمية.",
+    "itemPriceChanged": "تغيّر السعر منذ أن أضفت هذا المنتج.",
+    "subtotal": "المجموع الفرعي",
+    "deliveryFee": "التوصيل",
+    "total": "الإجمالي",
+    "priceChanged": "تغيّرت بعض الأسعار منذ أن أضفت المنتجات. راجع الإجمالي قبل الدفع.",
+    "blocked": "بعض المنتجات غير متوفرة أو مخزونها غير كافٍ. حدّث السلة للمتابعة.",
+    "reviewCart": "مراجعة السلة"
+  },
+  "submit": {
+    "pay": "المتابعة إلى الدفع",
+    "paying": "جارٍ بدء الدفع…"
+  },
+  "errors": {
+    "totalChanged": "تغيّرت الأسعار. راجع الإجمالي الجديد ثم تابع إلى الدفع.",
+    "itemsUnavailable": "بعض المنتجات لم تعد متوفرة. راجع طلبك.",
+    "redirectFailed": "تعذّر فتح صفحة الدفع. يُرجى المحاولة مرة أخرى.",
+    "paymentNotStarted": "لم يبدأ الدفع."
+  },
+  "validation": {
+    "fullNameRequired": "أدخل الاسم الكامل.",
+    "fullNameTooShort": "أدخل {{fullNameMin}} أحرف على الأقل.",
+    "fullNameTooLong": "استخدم {{fullNameMax}} حرفًا كحد أقصى.",
+    "emailRequired": "أدخل البريد الإلكتروني.",
+    "emailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
+    "emailTooLong": "استخدم {{emailMax}} حرفًا كحد أقصى.",
+    "phoneRequired": "أدخل رقم الهاتف.",
+    "phoneInvalid": "أدخل رقم هاتف صالحًا (أرقام ومسافات و+ و- وأقواس).",
+    "fulfillmentRequired": "اختر التوصيل أو الاستلام.",
+    "cityRequired": "أدخل المدينة.",
+    "cityTooLong": "استخدم {{cityMax}} حرفًا كحد أقصى.",
+    "streetRequired": "أدخل الشارع.",
+    "streetTooLong": "استخدم {{streetMax}} حرفًا كحد أقصى.",
+    "houseNumberRequired": "أدخل رقم المنزل.",
+    "houseNumberTooLong": "استخدم {{houseNumberMax}} حرفًا كحد أقصى.",
+    "apartmentTooLong": "استخدم {{apartmentMax}} حرفًا كحد أقصى.",
+    "postalCodeInvalid": "أدخل رمزًا بريديًا صالحًا (من 3 إلى 10 أحرف أو أرقام).",
+    "notesTooLong": "استخدم {{notesMax}} حرفًا كحد أقصى.",
+    "invalid": "تحقّق من هذه القيمة."
+  },
+  "mockPayment": {
+    "pageTitle": "دفع تجريبي",
+    "title": "دفع تجريبي",
+    "notice": "دفع تجريبي — لا حاجة إلى بطاقة ولن يُخصم أي مبلغ.",
+    "amount": "المبلغ",
+    "loading": "جارٍ تحميل الدفع",
+    "pay": "ادفع (محاكاة النجاح)",
+    "decline": "محاكاة الرفض",
+    "cancel": "إلغاء",
+    "processing": "جارٍ إرسال اختيارك…",
+    "error": "تعذّر تحميل هذا الدفع",
+    "notFoundTitle": "لم يتم العثور على الدفع",
+    "notFoundDescription": "رابط الدفع هذا غير صالح.",
+    "expiredTitle": "انتهت صلاحية هذا الدفع",
+    "expiredDescription": "لم يُخصم أي مبلغ. عد إلى صفحة الدفع لبدء دفع جديد.",
+    "completedTitle": "تم إنهاء هذا الدفع بالفعل",
+    "completedDescription": "عد إلى السلة لمتابعة التسوق.",
+    "completeFailed": "تعذّر إكمال هذه الخطوة.",
+    "backToCheckout": "العودة إلى الدفع",
+    "goToCart": "الانتقال إلى السلة"
+  },
+  "result": {
+    "pageTitle": "حالة الدفع",
+    "processingTitle": "جارٍ تأكيد الدفع",
+    "processingDescription": "يستغرق ذلك عادةً بضع ثوانٍ. يُرجى إبقاء هذه الصفحة مفتوحة.",
+    "slowTitle": "لا يزال الدفع قيد المعالجة",
+    "slowDescription": "يُرجى التحقق مرة أخرى بعد قليل. لا تدفع مرة أخرى: سيُؤكَّد طلبك فور اكتمال الدفع.",
+    "checkAgain": "التحقق مرة أخرى",
+    "missingTitle": "لا يمكن عرض هذا الدفع",
+    "missingDescription": "لم يبدأ هذا الدفع في علامة التبويب هذه. سلة التسوق لا تزال محفوظة.",
+    "errorTitle": "تعذّر التحقق من الدفع",
+    "failedTitle": "تم رفض الدفع",
+    "failedDescription": "لم يُخصم أي مبلغ ولم تتغير السلة. يمكنك المحاولة مرة أخرى.",
+    "cancelledTitle": "تم إلغاء الدفع",
+    "cancelledDescription": "لم يُخصم أي مبلغ ولم تتغير السلة.",
+    "expiredTitle": "انتهت جلسة الدفع",
+    "expiredDescription": "لم يُخصم أي مبلغ. عد إلى صفحة الدفع للدفع مرة أخرى.",
+    "refundedTitle": "نفد أحد المنتجات أثناء الدفع",
+    "refundedDescription": "تمت إعادة المبلغ بالكامل. راجع السلة وحاول مرة أخرى.",
+    "confirmed": "تم تأكيد الدفع. جارٍ فتح طلبك…",
+    "tryAgain": "حاول مرة أخرى",
+    "backToCheckout": "العودة إلى الدفع",
+    "goToCart": "الانتقال إلى السلة"
+  }
+}

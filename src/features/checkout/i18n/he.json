@@ -1,0 +1,137 @@
+{
+  "page": {
+    "pageTitle": "תשלום",
+    "title": "תשלום",
+    "loading": "טוען את התשלום",
+    "cartError": "לא הצלחנו לטעון את העגלה",
+    "optionsError": "לא הצלחנו לטעון את אפשרויות המשלוח",
+    "unavailableTitle": "לא ניתן לבצע הזמנה כרגע",
+    "unavailableDescription": "אין כרגע אפשרות משלוח או איסוף. אפשר לנסות שוב מאוחר יותר.",
+    "emptyTitle": "העגלה שלך ריקה",
+    "emptyDescription": "צריך להוסיף פריט לעגלה לפני התשלום.",
+    "continueShopping": "להמשך קנייה",
+    "backToCart": "חזרה לעגלה"
+  },
+  "contact": {
+    "legend": "פרטי התקשרות",
+    "fullName": "שם מלא",
+    "email": "אימייל",
+    "phone": "טלפון"
+  },
+  "fulfillment": {
+    "legend": "משלוח או איסוף",
+    "free": "חינם",
+    "method": {
+      "DELIVERY": "משלוח",
+      "PICKUP": "איסוף מהחנות"
+    },
+    "instructions": {
+      "DELIVERY": "מידע על המשלוח:",
+      "PICKUP": "הוראות איסוף:"
+    }
+  },
+  "address": {
+    "legend": "כתובת למשלוח",
+    "city": "עיר",
+    "street": "רחוב",
+    "houseNumber": "מספר בית",
+    "apartment": "דירה (לא חובה)",
+    "postalCode": "מיקוד (לא חובה)",
+    "notes": "הערות לשליח (לא חובה)"
+  },
+  "summary": {
+    "title": "סיכום הזמנה",
+    "items": "הפריטים בהזמנה",
+    "chooseMethod": "יש לבחור משלוח או איסוף כדי לראות את הסכום לתשלום.",
+    "loading": "מחשב את הסכום לתשלום",
+    "error": "לא הצלחנו לחשב את הסכום לתשלום",
+    "unavailableName": "הפריט אינו זמין עוד",
+    "size": "מידה:",
+    "color": "צבע:",
+    "quantity": "כמות:",
+    "itemUnavailable": "לא זמין עוד.",
+    "itemInsufficientStock": "אין מספיק מלאי לכמות הזו.",
+    "itemPriceChanged": "המחיר השתנה מאז שהוספת את הפריט.",
+    "subtotal": "סכום ביניים",
+    "deliveryFee": "משלוח",
+    "total": "סה״כ לתשלום",
+    "priceChanged": "חלק מהמחירים השתנו מאז שהוספת את הפריטים. כדאי לבדוק את הסכום לפני התשלום.",
+    "blocked": "חלק מהפריטים אינם זמינים או שאין מספיק מלאי. יש לעדכן את העגלה כדי להמשיך.",
+    "reviewCart": "לבדיקת העגלה"
+  },
+  "submit": {
+    "pay": "המשך לתשלום",
+    "paying": "מתחיל את התשלום…"
+  },
+  "errors": {
+    "totalChanged": "המחירים השתנו. כדאי לבדוק את הסכום החדש ואז להמשיך לתשלום.",
+    "itemsUnavailable": "חלק מהפריטים אינם זמינים עוד. כדאי לבדוק את ההזמנה.",
+    "redirectFailed": "לא הצלחנו לפתוח את דף התשלום. אפשר לנסות שוב.",
+    "paymentNotStarted": "התשלום לא התחיל."
+  },
+  "validation": {
+    "fullNameRequired": "יש להזין שם מלא.",
+    "fullNameTooShort": "יש להזין לפחות {{fullNameMin}} תווים.",
+    "fullNameTooLong": "אפשר להזין עד {{fullNameMax}} תווים.",
+    "emailRequired": "יש להזין אימייל.",
+    "emailInvalid": "יש להזין כתובת אימייל תקינה.",
+    "emailTooLong": "אפשר להזין עד {{emailMax}} תווים.",
+    "phoneRequired": "יש להזין מספר טלפון.",
+    "phoneInvalid": "יש להזין מספר טלפון תקין (ספרות, רווחים, +, - וסוגריים).",
+    "fulfillmentRequired": "יש לבחור משלוח או איסוף.",
+    "cityRequired": "יש להזין עיר.",
+    "cityTooLong": "אפשר להזין עד {{cityMax}} תווים.",
+    "streetRequired": "יש להזין רחוב.",
+    "streetTooLong": "אפשר להזין עד {{streetMax}} תווים.",
+    "houseNumberRequired": "יש להזין מספר בית.",
+    "houseNumberTooLong": "אפשר להזין עד {{houseNumberMax}} תווים.",
+    "apartmentTooLong": "אפשר להזין עד {{apartmentMax}} תווים.",
+    "postalCodeInvalid": "יש להזין מיקוד תקין (3–10 אותיות או ספרות).",
+    "notesTooLong": "אפשר להזין עד {{notesMax}} תווים.",
+    "invalid": "יש לבדוק את הערך הזה."
+  },
+  "mockPayment": {
+    "pageTitle": "תשלום מדומה",
+    "title": "תשלום מדומה",
+    "notice": "תשלום מדומה — אין צורך בכרטיס ושום סכום לא יחויב.",
+    "amount": "סכום",
+    "loading": "טוען את התשלום",
+    "pay": "תשלום (הדמיית הצלחה)",
+    "decline": "הדמיית סירוב",
+    "cancel": "ביטול",
+    "processing": "שולח את הבחירה שלך…",
+    "error": "לא הצלחנו לטעון את התשלום",
+    "notFoundTitle": "התשלום לא נמצא",
+    "notFoundDescription": "הקישור לתשלום אינו תקין.",
+    "expiredTitle": "פג תוקף התשלום",
+    "expiredDescription": "שום סכום לא חויב. אפשר לחזור לתשלום ולהתחיל מחדש.",
+    "completedTitle": "התשלום הזה כבר הסתיים",
+    "completedDescription": "אפשר לחזור לעגלה ולהמשיך בקנייה.",
+    "completeFailed": "לא הצלחנו להשלים את הפעולה.",
+    "backToCheckout": "חזרה לתשלום",
+    "goToCart": "מעבר לעגלה"
+  },
+  "result": {
+    "pageTitle": "סטטוס תשלום",
+    "processingTitle": "מאשרים את התשלום",
+    "processingDescription": "זה לוקח בדרך כלל כמה שניות. נא להשאיר את הדף פתוח.",
+    "slowTitle": "התשלום עדיין בטיפול",
+    "slowDescription": "כדאי לבדוק שוב בעוד רגע. אין לשלם שוב: ההזמנה תאושר ברגע שהתשלום יושלם.",
+    "checkAgain": "בדיקה חוזרת",
+    "missingTitle": "לא ניתן להציג את התשלום",
+    "missingDescription": "התשלום הזה לא התחיל בלשונית הדפדפן הזו. העגלה שלך עדיין שמורה.",
+    "errorTitle": "לא הצלחנו לבדוק את התשלום",
+    "failedTitle": "התשלום נדחה",
+    "failedDescription": "שום סכום לא חויב והעגלה לא השתנתה. אפשר לנסות שוב.",
+    "cancelledTitle": "התשלום בוטל",
+    "cancelledDescription": "שום סכום לא חויב והעגלה לא השתנתה.",
+    "expiredTitle": "פג תוקף התשלום",
+    "expiredDescription": "שום סכום לא חויב. אפשר לחזור לתשלום ולשלם שוב.",
+    "refundedTitle": "אחד הפריטים אזל בזמן התשלום",
+    "refundedDescription": "התשלום הוחזר במלואו. כדאי לבדוק את העגלה ולנסות שוב.",
+    "confirmed": "התשלום אושר. פותחים את ההזמנה…",
+    "tryAgain": "לנסות שוב",
+    "backToCheckout": "חזרה לתשלום",
+    "goToCart": "מעבר לעגלה"
+  }
+}

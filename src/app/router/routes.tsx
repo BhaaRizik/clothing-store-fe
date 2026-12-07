@@ -39,6 +39,24 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
             path: 'cart',
             lazy: async () => ({ Component: (await import('@/features/cart/pages')).CartPage }),
           },
+          {
+            path: 'checkout',
+            lazy: async () => ({ Component: (await import('@/features/checkout/routes')).CheckoutPage }),
+          },
+          {
+            // Page of the simulated payment provider; a real provider hosts its own page elsewhere.
+            path: 'checkout/mock-payment/:providerPaymentId',
+            lazy: async () => ({ Component: (await import('@/features/checkout/routes')).MockPaymentPage }),
+          },
+          {
+            // Where the payment provider sends the customer back.
+            path: 'checkout/result/:paymentId',
+            lazy: async () => ({ Component: (await import('@/features/checkout/routes')).PaymentResultPage }),
+          },
+          {
+            path: 'orders/:orderNumber',
+            lazy: async () => ({ Component: (await import('@/features/orders/pages')).OrderConfirmationPage }),
+          },
           { path: '*', Component: NotFoundPage },
         ],
       },

@@ -1,9 +1,11 @@
 import type { Resource } from 'i18next'
 import { adminTranslations } from '@/features/admin/i18n'
 import { cartTranslations } from '@/features/cart/i18n'
+import { checkoutTranslations } from '@/features/checkout/i18n'
 import { catalogTranslations } from '@/features/catalog/i18n'
 import { categoriesTranslations } from '@/features/categories/i18n'
 import { homeTranslations } from '@/features/home/i18n'
+import { ordersTranslations } from '@/features/orders/i18n'
 import { productDetailsTranslations } from '@/features/product-details/i18n'
 import { SUPPORTED_LANGUAGES, type Language } from '@/shared/i18n/language'
 import { commonTranslations } from '@/shared/i18n/locales'
@@ -18,6 +20,8 @@ export const namespaces = {
   catalog: catalogTranslations,
   productDetails: productDetailsTranslations,
   cart: cartTranslations,
+  checkout: checkoutTranslations,
+  orders: ordersTranslations,
   admin: adminTranslations,
 } satisfies Record<string, Translations>
 

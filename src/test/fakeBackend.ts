@@ -18,6 +18,10 @@ export type SentRequest = {
   cartId: string | null
   /** The raw Authorization header (null when missing). */
   authorization: string | null
+  /** The raw X-Checkout-Token header (null when missing). */
+  checkoutToken: string | null
+  /** The raw X-Order-Token header (null when missing). */
+  orderToken: string | null
 }
 
 export type Reply = { status: number; body: unknown }
@@ -29,9 +33,9 @@ export type Handler = (context: RequestContext) => Reply | Promise<Reply>
 
 export const ok = (body: unknown): Reply => ({ status: 200, body })
 
-export const problem = (status: number, code: string): Reply => ({
+export const problem = (status: number, code: string, extensions: Record<string, unknown> = {}): Reply => ({
   status,
-  body: { type: 'about:blank', title: code, status, detail: code, code },
+  body: { type: 'about:blank', title: code, status, detail: code, code, ...extensions },
 })
 
 /** The content language the backend answers in: a supported Accept-Language, English otherwise. */
@@ -63,6 +67,8 @@ export function installFakeBackend(routes: Record<string, Handler>) {
     const header = config.headers.get('Accept-Language')
     const cartIdHeader = config.headers.get('X-Cart-Id')
     const authorizationHeader = config.headers.get('Authorization')
+    const checkoutTokenHeader = config.headers.get('X-Checkout-Token')
+    const orderTokenHeader = config.headers.get('X-Order-Token')
     const request: SentRequest = {
       method,
       url,
@@ -71,6 +77,8 @@ export function installFakeBackend(routes: Record<string, Handler>) {
       body: parseBody(config.data),
       cartId: typeof cartIdHeader === 'string' ? cartIdHeader : null,
       authorization: typeof authorizationHeader === 'string' ? authorizationHeader : null,
+      checkoutToken: typeof checkoutTokenHeader === 'string' ? checkoutTokenHeader : null,
+      orderToken: typeof orderTokenHeader === 'string' ? orderTokenHeader : null,
     }
     sent.push(request)
     const route = `${method} ${url}`

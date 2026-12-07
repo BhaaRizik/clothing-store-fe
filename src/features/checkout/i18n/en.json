@@ -1,0 +1,137 @@
+{
+  "page": {
+    "pageTitle": "Checkout",
+    "title": "Checkout",
+    "loading": "Loading checkout",
+    "cartError": "We couldn't load your cart",
+    "optionsError": "We couldn't load the delivery options",
+    "unavailableTitle": "Checkout is not available right now",
+    "unavailableDescription": "No delivery or pickup option is available at the moment. Please try again later.",
+    "emptyTitle": "Your cart is empty",
+    "emptyDescription": "Add something to your cart before checking out.",
+    "continueShopping": "Continue shopping",
+    "backToCart": "Back to cart"
+  },
+  "contact": {
+    "legend": "Contact details",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "fulfillment": {
+    "legend": "Delivery or pickup",
+    "free": "Free",
+    "method": {
+      "DELIVERY": "Delivery",
+      "PICKUP": "Store pickup"
+    },
+    "instructions": {
+      "DELIVERY": "Delivery information:",
+      "PICKUP": "Pickup instructions:"
+    }
+  },
+  "address": {
+    "legend": "Delivery address",
+    "city": "City",
+    "street": "Street",
+    "houseNumber": "House number",
+    "apartment": "Apartment (optional)",
+    "postalCode": "Postal code (optional)",
+    "notes": "Notes for the courier (optional)"
+  },
+  "summary": {
+    "title": "Order summary",
+    "items": "Items in your order",
+    "chooseMethod": "Choose delivery or pickup to see your total.",
+    "loading": "Calculating your total",
+    "error": "We couldn't calculate your total",
+    "unavailableName": "Item no longer available",
+    "size": "Size:",
+    "color": "Color:",
+    "quantity": "Qty:",
+    "itemUnavailable": "No longer available.",
+    "itemInsufficientStock": "Not enough stock for this quantity.",
+    "itemPriceChanged": "Price changed since you added this item.",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery",
+    "total": "Total",
+    "priceChanged": "Some prices have changed since you added the items. Review the total before paying.",
+    "blocked": "Some items are unavailable or short on stock. Update your cart to continue.",
+    "reviewCart": "Review your cart"
+  },
+  "submit": {
+    "pay": "Continue to payment",
+    "paying": "Starting payment…"
+  },
+  "errors": {
+    "totalChanged": "Prices have changed. Review the new total, then continue to payment.",
+    "itemsUnavailable": "Some items are no longer available. Review your order.",
+    "redirectFailed": "We couldn't open the payment page. Please try again.",
+    "paymentNotStarted": "The payment was not started."
+  },
+  "validation": {
+    "fullNameRequired": "Enter your full name.",
+    "fullNameTooShort": "Enter at least {{fullNameMin}} characters.",
+    "fullNameTooLong": "Use at most {{fullNameMax}} characters.",
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Enter a valid email address.",
+    "emailTooLong": "Use at most {{emailMax}} characters.",
+    "phoneRequired": "Enter your phone number.",
+    "phoneInvalid": "Enter a valid phone number (digits, spaces, +, - and parentheses).",
+    "fulfillmentRequired": "Choose delivery or pickup.",
+    "cityRequired": "Enter the city.",
+    "cityTooLong": "Use at most {{cityMax}} characters.",
+    "streetRequired": "Enter the street.",
+    "streetTooLong": "Use at most {{streetMax}} characters.",
+    "houseNumberRequired": "Enter the house number.",
+    "houseNumberTooLong": "Use at most {{houseNumberMax}} characters.",
+    "apartmentTooLong": "Use at most {{apartmentMax}} characters.",
+    "postalCodeInvalid": "Enter a valid postal code (3–10 letters or digits).",
+    "notesTooLong": "Use at most {{notesMax}} characters.",
+    "invalid": "Check this value."
+  },
+  "mockPayment": {
+    "pageTitle": "Simulated payment",
+    "title": "Simulated payment",
+    "notice": "Simulated payment — no card is needed and nothing is charged.",
+    "amount": "Amount",
+    "loading": "Loading payment",
+    "pay": "Pay (simulate success)",
+    "decline": "Simulate decline",
+    "cancel": "Cancel",
+    "processing": "Sending your choice…",
+    "error": "We couldn't load this payment",
+    "notFoundTitle": "Payment not found",
+    "notFoundDescription": "This payment link is not valid.",
+    "expiredTitle": "This payment has expired",
+    "expiredDescription": "Nothing was charged. Return to checkout to start a new payment.",
+    "completedTitle": "This payment is already finished",
+    "completedDescription": "Return to your cart to continue shopping.",
+    "completeFailed": "We couldn't complete this step.",
+    "backToCheckout": "Back to checkout",
+    "goToCart": "Go to cart"
+  },
+  "result": {
+    "pageTitle": "Payment status",
+    "processingTitle": "Confirming your payment",
+    "processingDescription": "This usually takes a few seconds. Please keep this page open.",
+    "slowTitle": "Your payment is still processing",
+    "slowDescription": "Please check again in a moment. Don't pay again: your order is confirmed as soon as the payment completes.",
+    "checkAgain": "Check again",
+    "missingTitle": "We can't show this payment",
+    "missingDescription": "This payment was not started in this browser tab. Your cart is still saved.",
+    "errorTitle": "We couldn't check your payment",
+    "failedTitle": "Your payment was declined",
+    "failedDescription": "Nothing was charged and your cart is unchanged. You can try again.",
+    "cancelledTitle": "Payment cancelled",
+    "cancelledDescription": "Nothing was charged and your cart is unchanged.",
+    "expiredTitle": "Your payment session expired",
+    "expiredDescription": "Nothing was charged. Return to checkout to pay again.",
+    "refundedTitle": "An item sold out while you were paying",
+    "refundedDescription": "Your payment was refunded in full. Review your cart and try again.",
+    "confirmed": "Payment confirmed. Opening your order…",
+    "tryAgain": "Try again",
+    "backToCheckout": "Back to checkout",
+    "goToCart": "Go to cart"
+  }
+}

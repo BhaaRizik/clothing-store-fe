@@ -137,6 +137,8 @@ export type ReceivedRequest = { method: string; path: string; acceptLanguage: st
 
 export type StoreApi = {
   cartLines: () => CartLine[]
+  /** The cart as `GET /cart` returns it now (English names). */
+  cart: () => Record<string, unknown> & { items: Record<string, unknown>[]; subtotal: Money }
   requests: string[]
   received: ReceivedRequest[]
 }
@@ -270,7 +272,7 @@ export async function mockStoreApi(page: Page, { cart = [], contentLanguage }: S
     return json(route, { status: 404, code: 'NOT_MOCKED', detail: `No mock for ${method} ${path}` }, 404)
   })
 
-  return { cartLines: () => lines.map((line) => ({ ...line })), requests, received }
+  return { cartLines: () => lines.map((line) => ({ ...line })), cart: cartResponse, requests, received }
 }
 
 export async function seedCartId(page: Page): Promise<void> {

@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
+import { ButtonLink } from '@/shared/components/ui/Button'
 import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import type { CartResponse } from '../types/cart'
 
@@ -39,6 +40,10 @@ const Subtotal = styled.div`
   font-weight: ${({ theme }) => theme.fontWeights.bold};
 `
 
+const CheckoutLink = styled(ButtonLink)`
+  margin-top: ${({ theme }) => theme.space.xs};
+`
+
 const Note = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.sm};
   color: ${({ theme }) => theme.colors.textMuted};
@@ -48,7 +53,10 @@ type CartSummaryProps = {
   cart: CartResponse
 }
 
-/** Item count and the backend-computed subtotal. There is no checkout yet, so there is no checkout action. */
+/**
+ * Item count, the backend-computed subtotal and the way to checkout. Availability and prices are revalidated by the
+ * checkout page, which blocks payment while an item is unavailable.
+ */
 export function CartSummary({ cart }: CartSummaryProps) {
   const titleId = useId()
   const { t } = useTranslation('cart')
@@ -70,6 +78,7 @@ export function CartSummary({ cart }: CartSummaryProps) {
       </Rows>
       {hasExcluded && <Note>{t('summary.excludedNote')}</Note>}
       <Note>{t('summary.shippingNote')}</Note>
+      <CheckoutLink to="/checkout">{t('summary.checkout')}</CheckoutLink>
     </Section>
   )
 }
