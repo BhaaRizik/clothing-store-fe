@@ -1,0 +1,131 @@
+{
+  "status": {
+    "NEW": "חדשה",
+    "PROCESSING": "בטיפול",
+    "SHIPPED": "נשלחה",
+    "DELIVERED": "נמסרה",
+    "READY_FOR_PICKUP": "מוכנה לאיסוף",
+    "PICKED_UP": "נאספה"
+  },
+  "method": {
+    "DELIVERY": "משלוח",
+    "PICKUP": "איסוף"
+  },
+  "paymentStatus": {
+    "PAID": "שולמה"
+  },
+  "list": {
+    "pageTitle": "הזמנות",
+    "title": "הזמנות",
+    "loading": "טוען הזמנות",
+    "caption": "הזמנות, מיון: {{sort}}",
+    "resultsTitle": "תוצאות",
+    "totalOrders": "הזמנות שנמצאו: {{total, number}}",
+    "updating": "מעדכן תוצאות",
+    "columns": {
+      "orderNumber": "מספר הזמנה",
+      "date": "תאריך",
+      "customer": "לקוח/ה",
+      "method": "שיטה",
+      "items": "פריטים",
+      "total": "סה״כ",
+      "payment": "תשלום",
+      "status": "סטטוס"
+    },
+    "emptyTitle": "אין עדיין הזמנות",
+    "emptyDescription": "הזמנות יופיעו כאן אחרי שלקוחות ישלימו את התשלום.",
+    "noMatchesTitle": "אין הזמנות שתואמות את המסננים",
+    "noMatchesDescription": "שנו את המסננים או נקו אותם כדי לראות את כל ההזמנות.",
+    "pageEmptyTitle": "אין הזמנות בעמוד הזה",
+    "pageEmptyDescription": "הרשימה קצרה יותר ממספר העמוד הזה.",
+    "firstPage": "מעבר לעמוד הראשון",
+    "error": "לא הצלחנו לטעון את ההזמנות"
+  },
+  "filters": {
+    "title": "סינון הזמנות",
+    "status": "סטטוס",
+    "method": "שיטה",
+    "any": "הכול",
+    "orderNumber": "מספר הזמנה",
+    "orderNumberHint": "מספר מלא, לדוגמה CS-20261208-ABC234",
+    "from": "מתאריך",
+    "to": "עד תאריך",
+    "sort": "מיון לפי",
+    "apply": "החלת מסננים",
+    "clear": "ניקוי מסננים",
+    "sortOptions": {
+      "newest": "החדשות קודם",
+      "oldest": "הישנות קודם",
+      "total_desc": "סכום: מהגבוה לנמוך",
+      "total_asc": "סכום: מהנמוך לגבוה"
+    },
+    "validation": {
+      "orderNumberInvalid": "הזינו מספר הזמנה מלא, לדוגמה CS-20261208-ABC234.",
+      "dateInvalid": "הזינו תאריך תקין.",
+      "dateRangeInvalid": "תאריך הסיום צריך להיות זהה לתאריך ההתחלה או מאוחר ממנו."
+    }
+  },
+  "pagination": {
+    "label": "עמודים",
+    "previous": "העמוד הקודם",
+    "next": "העמוד הבא",
+    "pageOf": "עמוד {{page, number}} מתוך {{pages, number}}"
+  },
+  "details": {
+    "pageTitle": "הזמנה {{orderNumber}}",
+    "title": "הזמנה {{orderNumber}}",
+    "loading": "טוען את ההזמנה",
+    "backToList": "חזרה להזמנות",
+    "createdAt": "תאריך ההזמנה",
+    "updatedAt": "עדכון אחרון",
+    "payment": "תשלום",
+    "paymentStatus": "סטטוס תשלום",
+    "provider": "ספק תשלום",
+    "providerPaymentId": "מזהה תשלום אצל הספק",
+    "fulfillmentStatus": "סטטוס טיפול",
+    "contact": "לקוח/ה",
+    "name": "שם",
+    "email": "אימייל",
+    "phone": "טלפון",
+    "fulfillment": "משלוח או איסוף",
+    "method": "שיטה",
+    "address": "כתובת",
+    "apartment": "דירה {{apartment}}",
+    "notes": "הערות",
+    "noAddress": "לא נמסרה כתובת.",
+    "pickupInstructions": "הוראות איסוף",
+    "items": "פריטים",
+    "sku": "מק״ט",
+    "size": "מידה",
+    "color": "צבע",
+    "quantity": "כמות",
+    "unitPrice": "מחיר ליחידה",
+    "lineTotal": "סה״כ לשורה",
+    "unavailableName": "פריט",
+    "notAvailable": "לא זמין",
+    "totals": "סיכום",
+    "subtotal": "סכום ביניים",
+    "discount": "הנחה",
+    "deliveryFee": "דמי משלוח",
+    "total": "סה״כ",
+    "notFoundTitle": "ההזמנה לא נמצאה",
+    "notFoundDescription": "אין הזמנה עם המספר הזה.",
+    "error": "לא הצלחנו לטעון את ההזמנה"
+  },
+  "statusUpdate": {
+    "title": "עדכון סטטוס טיפול",
+    "current": "הסטטוס הנוכחי",
+    "next": "סטטוס חדש",
+    "submit": "עדכון סטטוס",
+    "confirmTitle": "אישור שינוי הסטטוס",
+    "confirmQuestion": "לשנות את הסטטוס של הזמנה {{orderNumber}} מ„{{from}}” ל„{{to}}”?",
+    "confirm": "כן, לשנות סטטוס",
+    "cancel": "ביטול",
+    "updating": "מעדכן…",
+    "final": "סטטוס סופי — אין שינויים נוספים.",
+    "success": "הסטטוס עודכן ל„{{status}}”.",
+    "conflict": "מישהו אחר שינה את ההזמנה הזו. הפרטים העדכניים נטענו מחדש.",
+    "notAllowed": "לא ניתן לבצע את שינוי הסטטוס הזה במצב הנוכחי של ההזמנה. הפרטים העדכניים נטענו מחדש.",
+    "failed": "לא הצלחנו לעדכן את הסטטוס."
+  }
+}

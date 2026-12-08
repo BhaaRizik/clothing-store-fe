@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import styled from 'styled-components'
 import { CartLink } from '@/features/cart'
 import { media } from '@/shared/theme/theme'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { useFocusMainOnNavigation } from './useFocusMainOnNavigation'
 
 // Evaluated once at load; avoids an impure call during render.
 const COPYRIGHT_YEAR = new Date().getFullYear()
@@ -115,21 +115,6 @@ const Footer = styled.footer`
   color: ${({ theme }) => theme.colors.textMuted};
   border-top: 1px solid ${({ theme }) => theme.colors.border};
 `
-
-/** Moves focus to <main> after client-side navigation so screen-reader users hear the new page. */
-function useFocusMainOnNavigation() {
-  const { pathname } = useLocation()
-  const mainRef = useRef<HTMLElement>(null)
-  const previousPathname = useRef(pathname)
-
-  useEffect(() => {
-    if (previousPathname.current === pathname) return
-    previousPathname.current = pathname
-    mainRef.current?.focus({ preventScroll: true })
-  }, [pathname])
-
-  return mainRef
-}
 
 export function RootLayout() {
   const mainRef = useFocusMainOnNavigation()

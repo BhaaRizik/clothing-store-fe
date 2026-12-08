@@ -6,7 +6,7 @@ import type { AdminLoginRequest, AdminProfile, AdminTokenResponse } from '../typ
  * Admin calls carry the token explicitly. The shared client never adds `Authorization`,
  * so storefront and cart requests are sent without credentials.
  */
-const withBearer = (accessToken: string) => ({ headers: { Authorization: `Bearer ${accessToken}` } })
+export const withBearer = (accessToken: string) => ({ headers: { Authorization: `Bearer ${accessToken}` } })
 
 /** Rejects with ApiError 401 INVALID_CREDENTIALS, 429 TOO_MANY_LOGIN_ATTEMPTS or 400 VALIDATION_ERROR. */
 export async function loginAdmin(body: AdminLoginRequest): Promise<AdminTokenResponse> {

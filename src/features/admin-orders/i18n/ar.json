@@ -1,0 +1,131 @@
+{
+  "status": {
+    "NEW": "جديد",
+    "PROCESSING": "قيد المعالجة",
+    "SHIPPED": "تم الشحن",
+    "DELIVERED": "تم التسليم",
+    "READY_FOR_PICKUP": "جاهز للاستلام",
+    "PICKED_UP": "تم الاستلام"
+  },
+  "method": {
+    "DELIVERY": "توصيل",
+    "PICKUP": "استلام"
+  },
+  "paymentStatus": {
+    "PAID": "مدفوع"
+  },
+  "list": {
+    "pageTitle": "الطلبات",
+    "title": "الطلبات",
+    "loading": "جارٍ تحميل الطلبات",
+    "caption": "الطلبات، الترتيب: {{sort}}",
+    "resultsTitle": "النتائج",
+    "totalOrders": "الطلبات التي تم العثور عليها: {{total, number}}",
+    "updating": "جارٍ تحديث النتائج",
+    "columns": {
+      "orderNumber": "رقم الطلب",
+      "date": "التاريخ",
+      "customer": "العميل",
+      "method": "الطريقة",
+      "items": "المنتجات",
+      "total": "الإجمالي",
+      "payment": "الدفع",
+      "status": "الحالة"
+    },
+    "emptyTitle": "لا توجد طلبات بعد",
+    "emptyDescription": "تظهر الطلبات هنا بعد أن يُكمل العملاء الدفع.",
+    "noMatchesTitle": "لا توجد طلبات تطابق عوامل التصفية",
+    "noMatchesDescription": "غيّر عوامل التصفية أو امسحها لعرض جميع الطلبات.",
+    "pageEmptyTitle": "لا توجد طلبات في هذه الصفحة",
+    "pageEmptyDescription": "القائمة أقصر من رقم هذه الصفحة.",
+    "firstPage": "الانتقال إلى الصفحة الأولى",
+    "error": "تعذّر تحميل الطلبات"
+  },
+  "filters": {
+    "title": "تصفية الطلبات",
+    "status": "الحالة",
+    "method": "الطريقة",
+    "any": "الكل",
+    "orderNumber": "رقم الطلب",
+    "orderNumberHint": "الرقم الكامل، مثل CS-20261208-ABC234",
+    "from": "من تاريخ",
+    "to": "إلى تاريخ",
+    "sort": "الترتيب حسب",
+    "apply": "تطبيق عوامل التصفية",
+    "clear": "مسح عوامل التصفية",
+    "sortOptions": {
+      "newest": "الأحدث أولًا",
+      "oldest": "الأقدم أولًا",
+      "total_desc": "الإجمالي: من الأعلى إلى الأدنى",
+      "total_asc": "الإجمالي: من الأدنى إلى الأعلى"
+    },
+    "validation": {
+      "orderNumberInvalid": "أدخل رقم طلب كاملًا، مثل CS-20261208-ABC234.",
+      "dateInvalid": "أدخل تاريخًا صالحًا.",
+      "dateRangeInvalid": "يجب أن يكون تاريخ النهاية مساويًا لتاريخ البداية أو بعده."
+    }
+  },
+  "pagination": {
+    "label": "الصفحات",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "pageOf": "الصفحة {{page, number}} من {{pages, number}}"
+  },
+  "details": {
+    "pageTitle": "الطلب {{orderNumber}}",
+    "title": "الطلب {{orderNumber}}",
+    "loading": "جارٍ تحميل الطلب",
+    "backToList": "العودة إلى الطلبات",
+    "createdAt": "تاريخ الطلب",
+    "updatedAt": "آخر تحديث",
+    "payment": "الدفع",
+    "paymentStatus": "حالة الدفع",
+    "provider": "مزوّد الدفع",
+    "providerPaymentId": "معرّف الدفع لدى المزوّد",
+    "fulfillmentStatus": "حالة التنفيذ",
+    "contact": "العميل",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "fulfillment": "التوصيل أو الاستلام",
+    "method": "الطريقة",
+    "address": "العنوان",
+    "apartment": "شقة {{apartment}}",
+    "notes": "ملاحظات",
+    "noAddress": "لم يتم تقديم عنوان.",
+    "pickupInstructions": "تعليمات الاستلام",
+    "items": "المنتجات",
+    "sku": "رمز المنتج",
+    "size": "المقاس",
+    "color": "اللون",
+    "quantity": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "lineTotal": "إجمالي السطر",
+    "unavailableName": "منتج",
+    "notAvailable": "غير متوفر",
+    "totals": "الملخص",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "deliveryFee": "رسوم التوصيل",
+    "total": "الإجمالي",
+    "notFoundTitle": "لم يتم العثور على الطلب",
+    "notFoundDescription": "لا يوجد طلب بهذا الرقم.",
+    "error": "تعذّر تحميل هذا الطلب"
+  },
+  "statusUpdate": {
+    "title": "تحديث حالة التنفيذ",
+    "current": "الحالة الحالية",
+    "next": "الحالة الجديدة",
+    "submit": "تحديث الحالة",
+    "confirmTitle": "تأكيد تغيير الحالة",
+    "confirmQuestion": "هل تريد تغيير حالة الطلب {{orderNumber}} من «{{from}}» إلى «{{to}}»؟",
+    "confirm": "نعم، غيّر الحالة",
+    "cancel": "إلغاء",
+    "updating": "جارٍ التحديث…",
+    "final": "حالة نهائية — لا مزيد من التغييرات.",
+    "success": "تم تحديث الحالة إلى «{{status}}».",
+    "conflict": "قام شخص آخر بتغيير هذا الطلب. تمت إعادة تحميل أحدث التفاصيل.",
+    "notAllowed": "لا يُسمح بتغيير الحالة هذا للطلب في وضعه الحالي. تمت إعادة تحميل أحدث التفاصيل.",
+    "failed": "تعذّر تحديث الحالة."
+  }
+}

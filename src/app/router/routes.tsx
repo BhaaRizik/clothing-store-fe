@@ -74,8 +74,8 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
           {
             path: 'login',
             lazy: async () => {
-              const { AdminLoginPage, adminLoginLoader } = await import('@/features/admin/routes')
-              return { Component: AdminLoginPage, loader: adminLoginLoader }
+              const { AdminLoginPage, createAdminLoginLoader } = await import('@/features/admin/routes')
+              return { Component: AdminLoginPage, loader: createAdminLoginLoader(queryClient) }
             },
           },
           {
@@ -88,6 +88,14 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
               {
                 index: true,
                 lazy: async () => ({ Component: (await import('@/features/admin/routes')).AdminHomePage }),
+              },
+              {
+                path: 'orders',
+                lazy: async () => ({ Component: (await import('@/features/admin-orders/routes')).AdminOrdersPage }),
+              },
+              {
+                path: 'orders/:orderNumber',
+                lazy: async () => ({ Component: (await import('@/features/admin-orders/routes')).AdminOrderDetailsPage }),
               },
               { path: '*', Component: NotFoundPage },
             ],
