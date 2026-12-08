@@ -2,7 +2,9 @@
   "layout": {
     "area": "الإدارة",
     "signedInLabel": "تم تسجيل الدخول باسم",
-    "signOut": "تسجيل الخروج"
+    "signOut": "تسجيل الخروج",
+    "navLabel": "الإدارة",
+    "orders": "الطلبات"
   },
   "login": {
     "pageTitle": "دخول المسؤول",
@@ -34,6 +36,8 @@
   "home": {
     "pageTitle": "الإدارة",
     "title": "إدارة المتجر",
-    "signedInAs": "تم تسجيل الدخول باسم {{email}}"
+    "signedInAs": "تم تسجيل الدخول باسم {{email}}",
+    "ordersLink": "إدارة الطلبات",
+    "ordersDescription": "عرض الطلبات وتحديث حالة تنفيذها."
   }
 }

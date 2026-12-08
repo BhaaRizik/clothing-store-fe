@@ -1,0 +1,131 @@
+{
+  "status": {
+    "NEW": "New",
+    "PROCESSING": "Processing",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "READY_FOR_PICKUP": "Ready for pickup",
+    "PICKED_UP": "Picked up"
+  },
+  "method": {
+    "DELIVERY": "Delivery",
+    "PICKUP": "Pickup"
+  },
+  "paymentStatus": {
+    "PAID": "Paid"
+  },
+  "list": {
+    "pageTitle": "Orders",
+    "title": "Orders",
+    "loading": "Loading orders",
+    "caption": "Orders, sorted: {{sort}}",
+    "resultsTitle": "Results",
+    "totalOrders": "Orders found: {{total, number}}",
+    "updating": "Updating results",
+    "columns": {
+      "orderNumber": "Order number",
+      "date": "Date",
+      "customer": "Customer",
+      "method": "Method",
+      "items": "Items",
+      "total": "Total",
+      "payment": "Payment",
+      "status": "Status"
+    },
+    "emptyTitle": "No orders yet",
+    "emptyDescription": "Orders appear here once customers complete checkout.",
+    "noMatchesTitle": "No orders match these filters",
+    "noMatchesDescription": "Change the filters or clear them to see all orders.",
+    "pageEmptyTitle": "This page has no orders",
+    "pageEmptyDescription": "The list is shorter than this page number.",
+    "firstPage": "Go to the first page",
+    "error": "We couldn't load the orders"
+  },
+  "filters": {
+    "title": "Filter orders",
+    "status": "Status",
+    "method": "Method",
+    "any": "Any",
+    "orderNumber": "Order number",
+    "orderNumberHint": "Exact number, for example CS-20261208-ABC234",
+    "from": "From date",
+    "to": "To date",
+    "sort": "Sort by",
+    "apply": "Apply filters",
+    "clear": "Clear filters",
+    "sortOptions": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "total_desc": "Total: high to low",
+      "total_asc": "Total: low to high"
+    },
+    "validation": {
+      "orderNumberInvalid": "Enter a full order number, for example CS-20261208-ABC234.",
+      "dateInvalid": "Enter a valid date.",
+      "dateRangeInvalid": "The end date must be the same as or after the start date."
+    }
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageOf": "Page {{page, number}} of {{pages, number}}"
+  },
+  "details": {
+    "pageTitle": "Order {{orderNumber}}",
+    "title": "Order {{orderNumber}}",
+    "loading": "Loading the order",
+    "backToList": "Back to orders",
+    "createdAt": "Placed",
+    "updatedAt": "Last updated",
+    "payment": "Payment",
+    "paymentStatus": "Payment status",
+    "provider": "Provider",
+    "providerPaymentId": "Provider payment ID",
+    "fulfillmentStatus": "Fulfillment status",
+    "contact": "Customer",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "fulfillment": "Fulfillment",
+    "method": "Method",
+    "address": "Address",
+    "apartment": "Apartment {{apartment}}",
+    "notes": "Notes",
+    "noAddress": "No address was provided.",
+    "pickupInstructions": "Pickup instructions",
+    "items": "Items",
+    "sku": "SKU",
+    "size": "Size",
+    "color": "Color",
+    "quantity": "Quantity",
+    "unitPrice": "Unit price",
+    "lineTotal": "Line total",
+    "unavailableName": "Item",
+    "notAvailable": "Not available",
+    "totals": "Totals",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "deliveryFee": "Delivery fee",
+    "total": "Total",
+    "notFoundTitle": "Order not found",
+    "notFoundDescription": "There is no order with this number.",
+    "error": "We couldn't load this order"
+  },
+  "statusUpdate": {
+    "title": "Update fulfillment status",
+    "current": "Current status",
+    "next": "New status",
+    "submit": "Update status",
+    "confirmTitle": "Confirm the status change",
+    "confirmQuestion": "Change the status of order {{orderNumber}} from {{from}} to {{to}}?",
+    "confirm": "Yes, change status",
+    "cancel": "Cancel",
+    "updating": "Updating…",
+    "final": "Final status — no further changes.",
+    "success": "Status updated to {{status}}.",
+    "conflict": "This order was changed by someone else. The latest details have been reloaded.",
+    "notAllowed": "This status change is not allowed for the order as it is now. The latest details have been reloaded.",
+    "failed": "We couldn't update the status."
+  }
+}

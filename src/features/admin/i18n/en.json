@@ -2,7 +2,9 @@
   "layout": {
     "area": "Admin",
     "signedInLabel": "Signed in as",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "navLabel": "Admin",
+    "orders": "Orders"
   },
   "login": {
     "pageTitle": "Admin sign in",
@@ -30,6 +32,8 @@
   "home": {
     "pageTitle": "Admin",
     "title": "Store administration",
-    "signedInAs": "Signed in as {{email}}"
+    "signedInAs": "Signed in as {{email}}",
+    "ordersLink": "Manage orders",
+    "ordersDescription": "View orders and update their fulfillment status."
   }
 }

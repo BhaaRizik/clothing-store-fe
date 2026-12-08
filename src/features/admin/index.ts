@@ -1,3 +1,6 @@
 export { AdminAccount } from './components/AdminAccount'
 export { adminSessionStore, useAdminSession } from './hooks/adminSessionStore'
+export { withBearer } from './api/adminApi'
+export { adminKeys } from './hooks/adminKeys'
+export { withAdminSession } from './hooks/adminQueries'
 export type { AdminProfile, AdminSession } from './types/admin'

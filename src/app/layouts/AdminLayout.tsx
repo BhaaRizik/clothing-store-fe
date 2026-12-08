@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import styled from 'styled-components'
-import { AdminAccount } from '@/features/admin'
+import { AdminAccount, useAdminSession } from '@/features/admin'
 import { media } from '@/shared/theme/theme'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { useFocusMainOnNavigation } from './useFocusMainOnNavigation'
 
 const Shell = styled.div`
   display: flex;
@@ -60,15 +61,46 @@ const Area = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
 `
 
+const NavList = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.md};
+  list-style: none;
+  margin: 0;
+  padding: 0;
+`
+
+const NavItem = styled(NavLink)`
+  text-decoration: none;
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  padding: ${({ theme }) => `${theme.space.xs} 0`};
+  border-bottom: 2px solid transparent;
+
+  &:hover,
+  &[aria-current='page'] {
+    border-bottom-color: currentColor;
+  }
+`
+
 const Main = styled.main`
   flex: 1;
   padding: ${({ theme }) => `${theme.space.xl} 0 ${theme.space.xxl}`};
+
+  &:focus {
+    outline: none;
+  }
 `
 
-/** Layout of the admin area: store name with the admin label, language, and (when signed in) the admin's account. */
+/**
+ * Layout of the admin area: store name with the admin label, admin navigation (when signed in), language, and the
+ * admin's account.
+ */
 export function AdminLayout() {
   const { t } = useTranslation('admin')
   const { t: tCommon } = useTranslation('common')
+  const session = useAdminSession()
+  const mainRef = useFocusMainOnNavigation()
 
   return (
     <Shell>
@@ -79,12 +111,21 @@ export function AdminLayout() {
             <Area>{t('layout.area')}</Area>
           </Brand>
           <HeaderEnd>
+            {session && (
+              <nav aria-label={t('layout.navLabel')}>
+                <NavList>
+                  <li>
+                    <NavItem to="/admin/orders">{t('layout.orders')}</NavItem>
+                  </li>
+                </NavList>
+              </nav>
+            )}
             <LanguageSwitcher />
             <AdminAccount />
           </HeaderEnd>
         </HeaderInner>
       </Header>
-      <Main id="main-content">
+      <Main id="main-content" ref={mainRef} tabIndex={-1}>
         <Container>
           <Outlet />
         </Container>

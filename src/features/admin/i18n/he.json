@@ -2,7 +2,9 @@
   "layout": {
     "area": "ניהול",
     "signedInLabel": "מחובר/ת בתור",
-    "signOut": "התנתקות"
+    "signOut": "התנתקות",
+    "navLabel": "ניהול",
+    "orders": "הזמנות"
   },
   "login": {
     "pageTitle": "כניסת מנהל",
@@ -31,6 +33,8 @@
   "home": {
     "pageTitle": "ניהול",
     "title": "ניהול החנות",
-    "signedInAs": "מחובר/ת בתור {{email}}"
+    "signedInAs": "מחובר/ת בתור {{email}}",
+    "ordersLink": "ניהול הזמנות",
+    "ordersDescription": "צפייה בהזמנות ועדכון סטטוס הטיפול בהן."
   }
 }

@@ -35,8 +35,17 @@ export function createAdminGuardLoader(queryClient: QueryClient) {
   }
 }
 
-/** A signed-in admin does not see the login page: they continue to `redirectTo` (when safe) or `/admin`. */
-export function adminLoginLoader({ request }: LoaderFunctionArgs) {
-  if (!adminSessionStore.get()) return null
-  throw redirect(safeAdminRedirect(new URL(request.url).searchParams.get('redirectTo')))
+/**
+ * A signed-in admin does not see the login page: they continue to `redirectTo` (when safe) or `/admin`.
+ * Every end of a session in the admin area (401, expiry, sign-out) leads here, so without a session any cached
+ * admin data (profile, orders with customer details) is removed.
+ */
+export function createAdminLoginLoader(queryClient: QueryClient) {
+  return function adminLoginLoader({ request }: LoaderFunctionArgs) {
+    if (!adminSessionStore.get()) {
+      queryClient.removeQueries({ queryKey: adminKeys.all })
+      return null
+    }
+    throw redirect(safeAdminRedirect(new URL(request.url).searchParams.get('redirectTo')))
+  }
 }
