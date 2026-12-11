@@ -165,8 +165,11 @@ describe('admin area guard', () => {
     try {
       adminSessionStore.set({ accessToken: ADMIN_TOKEN, expiresAt: new Date(Date.now() + 60_000).toISOString() })
       const backend = installFakeBackend({ 'GET /admin/me': () => ok(adminProfile) })
-      const { router } = renderApp('/admin')
+      const { router, queryClient } = renderApp('/admin')
       await screen.findByRole('heading', { level: 1, name: 'Store administration' })
+      // The test client has staleTime 0, so mounting the page refetches /admin/me; that request can still be on its
+      // way to the fake backend when the heading appears (slow machines). Count only once nothing is in flight.
+      await waitFor(() => expect(queryClient.isFetching()).toBe(0))
       const requestsBefore = backend.sent.length
 
       await act(() => vi.advanceTimersByTimeAsync(60_000))

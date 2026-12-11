@@ -2,7 +2,9 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useForm, useWatch, type FieldError } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import styled from 'styled-components'
+import { signInPath, useCustomerSession } from '@/features/auth'
 import { describeError } from '@/shared/api/errorCopy'
 import { ErrorState } from '@/shared/components/ErrorState'
 import { LoadingState } from '@/shared/components/LoadingState'
@@ -21,11 +23,11 @@ import {
   type CheckoutFormValues,
   type ValidationKey,
 } from '../schemas/checkoutSchema'
-import type { CheckoutOptionsResponse } from '../types/checkout'
+import type { CheckoutContact, CheckoutOptionsResponse } from '../types/checkout'
 import { isCartGone, toPaymentFailure } from '../utils/paymentFailure'
 import { CheckoutEmptyState } from './CheckoutEmptyState'
 import { CheckoutSummary } from './CheckoutSummary'
-import { Fieldset, FormField, Input, Legend, TextArea } from './FormField'
+import { Fieldset, FormField, Input, Legend, TextArea } from '@/shared/components/ui/FormField'
 import { FulfillmentOptions } from './FulfillmentOptions'
 
 const Layout = styled.form`
@@ -84,14 +86,18 @@ type CheckoutFormProps = {
   options: CheckoutOptionsResponse
   /** The cart is gone or empty on the server: the page reloads the cart and shows its empty state. */
   onCartGone: () => void
+  /** The signed-in customer's details, prefilled into the (editable) contact fields. */
+  contactDefaults?: Partial<CheckoutContact>
 }
+
+const CHECKOUT_PATH = '/checkout'
 
 /**
  * Contact, fulfillment and (for delivery) address, next to the backend's quote for the chosen method. Paying sends
  * the quoted total as `expectedTotal`; if the backend's total or availability changed, the quote is reloaded and the
  * customer reviews it before paying again.
  */
-export function CheckoutForm({ cartId, options, onCartGone }: CheckoutFormProps) {
+export function CheckoutForm({ cartId, options, onCartGone, contactDefaults }: CheckoutFormProps) {
   const { t } = useTranslation('checkout')
   const { t: tCommon } = useTranslation('common')
   const idPrefix = useId()
@@ -100,6 +106,8 @@ export function CheckoutForm({ cartId, options, onCartGone }: CheckoutFormProps)
   const [redirecting, setRedirecting] = useState(false)
   const startPayment = useStartPayment()
   const followRedirect = useFollowRedirect()
+  const navigate = useNavigate()
+  const customerToken = useCustomerSession()?.accessToken ?? null
   const methods = options.fulfillmentMethods
   const {
     register,
@@ -109,7 +117,7 @@ export function CheckoutForm({ cartId, options, onCartGone }: CheckoutFormProps)
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormInput, unknown, CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
-    defaultValues: emptyCheckoutForm(methods.length === 1 ? methods[0]?.method : undefined),
+    defaultValues: emptyCheckoutForm(methods.length === 1 ? methods[0]?.method : undefined, contactDefaults),
     shouldFocusError: true,
   })
   // Registered in page order, so the first invalid field in the page is the one focused after validation.
@@ -149,7 +157,7 @@ export function CheckoutForm({ cartId, options, onCartGone }: CheckoutFormProps)
     if (busy || !quote || !quoteReady || !quote.canPay) return
     setNotice(null)
     try {
-      const payment = await startPayment.mutateAsync({ cartId, body: toStartPaymentRequest(values, quote.total) })
+      const payment = await startPayment.mutateAsync({ cartId, body: toStartPaymentRequest(values, quote.total), customerToken })
       setRedirecting(true)
       if (!followRedirect(payment.redirectUrl)) {
         setRedirecting(false)
@@ -165,6 +173,10 @@ export function CheckoutForm({ cartId, options, onCartGone }: CheckoutFormProps)
           return
         case 'cartGone':
           onCartGone()
+          return
+        case 'signInRequired':
+          // The customer's session was rejected and has been ended: sign in again, then come back to checkout.
+          void navigate(signInPath(CHECKOUT_PATH), { replace: true })
           return
         case 'fields':
           failure.fields.forEach((field, index) =>

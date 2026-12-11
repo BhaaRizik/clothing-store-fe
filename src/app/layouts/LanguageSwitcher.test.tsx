@@ -29,7 +29,8 @@ describe('LanguageSwitcher', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Your cart' })).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'Linen Shirt' })).toBeInTheDocument()
 
-    // Skip link → brand → Categories → Cart → language select.
+    // Skip link → brand → Categories → Sign in → Cart → language select.
+    await user.tab()
     await user.tab()
     await user.tab()
     await user.tab()

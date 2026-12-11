@@ -1,0 +1,46 @@
+{
+  "paymentStatus": {
+    "PAID": "مدفوع"
+  },
+  "fulfillmentStatus": {
+    "NEW": "تم الاستلام",
+    "PROCESSING": "قيد المعالجة",
+    "SHIPPED": "تم الشحن",
+    "DELIVERED": "تم التسليم",
+    "READY_FOR_PICKUP": "جاهز للاستلام",
+    "PICKED_UP": "تم الاستلام من المتجر"
+  },
+  "list": {
+    "pageTitle": "طلباتي",
+    "title": "طلباتي",
+    "label": "طلباتك، الأحدث أولًا",
+    "loading": "جارٍ تحميل طلباتك",
+    "error": "تعذّر تحميل طلباتك",
+    "emptyTitle": "لا توجد طلبات بعد",
+    "emptyDescription": "ستظهر هنا الطلبات التي تقدّمها أثناء تسجيل الدخول.",
+    "pageEmptyTitle": "لا توجد طلبات في هذه الصفحة",
+    "pageEmptyDescription": "قائمة طلباتك أقصر من رقم هذه الصفحة.",
+    "firstPage": "الانتقال إلى الصفحة الأولى",
+    "orderLink": "الطلب {{orderNumber}}",
+    "date": "التاريخ",
+    "items": "المنتجات",
+    "total": "الإجمالي",
+    "payment": "الدفع",
+    "fulfillment": "الحالة"
+  },
+  "pagination": {
+    "label": "الصفحات",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "pageOf": "الصفحة {{page, number}} من {{pages, number}}"
+  },
+  "details": {
+    "pageTitle": "الطلب {{orderNumber}}",
+    "title": "الطلب {{orderNumber}}",
+    "loading": "جارٍ تحميل الطلب",
+    "backToList": "العودة إلى طلباتي",
+    "error": "تعذّر تحميل هذا الطلب",
+    "notFoundTitle": "الطلب غير موجود",
+    "notFoundDescription": "لم نعثر على هذا الطلب في حسابك."
+  }
+}

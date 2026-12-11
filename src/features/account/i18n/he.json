@@ -1,0 +1,46 @@
+{
+  "paymentStatus": {
+    "PAID": "שולמה"
+  },
+  "fulfillmentStatus": {
+    "NEW": "התקבלה",
+    "PROCESSING": "בטיפול",
+    "SHIPPED": "נשלחה",
+    "DELIVERED": "נמסרה",
+    "READY_FOR_PICKUP": "מוכנה לאיסוף",
+    "PICKED_UP": "נאספה"
+  },
+  "list": {
+    "pageTitle": "ההזמנות שלי",
+    "title": "ההזמנות שלי",
+    "label": "ההזמנות שלך, מהחדשה לישנה",
+    "loading": "טוען את ההזמנות שלך",
+    "error": "לא הצלחנו לטעון את ההזמנות שלך",
+    "emptyTitle": "עדיין אין הזמנות",
+    "emptyDescription": "הזמנות שתבצעו כשאתם מחוברים יופיעו כאן.",
+    "pageEmptyTitle": "אין הזמנות בעמוד הזה",
+    "pageEmptyDescription": "רשימת ההזמנות שלך קצרה ממספר העמוד הזה.",
+    "firstPage": "לעמוד הראשון",
+    "orderLink": "הזמנה {{orderNumber}}",
+    "date": "תאריך",
+    "items": "פריטים",
+    "total": "סה״כ",
+    "payment": "תשלום",
+    "fulfillment": "סטטוס"
+  },
+  "pagination": {
+    "label": "עמודים",
+    "previous": "העמוד הקודם",
+    "next": "העמוד הבא",
+    "pageOf": "עמוד {{page, number}} מתוך {{pages, number}}"
+  },
+  "details": {
+    "pageTitle": "הזמנה {{orderNumber}}",
+    "title": "הזמנה {{orderNumber}}",
+    "loading": "טוען את ההזמנה",
+    "backToList": "חזרה להזמנות שלי",
+    "error": "לא הצלחנו לטעון את ההזמנה",
+    "notFoundTitle": "ההזמנה לא נמצאה",
+    "notFoundDescription": "לא מצאנו את ההזמנה הזו בחשבון שלך."
+  }
+}

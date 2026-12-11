@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "signIn": "כניסה",
+    "myOrders": "ההזמנות שלי",
+    "signOut": "התנתקות"
+  },
+  "fields": {
+    "fullName": "שם מלא",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "phoneOptional": "טלפון (לא חובה)"
+  },
+  "signIn": {
+    "pageTitle": "כניסה",
+    "title": "כניסה",
+    "description": "התחברו כדי לראות את ההזמנות שלכם ולהשלים הזמנה מהר יותר.",
+    "submit": "כניסה",
+    "submitting": "מתחבר…",
+    "noAccount": "חדשים כאן?",
+    "registerLink": "יצירת חשבון",
+    "errors": {
+      "invalidCredentials": "האימייל או הסיסמה שגויים.",
+      "tooManyAttempts_one": "יותר מדי ניסיונות כניסה. נסו שוב בעוד דקה אחת.",
+      "tooManyAttempts_two": "יותר מדי ניסיונות כניסה. נסו שוב בעוד שתי דקות.",
+      "tooManyAttempts_other": "יותר מדי ניסיונות כניסה. נסו שוב בעוד {{count, number}} דקות.",
+      "tooManyAttemptsLater": "יותר מדי ניסיונות כניסה. נסו שוב מאוחר יותר."
+    }
+  },
+  "register": {
+    "pageTitle": "יצירת חשבון",
+    "title": "יצירת חשבון",
+    "description": "עקבו אחרי ההזמנות שלכם והשלימו הזמנה מהר יותר.",
+    "passwordHint": "בין {{passwordMin, number}} ל־{{passwordMax, number}} תווים.",
+    "submit": "יצירת חשבון",
+    "submitting": "יוצר חשבון…",
+    "haveAccount": "כבר יש לכם חשבון?",
+    "signInLink": "כניסה",
+    "signInInstead": "להתחברות"
+  },
+  "validation": {
+    "fullNameRequired": "הזינו את השם המלא.",
+    "fullNameTooShort": "השם המלא צריך להכיל לפחות {{fullNameMin, number}} תווים.",
+    "fullNameTooLong": "השם המלא יכול להכיל עד {{fullNameMax, number}} תווים.",
+    "emailRequired": "הזינו את כתובת האימייל.",
+    "emailInvalid": "הזינו כתובת אימייל תקינה.",
+    "emailTooLong": "כתובת האימייל יכולה להכיל עד {{emailMax, number}} תווים.",
+    "emailTaken": "כבר קיים חשבון עם כתובת האימייל הזו.",
+    "passwordRequired": "הזינו את הסיסמה.",
+    "passwordTooShort": "הסיסמה צריכה להכיל לפחות {{passwordMin, number}} תווים.",
+    "passwordTooLong": "הסיסמה יכולה להכיל עד {{passwordMax, number}} תווים.",
+    "phoneInvalid": "הזינו מספר טלפון תקין, למשל ‎+972 50-123-4567.",
+    "invalid": "בדקו את הערך ונסו שוב."
+  }
+}

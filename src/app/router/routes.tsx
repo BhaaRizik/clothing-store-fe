@@ -1,5 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query'
-import type { RouteObject } from 'react-router'
+import { redirect, type RouteObject } from 'react-router'
 import { RootLayout } from '../layouts/RootLayout'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { PageLoading } from '../pages/PageLoading'
@@ -56,6 +56,40 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
           {
             path: 'orders/:orderNumber',
             lazy: async () => ({ Component: (await import('@/features/orders/pages')).OrderConfirmationPage }),
+          },
+          {
+            path: 'sign-in',
+            lazy: async () => {
+              const { SignInPage, createGuestOnlyLoader } = await import('@/features/auth/routes')
+              return { Component: SignInPage, loader: createGuestOnlyLoader(queryClient) }
+            },
+          },
+          {
+            path: 'register',
+            lazy: async () => {
+              const { RegisterPage, createGuestOnlyLoader } = await import('@/features/auth/routes')
+              return { Component: RegisterPage, loader: createGuestOnlyLoader(queryClient) }
+            },
+          },
+          {
+            // Guard: nothing below renders, and no account data is requested, without a valid customer session.
+            path: 'account',
+            lazy: async () => {
+              const { CustomerSessionGuard, createAccountGuardLoader } = await import('@/features/auth/routes')
+              return { Component: CustomerSessionGuard, loader: createAccountGuardLoader(queryClient) }
+            },
+            children: [
+              { index: true, loader: () => redirect('/account/orders') },
+              {
+                path: 'orders',
+                lazy: async () => ({ Component: (await import('@/features/account/routes')).MyOrdersPage }),
+              },
+              {
+                path: 'orders/:orderNumber',
+                lazy: async () => ({ Component: (await import('@/features/account/routes')).AccountOrderPage }),
+              },
+              { path: '*', Component: NotFoundPage },
+            ],
           },
           { path: '*', Component: NotFoundPage },
         ],
