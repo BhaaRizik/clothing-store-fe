@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "signIn": "تسجيل الدخول",
+    "myOrders": "طلباتي",
+    "signOut": "تسجيل الخروج"
+  },
+  "fields": {
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "phoneOptional": "الهاتف (اختياري)"
+  },
+  "signIn": {
+    "pageTitle": "تسجيل الدخول",
+    "title": "تسجيل الدخول",
+    "description": "سجّل الدخول لعرض طلباتك وإتمام الشراء بشكل أسرع.",
+    "submit": "تسجيل الدخول",
+    "submitting": "جارٍ تسجيل الدخول…",
+    "noAccount": "جديد هنا؟",
+    "registerLink": "إنشاء حساب",
+    "errors": {
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "tooManyAttempts_zero": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد قليل.",
+      "tooManyAttempts_one": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد دقيقة واحدة.",
+      "tooManyAttempts_two": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد دقيقتين.",
+      "tooManyAttempts_few": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد {{count, number}} دقائق.",
+      "tooManyAttempts_many": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد {{count, number}} دقيقة.",
+      "tooManyAttempts_other": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى بعد {{count, number}} دقيقة.",
+      "tooManyAttemptsLater": "محاولات تسجيل دخول كثيرة جدًا. حاول مرة أخرى لاحقًا."
+    }
+  },
+  "register": {
+    "pageTitle": "إنشاء حساب",
+    "title": "إنشاء حساب",
+    "description": "تابع طلباتك وأتمم الشراء بشكل أسرع.",
+    "passwordHint": "من {{passwordMin, number}} إلى {{passwordMax, number}} حرفًا.",
+    "submit": "إنشاء الحساب",
+    "submitting": "جارٍ إنشاء الحساب…",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "signInLink": "تسجيل الدخول",
+    "signInInstead": "سجّل الدخول بدلًا من ذلك"
+  },
+  "validation": {
+    "fullNameRequired": "أدخل اسمك الكامل.",
+    "fullNameTooShort": "يجب أن يتكون الاسم الكامل من {{fullNameMin, number}} أحرف على الأقل.",
+    "fullNameTooLong": "يجب ألا يزيد الاسم الكامل عن {{fullNameMax, number}} حرفًا.",
+    "emailRequired": "أدخل بريدك الإلكتروني.",
+    "emailInvalid": "أدخل عنوان بريد إلكتروني صالحًا.",
+    "emailTooLong": "يجب ألا يزيد البريد الإلكتروني عن {{emailMax, number}} حرفًا.",
+    "emailTaken": "يوجد حساب مسجّل بهذا البريد الإلكتروني بالفعل.",
+    "passwordRequired": "أدخل كلمة المرور.",
+    "passwordTooShort": "يجب أن تتكون كلمة المرور من {{passwordMin, number}} أحرف على الأقل.",
+    "passwordTooLong": "يجب ألا تزيد كلمة المرور عن {{passwordMax, number}} حرفًا.",
+    "phoneInvalid": "أدخل رقم هاتف صالحًا، مثل ‎+972 50-123-4567.",
+    "invalid": "تحقق من هذه القيمة وحاول مرة أخرى."
+  }
+}

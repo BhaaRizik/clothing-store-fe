@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "signIn": "Sign in",
+    "myOrders": "My orders",
+    "signOut": "Sign out"
+  },
+  "fields": {
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "phoneOptional": "Phone (optional)"
+  },
+  "signIn": {
+    "pageTitle": "Sign in",
+    "title": "Sign in",
+    "description": "Sign in to see your orders and check out faster.",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "noAccount": "New here?",
+    "registerLink": "Create an account",
+    "errors": {
+      "invalidCredentials": "Email or password is incorrect.",
+      "tooManyAttempts_one": "Too many sign-in attempts. Try again in {{count, number}} minute.",
+      "tooManyAttempts_other": "Too many sign-in attempts. Try again in {{count, number}} minutes.",
+      "tooManyAttemptsLater": "Too many sign-in attempts. Try again later."
+    }
+  },
+  "register": {
+    "pageTitle": "Create an account",
+    "title": "Create an account",
+    "description": "Keep track of your orders and check out faster.",
+    "passwordHint": "{{passwordMin, number}} to {{passwordMax, number}} characters.",
+    "submit": "Create account",
+    "submitting": "Creating account…",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "signInInstead": "Sign in instead"
+  },
+  "validation": {
+    "fullNameRequired": "Enter your full name.",
+    "fullNameTooShort": "Full name must be at least {{fullNameMin, number}} characters.",
+    "fullNameTooLong": "Full name must be at most {{fullNameMax, number}} characters.",
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Enter a valid email address.",
+    "emailTooLong": "Email must be at most {{emailMax, number}} characters.",
+    "emailTaken": "An account with this email already exists.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Password must be at least {{passwordMin, number}} characters.",
+    "passwordTooLong": "Password must be at most {{passwordMax, number}} characters.",
+    "phoneInvalid": "Enter a valid phone number, for example +972 50-123-4567.",
+    "invalid": "Check this value and try again."
+  }
+}

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { FULFILLMENT_METHODS, type FulfillmentMethod, type StartPaymentRequest } from '../types/checkout'
+import { FULFILLMENT_METHODS, type CheckoutContact, type FulfillmentMethod, type StartPaymentRequest } from '../types/checkout'
 import type { Money } from '@/shared/types/money'
 
 /** Limits mirror the backend's validation of `POST /checkout/payments`. */
@@ -95,8 +95,9 @@ export const checkoutSchema = z
 export type CheckoutFormInput = z.input<typeof checkoutSchema>
 export type CheckoutFormValues = z.output<typeof checkoutSchema>
 
-export const emptyCheckoutForm = (method: FulfillmentMethod | undefined): CheckoutFormInput => ({
-  contact: { fullName: '', email: '', phone: '' },
+/** Initial form values; `contact` prefills the signed-in customer's details (still editable). */
+export const emptyCheckoutForm = (method: FulfillmentMethod | undefined, contact: Partial<CheckoutContact> = {}): CheckoutFormInput => ({
+  contact: { fullName: contact.fullName ?? '', email: contact.email ?? '', phone: contact.phone ?? '' },
   fulfillmentMethod: method as FulfillmentMethod,
   address: { city: '', street: '', houseNumber: '', apartment: '', postalCode: '', notes: '' },
 })

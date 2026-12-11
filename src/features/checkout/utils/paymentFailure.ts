@@ -6,6 +6,7 @@ export type PaymentFailure =
   | { kind: 'totalChanged' }
   | { kind: 'itemsUnavailable' }
   | { kind: 'cartGone' }
+  | { kind: 'signInRequired' }
   | { kind: 'fields'; fields: ServerField[] }
   | { kind: 'other'; error: unknown }
 
@@ -15,6 +16,8 @@ const knownFields = (fieldErrors: readonly ApiFieldError[]): ServerField[] => [
 
 export function toPaymentFailure(error: unknown): PaymentFailure {
   if (!isApiError(error)) return { kind: 'other', error }
+  // Only a request sent with a customer token can be rejected as unauthenticated.
+  if (error.status === 401) return { kind: 'signInRequired' }
   switch (error.code) {
     case 'CHECKOUT_TOTAL_CHANGED':
       return { kind: 'totalChanged' }

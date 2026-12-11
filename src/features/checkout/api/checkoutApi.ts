@@ -1,3 +1,4 @@
+import { customerBearer } from '@/features/auth'
 import { CART_ID_HEADER } from '@/features/cart'
 import { contentLanguageHeaders } from '@/shared/api/contentLanguage'
 import { httpClient } from '@/shared/api/httpClient'
@@ -38,11 +39,20 @@ export async function getCheckoutQuote(cartId: string, body: QuoteRequest, langu
 }
 
 /**
- * Starts paying for the cart. Rejects with 400 VALIDATION_ERROR (field errors), 404 CART_NOT_FOUND, 409 CART_EMPTY,
- * 409 CHECKOUT_ITEMS_UNAVAILABLE or 409 CHECKOUT_TOTAL_CHANGED.
+ * Starts paying for the cart. With `customerToken` the order is placed for the signed-in customer (an invalid or
+ * expired token is rejected with 401); without it, as a guest. Rejects with 400 VALIDATION_ERROR (field errors),
+ * 404 CART_NOT_FOUND, 409 CART_EMPTY, 409 CHECKOUT_ITEMS_UNAVAILABLE or 409 CHECKOUT_TOTAL_CHANGED.
  */
-export async function startPayment(cartId: string, body: StartPaymentRequest, language: Language): Promise<StartPaymentResponse> {
-  const { data } = await httpClient.post<StartPaymentResponse>('/checkout/payments', body, withCart(cartId, language))
+export async function startPayment(
+  cartId: string,
+  body: StartPaymentRequest,
+  language: Language,
+  customerToken: string | null = null,
+): Promise<StartPaymentResponse> {
+  const { headers } = withCart(cartId, language)
+  const { data } = await httpClient.post<StartPaymentResponse>('/checkout/payments', body, {
+    headers: customerToken ? { ...headers, ...customerBearer(customerToken) } : headers,
+  })
   return data
 }
 

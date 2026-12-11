@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import type { FulfillmentMethod, FulfillmentOption } from '../types/checkout'
-import { FieldMessage, Fieldset, Legend } from './FormField'
+import { FieldMessage, Fieldset, Legend } from '@/shared/components/ui/FormField'
 
 const Options = styled.div`
   display: grid;

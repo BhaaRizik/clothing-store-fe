@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import styled from 'styled-components'
+import { AccountNav } from '@/features/auth'
 import { CartLink } from '@/features/cart'
 import { media } from '@/shared/theme/theme'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -133,6 +134,7 @@ export function RootLayout() {
                 <li>
                   <NavItem to="/categories">{t('layout.categories')}</NavItem>
                 </li>
+                <AccountNav />
                 <li>
                   <CartLink />
                 </li>

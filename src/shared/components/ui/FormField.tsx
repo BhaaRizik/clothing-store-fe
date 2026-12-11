@@ -70,22 +70,39 @@ export type FieldControlProps = {
   'aria-describedby': string | undefined
 }
 
+export const FieldHint = styled.p`
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+`
+
 type FormFieldProps = {
   id: string
   label: string
   /** Translated validation message, if the value is invalid. */
   error: string | null
+  /** Optional guidance shown under the control and announced as part of its description. */
+  hint?: string
+  /** Optional next step shown after the validation message (e.g. a link). */
+  errorAction?: ReactNode
   children: (control: FieldControlProps) => ReactNode
 }
 
-/** A labelled control whose validation message is announced as its description. */
-export function FormField({ id, label, error, children }: FormFieldProps) {
+/** A labelled control whose hint and validation message are announced as its description. */
+export function FormField({ id, label, error, hint, errorAction, children }: FormFieldProps) {
   const errorId = `${id}-error`
+  const hintId = `${id}-hint`
+  const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ') || undefined
   return (
     <Field>
       <Label htmlFor={id}>{label}</Label>
-      {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? errorId : undefined })}
-      {error && <FieldMessage id={errorId}>{error}</FieldMessage>}
+      {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy })}
+      {hint && <FieldHint id={hintId}>{hint}</FieldHint>}
+      {error && (
+        <FieldMessage id={errorId}>
+          {error}
+          {errorAction && <> {errorAction}</>}
+        </FieldMessage>
+      )}
     </Field>
   )
 }

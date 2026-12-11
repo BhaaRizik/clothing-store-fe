@@ -1,0 +1,46 @@
+{
+  "paymentStatus": {
+    "PAID": "Paid"
+  },
+  "fulfillmentStatus": {
+    "NEW": "Received",
+    "PROCESSING": "Processing",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "READY_FOR_PICKUP": "Ready for pickup",
+    "PICKED_UP": "Picked up"
+  },
+  "list": {
+    "pageTitle": "My orders",
+    "title": "My orders",
+    "label": "Your orders, newest first",
+    "loading": "Loading your orders",
+    "error": "We couldn't load your orders",
+    "emptyTitle": "No orders yet",
+    "emptyDescription": "Orders you place while signed in will appear here.",
+    "pageEmptyTitle": "This page has no orders",
+    "pageEmptyDescription": "Your order list is shorter than this page number.",
+    "firstPage": "Go to the first page",
+    "orderLink": "Order {{orderNumber}}",
+    "date": "Date",
+    "items": "Items",
+    "total": "Total",
+    "payment": "Payment",
+    "fulfillment": "Status"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageOf": "Page {{page, number}} of {{pages, number}}"
+  },
+  "details": {
+    "pageTitle": "Order {{orderNumber}}",
+    "title": "Order {{orderNumber}}",
+    "loading": "Loading the order",
+    "backToList": "Back to my orders",
+    "error": "We couldn't load this order",
+    "notFoundTitle": "Order not found",
+    "notFoundDescription": "We couldn't find this order in your account."
+  }
+}

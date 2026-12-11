@@ -1,6 +1,8 @@
 import type { Resource } from 'i18next'
+import { accountTranslations } from '@/features/account/i18n'
 import { adminTranslations } from '@/features/admin/i18n'
 import { adminOrdersTranslations } from '@/features/admin-orders/i18n'
+import { authTranslations } from '@/features/auth/i18n'
 import { cartTranslations } from '@/features/cart/i18n'
 import { checkoutTranslations } from '@/features/checkout/i18n'
 import { catalogTranslations } from '@/features/catalog/i18n'
@@ -23,6 +25,8 @@ export const namespaces = {
   cart: cartTranslations,
   checkout: checkoutTranslations,
   orders: ordersTranslations,
+  auth: authTranslations,
+  account: accountTranslations,
   admin: adminTranslations,
   adminOrders: adminOrdersTranslations,
 } satisfies Record<string, Translations>
