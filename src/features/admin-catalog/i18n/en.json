@@ -1,0 +1,87 @@
+{
+  "languages": {
+    "he": "Hebrew",
+    "en": "English",
+    "ar": "Arabic"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "edit": "Edit",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "editItem": "Edit {{name}}",
+    "activateItem": "Activate {{name}}",
+    "deactivateItem": "Deactivate {{name}}"
+  },
+  "form": {
+    "inLanguage": "{{field}} ({{language}})",
+    "slug": "Slug",
+    "slugHint": "Used in the store's links. Lowercase letters, digits and hyphens, e.g. summer-dresses. It can't be changed later.",
+    "slugLocked": "The slug can't be changed after creation.",
+    "name": "Name",
+    "description": "Description",
+    "imageUrl": "Image URL",
+    "imageUrlHint": "An https:// address or a path starting with /images/.",
+    "displayOrder": "Display order",
+    "displayOrderHint": "Lower numbers are shown first.",
+    "saveChanges": "Save changes",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveFailed": "The changes weren't saved."
+  },
+  "validation": {
+    "required": "Enter a value.",
+    "tooLong": "This value is too long.",
+    "slugInvalid": "Use lowercase letters, digits and single hyphens (e.g. summer-dresses).",
+    "imageUrlInvalid": "Enter an https:// address or a path starting with /images/.",
+    "wholeNumberInvalid": "Enter a whole number, 0 or more.",
+    "priceInvalid": "Enter a price above 0 with at most 2 decimals (e.g. 129.90).",
+    "salePriceNotLower": "The sale price must be lower than the price.",
+    "categoryRequired": "Choose a category.",
+    "hexInvalid": "Enter a color as #RRGGBB (e.g. #1f2a44), or leave it empty.",
+    "sizeInvalid": "Choose a size from the list.",
+    "colorCodeInvalid": "Use lowercase letters, digits and single hyphens (e.g. light-blue).",
+    "slugTaken": "This slug is already used. Choose another one.",
+    "skuTaken": "This SKU is already used. Choose another one.",
+    "variantExists": "This product already has a variant with this size and color.",
+    "categoryMissing": "This category no longer exists. Choose another one."
+  },
+  "categories": {
+    "pageTitle": "Categories",
+    "title": "Categories",
+    "intro": "Categories group products in the store. Categories can't be deleted; deactivate one to hide it from the store.",
+    "new": "New category",
+    "listTitle": "All categories",
+    "caption": "Categories in display order",
+    "loading": "Loading categories",
+    "error": "We couldn't load the categories",
+    "emptyTitle": "No categories yet",
+    "emptyDescription": "Create the first category, then add products to it.",
+    "productCounts": "{{active}} active of {{total}}",
+    "columns": {
+      "name": "Name",
+      "slug": "Slug",
+      "displayOrder": "Order",
+      "products": "Products",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "form": {
+      "createTitle": "New category",
+      "editTitle": "Edit category {{slug}}",
+      "activeOnCreate": "Show this category in the store (active)",
+      "create": "Create category"
+    },
+    "outcome": {
+      "created": "Category created.",
+      "saved": "Category saved.",
+      "activated": "{{name}} is now active and shown in the store.",
+      "deactivated": "{{name}} is now inactive and hidden from the store.",
+      "hasActiveProducts": "{{name}} still has active products. Deactivate those products or move them to another category first.",
+      "statusFailed": "The status of {{name}} wasn't changed."
+    }
+  }
+}

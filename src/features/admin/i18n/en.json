@@ -4,7 +4,8 @@
     "signedInLabel": "Signed in as",
     "signOut": "Sign out",
     "navLabel": "Admin",
-    "orders": "Orders"
+    "orders": "Orders",
+    "categories": "Categories"
   },
   "login": {
     "pageTitle": "Admin sign in",
@@ -34,6 +35,8 @@
     "title": "Store administration",
     "signedInAs": "Signed in as {{email}}",
     "ordersLink": "Manage orders",
-    "ordersDescription": "View orders and update their fulfillment status."
+    "ordersDescription": "View orders and update their fulfillment status.",
+    "categoriesLink": "Manage categories",
+    "categoriesDescription": "Create, edit, activate and deactivate the store's categories."
   }
 }

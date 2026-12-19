@@ -135,6 +135,10 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
                 path: 'orders/:orderNumber',
                 lazy: async () => ({ Component: (await import('@/features/admin-orders/routes')).AdminOrderDetailsPage }),
               },
+              {
+                path: 'categories',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminCategoriesPage }),
+              },
               { path: '*', Component: NotFoundPage },
             ],
           },

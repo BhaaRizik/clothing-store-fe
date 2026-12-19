@@ -40,6 +40,11 @@ export function AdminHomePage() {
         <p>{t('home.ordersDescription')}</p>
         <ButtonLink to="/admin/orders">{t('home.ordersLink')}</ButtonLink>
       </Section>
+      <Section aria-labelledby="admin-home-categories">
+        <SectionTitle id="admin-home-categories">{t('layout.categories')}</SectionTitle>
+        <p>{t('home.categoriesDescription')}</p>
+        <ButtonLink to="/admin/categories">{t('home.categoriesLink')}</ButtonLink>
+      </Section>
     </>
   )
 }

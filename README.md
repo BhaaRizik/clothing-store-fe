@@ -44,6 +44,7 @@ npm run dev        # http://localhost:5173
 | `/checkout/mock-payment/:providerPaymentId` | Simulated payment provider page (only while the backend uses its mock provider; no card fields) |
 | `/checkout/result/:paymentId` | Where the provider returns the customer: polls the backend's payment status |
 | `/orders/:orderNumber` | Order confirmation (only in the tab that placed the order) |
+| `/admin/categories` | Admin (signed in): categories with status and product counts; create, edit, activate/deactivate (no delete). Deactivating a category that still has active products is refused (409 `CATEGORY_HAS_ACTIVE_PRODUCTS`) |
 | `*` | Not found |
 
 ## Project structure (feature-first)

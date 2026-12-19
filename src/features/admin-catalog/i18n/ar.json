@@ -1,0 +1,87 @@
+{
+  "languages": {
+    "he": "العبرية",
+    "en": "الإنجليزية",
+    "ar": "العربية"
+  },
+  "status": {
+    "active": "نشط",
+    "inactive": "غير نشط"
+  },
+  "actions": {
+    "edit": "تعديل",
+    "activate": "تفعيل",
+    "deactivate": "إلغاء التفعيل",
+    "editItem": "تعديل: {{name}}",
+    "activateItem": "تفعيل: {{name}}",
+    "deactivateItem": "إلغاء تفعيل: {{name}}"
+  },
+  "form": {
+    "inLanguage": "{{field}} ({{language}})",
+    "slug": "المعرّف في الرابط (slug)",
+    "slugHint": "يُستخدم في روابط المتجر. أحرف لاتينية صغيرة وأرقام وشرطات، مثل summer-dresses. لا يمكن تغييره لاحقًا.",
+    "slugLocked": "لا يمكن تغيير المعرّف بعد الإنشاء.",
+    "name": "الاسم",
+    "description": "الوصف",
+    "imageUrl": "رابط الصورة",
+    "imageUrlHint": "عنوان https://‎ أو مسار يبدأ بـ ‎/images/‎.",
+    "displayOrder": "ترتيب العرض",
+    "displayOrderHint": "تُعرض الأرقام الأصغر أولًا.",
+    "saveChanges": "حفظ التغييرات",
+    "saving": "جارٍ الحفظ…",
+    "cancel": "إلغاء",
+    "saveFailed": "لم يتم حفظ التغييرات."
+  },
+  "validation": {
+    "required": "أدخل قيمة.",
+    "tooLong": "هذه القيمة طويلة جدًا.",
+    "slugInvalid": "استخدم أحرفًا لاتينية صغيرة وأرقامًا وشرطات مفردة (مثل summer-dresses).",
+    "imageUrlInvalid": "أدخل عنوان https://‎ أو مسارًا يبدأ بـ ‎/images/‎.",
+    "wholeNumberInvalid": "أدخل عددًا صحيحًا، 0 أو أكثر.",
+    "priceInvalid": "أدخل سعرًا أكبر من 0 بخانتين عشريتين على الأكثر (مثل 129.90).",
+    "salePriceNotLower": "يجب أن يكون سعر التخفيض أقل من السعر.",
+    "categoryRequired": "اختر فئة.",
+    "hexInvalid": "أدخل اللون بصيغة ‎#RRGGBB (مثل ‎#1f2a44)، أو اتركه فارغًا.",
+    "sizeInvalid": "اختر مقاسًا من القائمة.",
+    "colorCodeInvalid": "استخدم أحرفًا لاتينية صغيرة وأرقامًا وشرطات مفردة (مثل light-blue).",
+    "slugTaken": "هذا المعرّف مستخدم بالفعل. اختر معرّفًا آخر.",
+    "skuTaken": "رمز SKU هذا مستخدم بالفعل. اختر رمزًا آخر.",
+    "variantExists": "يوجد لهذا المنتج بالفعل متغيّر بهذا المقاس واللون.",
+    "categoryMissing": "هذه الفئة لم تعد موجودة. اختر فئة أخرى."
+  },
+  "categories": {
+    "pageTitle": "الفئات",
+    "title": "الفئات",
+    "intro": "تجمع الفئات منتجات المتجر. لا يمكن حذف الفئات؛ ألغِ تفعيل الفئة لإخفائها من المتجر.",
+    "new": "فئة جديدة",
+    "listTitle": "جميع الفئات",
+    "caption": "الفئات حسب ترتيب العرض",
+    "loading": "جارٍ تحميل الفئات",
+    "error": "تعذّر تحميل الفئات",
+    "emptyTitle": "لا توجد فئات بعد",
+    "emptyDescription": "أنشئ الفئة الأولى، ثم أضف إليها منتجات.",
+    "productCounts": "{{active}} نشط من {{total}}",
+    "columns": {
+      "name": "الاسم",
+      "slug": "المعرّف",
+      "displayOrder": "الترتيب",
+      "products": "المنتجات",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "form": {
+      "createTitle": "فئة جديدة",
+      "editTitle": "تعديل الفئة {{slug}}",
+      "activeOnCreate": "عرض هذه الفئة في المتجر (نشطة)",
+      "create": "إنشاء الفئة"
+    },
+    "outcome": {
+      "created": "تم إنشاء الفئة.",
+      "saved": "تم حفظ الفئة.",
+      "activated": "{{name}} نشطة الآن وتظهر في المتجر.",
+      "deactivated": "تم إلغاء تفعيل {{name}} وإخفاؤها من المتجر.",
+      "hasActiveProducts": "لا تزال {{name}} تحتوي على منتجات نشطة. ألغِ تفعيل هذه المنتجات أو انقلها إلى فئة أخرى أولًا.",
+      "statusFailed": "لم يتم تغيير حالة {{name}}."
+    }
+  }
+}

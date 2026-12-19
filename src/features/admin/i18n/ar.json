@@ -4,7 +4,8 @@
     "signedInLabel": "تم تسجيل الدخول باسم",
     "signOut": "تسجيل الخروج",
     "navLabel": "الإدارة",
-    "orders": "الطلبات"
+    "orders": "الطلبات",
+    "categories": "الفئات"
   },
   "login": {
     "pageTitle": "دخول المسؤول",
@@ -38,6 +39,8 @@
     "title": "إدارة المتجر",
     "signedInAs": "تم تسجيل الدخول باسم {{email}}",
     "ordersLink": "إدارة الطلبات",
-    "ordersDescription": "عرض الطلبات وتحديث حالة تنفيذها."
+    "ordersDescription": "عرض الطلبات وتحديث حالة تنفيذها.",
+    "categoriesLink": "إدارة الفئات",
+    "categoriesDescription": "إنشاء فئات المتجر وتعديلها وتفعيلها وإلغاء تفعيلها."
   }
 }

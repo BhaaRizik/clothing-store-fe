@@ -1,0 +1,87 @@
+{
+  "languages": {
+    "he": "עברית",
+    "en": "אנגלית",
+    "ar": "ערבית"
+  },
+  "status": {
+    "active": "פעיל",
+    "inactive": "לא פעיל"
+  },
+  "actions": {
+    "edit": "עריכה",
+    "activate": "הפעלה",
+    "deactivate": "השבתה",
+    "editItem": "עריכה: {{name}}",
+    "activateItem": "הפעלה: {{name}}",
+    "deactivateItem": "השבתה: {{name}}"
+  },
+  "form": {
+    "inLanguage": "{{field}} ({{language}})",
+    "slug": "מזהה לקישור (slug)",
+    "slugHint": "משמש בקישורים של החנות. אותיות לטיניות קטנות, ספרות ומקפים, למשל summer-dresses. לא ניתן לשנות אותו אחר כך.",
+    "slugLocked": "לא ניתן לשנות את המזהה לאחר היצירה.",
+    "name": "שם",
+    "description": "תיאור",
+    "imageUrl": "כתובת תמונה",
+    "imageUrlHint": "כתובת https://‎ או נתיב שמתחיל ב־‎/images/‎.",
+    "displayOrder": "סדר תצוגה",
+    "displayOrderHint": "מספרים נמוכים מוצגים קודם.",
+    "saveChanges": "שמירת השינויים",
+    "saving": "שומר…",
+    "cancel": "ביטול",
+    "saveFailed": "השינויים לא נשמרו."
+  },
+  "validation": {
+    "required": "יש להזין ערך.",
+    "tooLong": "הערך ארוך מדי.",
+    "slugInvalid": "יש להשתמש באותיות לטיניות קטנות, ספרות ומקפים בודדים (למשל summer-dresses).",
+    "imageUrlInvalid": "יש להזין כתובת https://‎ או נתיב שמתחיל ב־‎/images/‎.",
+    "wholeNumberInvalid": "יש להזין מספר שלם, 0 ומעלה.",
+    "priceInvalid": "יש להזין מחיר גדול מ־0 עם עד 2 ספרות אחרי הנקודה (למשל 129.90).",
+    "salePriceNotLower": "מחיר המבצע חייב להיות נמוך מהמחיר.",
+    "categoryRequired": "יש לבחור קטגוריה.",
+    "hexInvalid": "יש להזין צבע בפורמט ‎#RRGGBB (למשל ‎#1f2a44), או להשאיר ריק.",
+    "sizeInvalid": "יש לבחור מידה מהרשימה.",
+    "colorCodeInvalid": "יש להשתמש באותיות לטיניות קטנות, ספרות ומקפים בודדים (למשל light-blue).",
+    "slugTaken": "המזהה הזה כבר בשימוש. יש לבחור מזהה אחר.",
+    "skuTaken": "המק״ט הזה כבר בשימוש. יש לבחור מק״ט אחר.",
+    "variantExists": "למוצר כבר יש וריאנט עם המידה והצבע האלה.",
+    "categoryMissing": "הקטגוריה הזו כבר לא קיימת. יש לבחור קטגוריה אחרת."
+  },
+  "categories": {
+    "pageTitle": "קטגוריות",
+    "title": "קטגוריות",
+    "intro": "קטגוריות מקבצות את המוצרים בחנות. אי אפשר למחוק קטגוריה; כדי להסתיר אותה מהחנות יש להשבית אותה.",
+    "new": "קטגוריה חדשה",
+    "listTitle": "כל הקטגוריות",
+    "caption": "קטגוריות לפי סדר התצוגה",
+    "loading": "טוען קטגוריות",
+    "error": "לא הצלחנו לטעון את הקטגוריות",
+    "emptyTitle": "אין עדיין קטגוריות",
+    "emptyDescription": "צרו את הקטגוריה הראשונה ואז הוסיפו אליה מוצרים.",
+    "productCounts": "{{active}} פעילים מתוך {{total}}",
+    "columns": {
+      "name": "שם",
+      "slug": "מזהה",
+      "displayOrder": "סדר",
+      "products": "מוצרים",
+      "status": "סטטוס",
+      "actions": "פעולות"
+    },
+    "form": {
+      "createTitle": "קטגוריה חדשה",
+      "editTitle": "עריכת הקטגוריה {{slug}}",
+      "activeOnCreate": "להציג את הקטגוריה בחנות (פעילה)",
+      "create": "יצירת קטגוריה"
+    },
+    "outcome": {
+      "created": "הקטגוריה נוצרה.",
+      "saved": "הקטגוריה נשמרה.",
+      "activated": "{{name}} פעילה עכשיו ומוצגת בחנות.",
+      "deactivated": "{{name}} הושבתה ומוסתרת מהחנות.",
+      "hasActiveProducts": "ב־{{name}} יש עדיין מוצרים פעילים. יש קודם להשבית את המוצרים האלה או להעביר אותם לקטגוריה אחרת.",
+      "statusFailed": "הסטטוס של {{name}} לא שונה."
+    }
+  }
+}

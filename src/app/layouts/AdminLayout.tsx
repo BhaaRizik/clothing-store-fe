@@ -117,6 +117,9 @@ export function AdminLayout() {
                   <li>
                     <NavItem to="/admin/orders">{t('layout.orders')}</NavItem>
                   </li>
+                  <li>
+                    <NavItem to="/admin/categories">{t('layout.categories')}</NavItem>
+                  </li>
                 </NavList>
               </nav>
             )}
