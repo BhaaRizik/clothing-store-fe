@@ -6,13 +6,13 @@ import { StateMessage } from '@/shared/components/StateMessage'
 import { Button } from '@/shared/components/ui/Button'
 import { VisuallyHidden } from '@/shared/components/ui/VisuallyHidden'
 import { useLanguage } from '@/shared/i18n/useLanguage'
-import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import { safeHex } from '@/shared/utils/safeHex'
 import { useVariantLabel } from '../hooks/useVariantLabel'
 import { useSetVariantActive } from '../hooks/useVariantMutations'
 import type { AdminProductDetails, AdminVariant } from '../types/adminCatalog'
 import { textIn } from '../utils/localized'
 import { ActiveBadge } from './ActiveBadge'
+import { StockEditor } from './StockEditor'
 import { Swatch } from './Swatch'
 import { VariantForm } from './VariantForm'
 import { Actions, Code, Muted, Notice, Panel, PanelTitle, RowActions, Table, TableScroller } from './styles'
@@ -40,7 +40,6 @@ export function VariantsPanel({ product }: { product: AdminProductDetails }) {
   const { t } = useTranslation('adminCatalog')
   const { t: tCommon } = useTranslation('common')
   const { language } = useLanguage()
-  const { formatNumber } = useLocaleFormat()
   const variantLabel = useVariantLabel()
   const titleId = useId()
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -132,9 +131,7 @@ export function VariantsPanel({ product }: { product: AdminProductDetails }) {
                   <th scope="col">{t('variants.sku')}</th>
                   <th scope="col">{t('variants.size')}</th>
                   <th scope="col">{t('variants.color')}</th>
-                  <th scope="col" className="numeric">
-                    {t('variants.stock')}
-                  </th>
+                  <th scope="col">{t('variants.stock')}</th>
                   <th scope="col">{t('variants.status')}</th>
                   <th scope="col">{t('variants.actions')}</th>
                 </tr>
@@ -156,7 +153,9 @@ export function VariantsPanel({ product }: { product: AdminProductDetails }) {
                           <bdi>{textIn(variant.color.name, language) || variant.color.code}</bdi>
                         </ColorCell>
                       </td>
-                      <td className="numeric">{formatNumber(variant.stockQuantity)}</td>
+                      <td>
+                        <StockEditor productId={product.id} variant={variant} label={label} />
+                      </td>
                       <td>
                         <ActiveBadge active={variant.active} />
                       </td>

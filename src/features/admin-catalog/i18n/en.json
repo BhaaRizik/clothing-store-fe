@@ -227,5 +227,13 @@
       "deactivated": "Variant {{sku}} is now inactive and can't be bought.",
       "statusFailed": "The status of variant {{sku}} wasn't changed."
     }
+  },
+  "stock": {
+    "field": "Stock of {{name}}",
+    "save": "Save",
+    "saveItem": "Save stock of {{name}}",
+    "saved": "Stock saved: {{stock}}.",
+    "conflict": "The stock changed meanwhile. The current stock is {{stock}}. Check it and save again.",
+    "failed": "The stock wasn't saved."
   }
 }

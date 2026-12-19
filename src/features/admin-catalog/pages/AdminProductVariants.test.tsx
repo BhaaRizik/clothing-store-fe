@@ -114,7 +114,7 @@ describe('product variants', () => {
     expect(first).toHaveTextContent('One size')
     expect(first).toHaveTextContent('Navy')
     expect(first!.querySelector('[data-swatch]')).toHaveAttribute('data-swatch', '#1f2a44')
-    expect(first).toHaveTextContent('5')
+    expect(within(first!).getByRole('textbox', { name: 'Stock of LS-NAVY-M (One size, Navy)' })).toHaveValue('5')
     expect(first).toHaveTextContent('Active')
     expect(second).toHaveTextContent('White')
     // An unsafe hex value is never used as CSS.

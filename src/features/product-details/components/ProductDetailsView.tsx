@@ -86,6 +86,9 @@ export function ProductDetailsView({ product }: ProductDetailsViewProps) {
   const selection = useVariantSelection(product.variants)
   const { selectedColor } = selection
   const images = imagesForColor(product.images, selectedColor)
+  // An active product stays visible when nothing can be bought: with no variants left (all deactivated) it says
+  // "Currently unavailable" and offers no add to cart; with every variant out of stock it shows its options marked
+  // out of stock, an "Out of stock" badge and a disabled add to cart.
   const soldOut = product.variants.length > 0 && product.variants.every((variant) => !variant.available)
 
   return (
@@ -115,8 +118,8 @@ export function ProductDetailsView({ product }: ProductDetailsViewProps) {
         </PriceRow>
         {product.variants.length > 0 ? (
           <>
-            <ProductVariantOptions selection={selection} />
-            <AddToCartPanel selection={selection} />
+            <ProductVariantOptions selection={selection} soldOut={soldOut} />
+            <AddToCartPanel selection={selection} soldOut={soldOut} />
           </>
         ) : (
           <Unavailable>{t('currentlyUnavailable')}</Unavailable>

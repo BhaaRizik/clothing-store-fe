@@ -94,3 +94,12 @@ export type CreateVariantRequest = {
 
 /** `PUT /admin/products/{id}/variants/{variantId}`: stock and status have their own requests. */
 export type UpdateVariantRequest = Omit<CreateVariantRequest, 'stockQuantity' | 'active'>
+
+/**
+ * `PUT /admin/products/{id}/variants/{variantId}/stock`. `expectedStockQuantity` is the stock the admin saw; when
+ * the stock changed meanwhile the backend answers 409 STOCK_CONFLICT instead of overwriting it.
+ */
+export type UpdateStockRequest = {
+  stockQuantity: number
+  expectedStockQuantity: number
+}

@@ -52,13 +52,16 @@ const Alert = styled.p`
 type AddToCartPanelProps = {
   /** The selection shared with the options (see `useVariantSelection`). */
   selection: VariantSelection
+  /** Every variant is out of stock: nothing can be added, whatever is selected. */
+  soldOut?: boolean
 }
 
 /**
  * Quantity and "Add to cart" for the selected variant. A missing option sends no request and shows the
- * same prompt as the options status; an unavailable variant disables the button. The backend validates stock.
+ * same prompt as the options status; an unavailable variant (or a sold-out product) disables the button. The backend
+ * validates stock.
  */
-export function AddToCartPanel({ selection }: AddToCartPanelProps) {
+export function AddToCartPanel({ selection, soldOut = false }: AddToCartPanelProps) {
   const labelId = useId()
   const { t } = useTranslation('productDetails')
   const errorMessage = useCartErrorMessage()
@@ -72,12 +75,12 @@ export function AddToCartPanel({ selection }: AddToCartPanelProps) {
   const variant = selection.selectedVariant
   const missingKey = missingSelectionKey(selection.missingSelections)
   const missingMessage = missingKey ? t(missingKey) : null
-  const unavailable = missingMessage === null && !variant?.available
+  const unavailable = soldOut || (missingMessage === null && !variant?.available)
   // Feedback belongs to the variant it was sent for; it disappears when another variant is selected.
   const forSelectedVariant = variant !== null && addToCart.variables?.variantId === variant.id
 
   const handleAdd = () => {
-    if (addToCart.isPending) return
+    if (addToCart.isPending || soldOut) return
     if (!variant) {
       setShowMissing(true)
       return

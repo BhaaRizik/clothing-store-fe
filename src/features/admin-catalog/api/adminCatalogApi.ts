@@ -20,6 +20,7 @@ import type {
   CreateVariantRequest,
   UpdateCategoryRequest,
   UpdateProductRequest,
+  UpdateStockRequest,
   UpdateVariantRequest,
 } from '../types/adminCatalog'
 import { nonEmptyLanguages } from '../utils/localized'
@@ -139,4 +140,9 @@ export async function updateVariant(
 
 export async function setVariantActive(productId: string, variantId: string, active: boolean, accessToken: string): Promise<void> {
   await httpClient.patch(`${variantPath(productId, variantId)}/status`, { active }, withBearer(accessToken))
+}
+
+/** Sets a variant's stock if it is still `expectedStockQuantity`; otherwise rejects with 409 STOCK_CONFLICT. */
+export async function updateStock(productId: string, variantId: string, body: UpdateStockRequest, accessToken: string): Promise<void> {
+  await httpClient.put(`${variantPath(productId, variantId)}/stock`, body, withBearer(accessToken))
 }
