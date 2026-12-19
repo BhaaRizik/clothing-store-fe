@@ -5,7 +5,8 @@
     "signOut": "تسجيل الخروج",
     "navLabel": "الإدارة",
     "orders": "الطلبات",
-    "categories": "الفئات"
+    "categories": "الفئات",
+    "products": "المنتجات"
   },
   "login": {
     "pageTitle": "دخول المسؤول",
@@ -41,6 +42,8 @@
     "ordersLink": "إدارة الطلبات",
     "ordersDescription": "عرض الطلبات وتحديث حالة تنفيذها.",
     "categoriesLink": "إدارة الفئات",
-    "categoriesDescription": "إنشاء فئات المتجر وتعديلها وتفعيلها وإلغاء تفعيلها."
+    "categoriesDescription": "إنشاء فئات المتجر وتعديلها وتفعيلها وإلغاء تفعيلها.",
+    "productsLink": "إدارة المنتجات",
+    "productsDescription": "إنشاء المنتجات وتعديلها مع صورها ومتغيّراتها ومخزونها، وتفعيلها."
   }
 }

@@ -45,6 +45,9 @@ npm run dev        # http://localhost:5173
 | `/checkout/result/:paymentId` | Where the provider returns the customer: polls the backend's payment status |
 | `/orders/:orderNumber` | Order confirmation (only in the tab that placed the order) |
 | `/admin/categories` | Admin (signed in): categories with status and product counts; create, edit, activate/deactivate (no delete). Deactivating a category that still has active products is refused (409 `CATEGORY_HAS_ACTIVE_PRODUCTS`) |
+| `/admin/products` | Admin: product list with `?q` (search text), `categoryId`, `active=true\|false` and `page` in the URL; links to each product |
+| `/admin/products/new` | Admin: create a product (names/descriptions per language, category, brand, prices, featured). It is created inactive and opens its own page |
+| `/admin/products/:id` | Admin: product status (activation is refused with 409 `PRODUCT_NOT_ACTIVATABLE` while its category is inactive or it has no active variant) and details form |
 | `*` | Not found |
 
 ## Project structure (feature-first)

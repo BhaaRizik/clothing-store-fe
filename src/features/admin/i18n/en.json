@@ -5,7 +5,8 @@
     "signOut": "Sign out",
     "navLabel": "Admin",
     "orders": "Orders",
-    "categories": "Categories"
+    "categories": "Categories",
+    "products": "Products"
   },
   "login": {
     "pageTitle": "Admin sign in",
@@ -37,6 +38,8 @@
     "ordersLink": "Manage orders",
     "ordersDescription": "View orders and update their fulfillment status.",
     "categoriesLink": "Manage categories",
-    "categoriesDescription": "Create, edit, activate and deactivate the store's categories."
+    "categoriesDescription": "Create, edit, activate and deactivate the store's categories.",
+    "productsLink": "Manage products",
+    "productsDescription": "Create and edit products, their images, variants and stock, and activate them."
   }
 }

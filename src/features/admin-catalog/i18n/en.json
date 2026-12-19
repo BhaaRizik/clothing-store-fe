@@ -30,7 +30,8 @@
     "saveChanges": "Save changes",
     "saving": "Saving…",
     "cancel": "Cancel",
-    "saveFailed": "The changes weren't saved."
+    "saveFailed": "The changes weren't saved.",
+    "optional": "Optional."
   },
   "validation": {
     "required": "Enter a value.",
@@ -83,5 +84,95 @@
       "hasActiveProducts": "{{name}} still has active products. Deactivate those products or move them to another category first.",
       "statusFailed": "The status of {{name}} wasn't changed."
     }
+  },
+  "pagination": {
+    "label": "Pages",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "firstPage": "Go to the first page"
+  },
+  "products": {
+    "pageTitle": "Products",
+    "title": "Products",
+    "intro": "Products can't be deleted; deactivate a product to hide it from the store. New products start inactive.",
+    "new": "New product",
+    "resultsTitle": "Results",
+    "caption": "Products",
+    "loading": "Loading products",
+    "error": "We couldn't load the products",
+    "total": "Products found: {{total}}",
+    "featured": "Featured",
+    "inactiveCategory": "{{name}} (inactive)",
+    "emptyTitle": "No products yet",
+    "emptyDescription": "Create the first product, add its variants and stock, then activate it.",
+    "noMatchesTitle": "No products match these filters",
+    "noMatchesDescription": "Change the filters or clear them to see all products.",
+    "pageEmptyTitle": "This page has no products",
+    "columns": {
+      "name": "Name",
+      "category": "Category",
+      "price": "Price",
+      "variants": "Variants",
+      "stock": "Stock",
+      "status": "Status"
+    },
+    "filters": {
+      "title": "Filters",
+      "q": "Search",
+      "category": "Category",
+      "anyCategory": "All categories",
+      "status": "Status",
+      "anyStatus": "Active and inactive",
+      "apply": "Apply filters",
+      "clear": "Clear filters"
+    }
+  },
+  "productForm": {
+    "basics": "Basics",
+    "texts": "Names and descriptions",
+    "pricing": "Price",
+    "pricingHint": "Amounts in the store currency (ILS), with up to 2 decimals, e.g. 129.90.",
+    "category": "Category",
+    "chooseCategory": "Choose a category",
+    "categoriesLoading": "Loading categories",
+    "categoriesError": "We couldn't load the categories.",
+    "reloadCategories": "Load categories again",
+    "brand": "Brand",
+    "basePrice": "Price",
+    "salePrice": "Sale price",
+    "salePriceHint": "Optional. Leave empty when the product is not on sale.",
+    "featured": "Feature this product on the homepage",
+    "create": "Create product"
+  },
+  "productStatus": {
+    "title": "Status",
+    "activeDescription": "Shown and sold in the store.",
+    "inactiveDescription": "Hidden from the store and cannot be bought.",
+    "needsActiveVariant": "Add at least one active variant before activating.",
+    "needsActiveCategory": "Its category is inactive. Activate the category first.",
+    "activate": "Activate product",
+    "deactivate": "Deactivate product",
+    "activated": "The product is now active and shown in the store.",
+    "deactivated": "The product is now inactive and hidden from the store.",
+    "notActivatable": "This product can't be activated yet: its category must be active and it needs at least one active variant.",
+    "failed": "The status wasn't changed."
+  },
+  "productPage": {
+    "pageTitle": "Product",
+    "loading": "Loading product",
+    "error": "We couldn't load this product",
+    "notFoundTitle": "Product not found",
+    "notFoundDescription": "This product doesn't exist.",
+    "backToList": "Back to products",
+    "slug": "Slug:",
+    "detailsTitle": "Details",
+    "saved": "Changes saved.",
+    "created": "Product created. It stays inactive until you add an active variant and activate it."
+  },
+  "productCreate": {
+    "pageTitle": "New product",
+    "title": "New product",
+    "intro": "The product is created inactive. After saving, add its variants and stock, then activate it."
   }
 }

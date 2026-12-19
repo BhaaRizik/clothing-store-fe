@@ -46,7 +46,7 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 const requiredText = (max: number) => z.string().trim().min(1, key('required')).max(max, key('tooLong'))
 
-const optionalText = (max: number) => z.string().trim().max(max, key('tooLong'))
+export const optionalText = (max: number) => z.string().trim().max(max, key('tooLong'))
 
 /** A name that must be given in every language. */
 export const requiredLocalized = (max: number) => z.object({ he: requiredText(max), en: requiredText(max), ar: requiredText(max) })

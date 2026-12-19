@@ -5,7 +5,8 @@
     "signOut": "התנתקות",
     "navLabel": "ניהול",
     "orders": "הזמנות",
-    "categories": "קטגוריות"
+    "categories": "קטגוריות",
+    "products": "מוצרים"
   },
   "login": {
     "pageTitle": "כניסת מנהל",
@@ -38,6 +39,8 @@
     "ordersLink": "ניהול הזמנות",
     "ordersDescription": "צפייה בהזמנות ועדכון סטטוס הטיפול בהן.",
     "categoriesLink": "ניהול קטגוריות",
-    "categoriesDescription": "יצירה, עריכה, הפעלה והשבתה של קטגוריות החנות."
+    "categoriesDescription": "יצירה, עריכה, הפעלה והשבתה של קטגוריות החנות.",
+    "productsLink": "ניהול מוצרים",
+    "productsDescription": "יצירה ועריכה של מוצרים, התמונות, הווריאנטים והמלאי שלהם, והפעלתם."
   }
 }

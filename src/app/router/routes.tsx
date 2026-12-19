@@ -139,6 +139,18 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
                 path: 'categories',
                 lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminCategoriesPage }),
               },
+              {
+                path: 'products',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminProductsPage }),
+              },
+              {
+                path: 'products/new',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminProductCreatePage }),
+              },
+              {
+                path: 'products/:id',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminProductEditPage }),
+              },
               { path: '*', Component: NotFoundPage },
             ],
           },
