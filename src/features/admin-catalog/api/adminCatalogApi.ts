@@ -3,6 +3,7 @@ import { contentLanguageHeaders } from '@/shared/api/contentLanguage'
 import { httpClient } from '@/shared/api/httpClient'
 import type { Language } from '@/shared/i18n/language'
 import type { ProductFormValues } from '../schemas/productFormSchema'
+import type { VariantFormValues } from '../schemas/variantFormSchema'
 import {
   adminCategoryListSchema,
   adminProductDetailsSchema,
@@ -16,8 +17,10 @@ import type {
   AdminProductPage,
   CreateCategoryRequest,
   CreateProductRequest,
+  CreateVariantRequest,
   UpdateCategoryRequest,
   UpdateProductRequest,
+  UpdateVariantRequest,
 } from '../types/adminCatalog'
 import { nonEmptyLanguages } from '../utils/localized'
 
@@ -104,4 +107,36 @@ export function toUpdateProductRequest(values: ProductFormValues): UpdateProduct
     salePrice: values.salePrice ? toRequestAmount(values.salePrice) : null,
     featured: values.featured,
   }
+}
+
+const variantPath = (productId: string, variantId: string) =>
+  `${productPath(productId)}/variants/${encodeURIComponent(variantId)}`
+
+/** The variant write body for validated form values. */
+export function toUpdateVariantRequest(values: VariantFormValues): UpdateVariantRequest {
+  return {
+    sku: values.sku,
+    size: values.size || null,
+    color: { code: values.colorCode, name: values.colorName, hexCode: values.hexCode || null },
+    displayOrder: values.displayOrder,
+  }
+}
+
+/** Rejects with 409 VARIANT_ALREADY_EXISTS or SKU_EXISTS, 404 PRODUCT_NOT_FOUND. */
+export async function createVariant(productId: string, body: CreateVariantRequest, accessToken: string): Promise<void> {
+  await httpClient.post(`${productPath(productId)}/variants`, body, withBearer(accessToken))
+}
+
+/** Rejects with 409 VARIANT_ALREADY_EXISTS or SKU_EXISTS, 404 VARIANT_NOT_FOUND. */
+export async function updateVariant(
+  productId: string,
+  variantId: string,
+  body: UpdateVariantRequest,
+  accessToken: string,
+): Promise<void> {
+  await httpClient.put(variantPath(productId, variantId), body, withBearer(accessToken))
+}
+
+export async function setVariantActive(productId: string, variantId: string, active: boolean, accessToken: string): Promise<void> {
+  await httpClient.patch(`${variantPath(productId, variantId)}/status`, { active }, withBearer(accessToken))
 }

@@ -174,5 +174,58 @@
     "pageTitle": "New product",
     "title": "New product",
     "intro": "The product is created inactive. After saving, add its variants and stock, then activate it."
+  },
+  "images": {
+    "title": "Images",
+    "intro": "Add images by URL (no upload). The first image is the main image. Tie an image to a color to show it with that color's variants.",
+    "empty": "No images yet. The store shows a placeholder until you add one.",
+    "add": "Add image",
+    "mainTitle": "Image {{index}} of {{total}} (main image)",
+    "itemTitle": "Image {{index}} of {{total}}",
+    "url": "Image {{index}} URL",
+    "color": "Image {{index}} color",
+    "colorHint": "The color whose variants show this image.",
+    "allColors": "All colors",
+    "alt": "Image {{index}} alt text",
+    "preview": "Preview of image {{index}} of {{total}}",
+    "noPreview": "No preview: enter a valid image URL",
+    "moveUp": "Move image {{index}} up",
+    "moveDown": "Move image {{index}} down",
+    "remove": "Remove image {{index}}"
+  },
+  "variants": {
+    "title": "Variants",
+    "intro": "Each variant is one size and color with its own SKU and stock. Variants can't be deleted; deactivate one to stop selling it. Customers only see active variants.",
+    "add": "Add variant",
+    "caption": "Variants in display order",
+    "emptyTitle": "No variants yet",
+    "emptyDescription": "Add at least one active variant before activating the product.",
+    "label": "{{sku}} ({{size}}, {{color}})",
+    "sku": "SKU",
+    "size": "Size",
+    "oneSize": "One size",
+    "color": "Color",
+    "colorCode": "Color code",
+    "colorCodeHint": "The same code for every variant of this color, e.g. light-blue.",
+    "colorName": "Color name",
+    "hexCode": "Swatch color",
+    "hexCodeHint": "Optional, as #RRGGBB.",
+    "initialStock": "Stock",
+    "stock": "Stock",
+    "status": "Status",
+    "actions": "Actions",
+    "form": {
+      "addTitle": "Add variant",
+      "editTitle": "Edit variant {{sku}}",
+      "activeOnCreate": "Sell this variant (active)",
+      "add": "Add variant"
+    },
+    "outcome": {
+      "added": "Variant added.",
+      "saved": "Variant saved.",
+      "activated": "Variant {{sku}} is now active.",
+      "deactivated": "Variant {{sku}} is now inactive and can't be bought.",
+      "statusFailed": "The status of variant {{sku}} wasn't changed."
+    }
   }
 }

@@ -22,6 +22,7 @@ import type { AdminProductDetails } from '../types/adminCatalog'
 import { textIn } from '../utils/localized'
 import { showServerErrors } from '../utils/serverErrors'
 import { LocalizedFields } from './LocalizedFields'
+import { ProductImagesFields, type ImageColorOption } from './ProductImagesFields'
 import { Actions, CheckboxLabel, FieldGrid, Form, Muted, Notice } from './styles'
 
 const FIELD_PATH =
@@ -34,16 +35,20 @@ const SERVER_CODES = {
   CATEGORY_NOT_FOUND: { field: 'categoryId', message: 'categoryMissing' },
 } as const
 
-type ProductFormProps =
+type ProductFormProps = {
+  /** Colors an image can be tied to (the product's variant colors). */
+  imageColors?: ImageColorOption[]
+} & (
   | { product?: undefined; onCreated: (id: string) => void; onSaved?: undefined }
   | { product: AdminProductDetails; onSaved: () => void; onCreated?: undefined }
+)
 
 /**
- * Create a product (it starts inactive) or edit one: names and descriptions per language, category, brand, prices
- * and "featured". The slug can only be chosen when creating. Remount it (with a new key) after a save, so it starts from the saved values; other
+ * Create a product (it starts inactive) or edit one: names and descriptions per language, category, brand, images
+ * (URL rows), prices and "featured". The slug can only be chosen when creating. Remount it (with a new key) after a save, so it starts from the saved values; other
  * changes to the product (status, variants) leave unsaved edits alone.
  */
-export function ProductForm({ product, onCreated, onSaved }: ProductFormProps) {
+export function ProductForm({ product, onCreated, onSaved, imageColors = [] }: ProductFormProps) {
   const { t } = useTranslation('adminCatalog')
   const { t: tCommon } = useTranslation('common')
   const { language } = useLanguage()
@@ -60,6 +65,7 @@ export function ProductForm({ product, onCreated, onSaved }: ProductFormProps) {
     register,
     handleSubmit,
     setError,
+    control,
     formState: { errors },
   } = useForm<ProductFormInput, unknown, ProductFormValues>({
     resolver: zodResolver(productFormSchema),
@@ -149,6 +155,8 @@ export function ProductForm({ product, onCreated, onSaved }: ProductFormProps) {
           error={(lang) => fieldMessage(errors.description?.[lang])}
         />
       </Fieldset>
+
+      <ProductImagesFields control={control} register={register} errors={errors} colors={imageColors} />
 
       <Fieldset>
         <Legend>{t('productForm.pricing')}</Legend>

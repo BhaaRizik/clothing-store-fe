@@ -74,3 +74,23 @@ export type CreateProductRequest = {
 
 /** `PUT /admin/products/{id}`: everything but the slug. */
 export type UpdateProductRequest = Omit<CreateProductRequest, 'slug'>
+
+/** A variant's color: `code` is stable across languages (e.g. `light-blue`) and ties images to the color. */
+export type VariantColorRequest = {
+  code: string
+  name: LocalizedText
+  hexCode: string | null
+}
+
+/** `POST /admin/products/{id}/variants`. Rejects with 409 VARIANT_ALREADY_EXISTS (same size and color) or SKU_EXISTS. */
+export type CreateVariantRequest = {
+  sku: string
+  size: string | null
+  color: VariantColorRequest
+  stockQuantity: number
+  displayOrder: number
+  active: boolean
+}
+
+/** `PUT /admin/products/{id}/variants/{variantId}`: stock and status have their own requests. */
+export type UpdateVariantRequest = Omit<CreateVariantRequest, 'stockQuantity' | 'active'>

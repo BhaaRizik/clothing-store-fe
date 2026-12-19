@@ -11,6 +11,7 @@ import { PageTitle } from '@/shared/components/ui/PageTitle'
 import { useLanguage } from '@/shared/i18n/useLanguage'
 import { ProductForm } from '../components/ProductForm'
 import { ProductStatusPanel } from '../components/ProductStatusPanel'
+import { VariantsPanel } from '../components/VariantsPanel'
 import { Code, Muted, Notice, Page, Panel, PanelTitle, TextLink } from '../components/styles'
 import { useAdminCategories } from '../hooks/useAdminCategories'
 import { useAdminProduct } from '../hooks/useAdminProduct'
@@ -30,6 +31,8 @@ function ProductEditor({ product, created }: { product: AdminProductDetails; cre
   const detailsTitleRef = useRef<HTMLHeadingElement>(null)
   const [savedCount, setSavedCount] = useState(0)
   const category = categories.data?.find((item) => item.id === product.categoryId)
+  // Images can be tied to any of the product's variant colors (one entry per color code).
+  const imageColors = [...new Map(product.variants.map((variant) => [variant.color.code, variant.color])).values()]
 
   useEffect(() => {
     // The form is remounted with the saved values: keep keyboard focus in its section.
@@ -53,13 +56,19 @@ function ProductEditor({ product, created }: { product: AdminProductDetails; cre
           {t('productPage.detailsTitle')}
         </PanelTitle>
         <div role="status">{savedCount > 0 && <Notice>{t('productPage.saved')}</Notice>}</div>
-        <ProductForm key={savedCount} product={product} onSaved={() => setSavedCount((count) => count + 1)} />
+        <ProductForm
+          key={savedCount}
+          product={product}
+          imageColors={imageColors}
+          onSaved={() => setSavedCount((count) => count + 1)}
+        />
       </Panel>
+      <VariantsPanel product={product} />
     </>
   )
 }
 
-/** One product for store staff: status, details and (in later sections) images and variants. */
+/** One product for store staff: status, details with images, and variants. */
 export function AdminProductEditPage() {
   const { id = '' } = useParams()
   const { state } = useLocation()

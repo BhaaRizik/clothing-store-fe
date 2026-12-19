@@ -47,7 +47,7 @@ npm run dev        # http://localhost:5173
 | `/admin/categories` | Admin (signed in): categories with status and product counts; create, edit, activate/deactivate (no delete). Deactivating a category that still has active products is refused (409 `CATEGORY_HAS_ACTIVE_PRODUCTS`) |
 | `/admin/products` | Admin: product list with `?q` (search text), `categoryId`, `active=true\|false` and `page` in the URL; links to each product |
 | `/admin/products/new` | Admin: create a product (names/descriptions per language, category, brand, prices, featured). It is created inactive and opens its own page |
-| `/admin/products/:id` | Admin: product status (activation is refused with 409 `PRODUCT_NOT_ACTIVATABLE` while its category is inactive or it has no active variant) and details form |
+| `/admin/products/:id` | Admin: product status (activation is refused with 409 `PRODUCT_NOT_ACTIVATABLE` while its category is inactive or it has no active variant), a details form with image URL rows (alt text per language, optional variant color, preview; no upload), and variants (SKU, size from XS–XXL or 35–47 or one size, color code/names/swatch): add, edit, activate/deactivate (no delete). 409 `VARIANT_ALREADY_EXISTS` / `SKU_EXISTS` are shown on their field |
 | `*` | Not found |
 
 ## Project structure (feature-first)
