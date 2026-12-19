@@ -11,6 +11,7 @@ const localizedKeys = (language: Language) => [
   categoryKeys.list(language),
   categoryKeys.detail('women', language),
   catalogKeys.infiniteList({ category: 'women', size: 20, sort: 'name' }, language),
+  catalogKeys.filterOptions({ category: 'women', q: 'shirt' }, language),
   productDetailsKeys.detail('linen-shirt', language),
   homeKeys.promotions(language),
   homeKeys.featuredProducts({ featured: true, page: 0, size: 8, sort: 'newest' }, language),

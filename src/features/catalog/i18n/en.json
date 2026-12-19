@@ -20,5 +20,55 @@
     "loadMore": "Load more",
     "loadingMore": "Loading…",
     "loadMoreError": "We couldn't load more products. {{reason}}"
+  },
+  "search": {
+    "label": "Search products",
+    "placeholder": "Search products",
+    "submit": "Search",
+    "allTitle": "All products",
+    "resultsTitle": "Results for “<bdi>{{q}}</bdi>”",
+    "resultsPageTitle": "Results for “{{q}}”"
+  },
+  "discovery": {
+    "filtersTitle": "Filters",
+    "showFilters": "Filters",
+    "showFiltersActive": "Filters ({{active, number}})",
+    "category": "Category",
+    "allCategories": "All categories",
+    "price": {
+      "legend": "Price",
+      "min": "Minimum price",
+      "max": "Maximum price",
+      "apply": "Apply price",
+      "rangeHint": "Prices from {{min}} to {{max}}",
+      "invalid": "Enter a price of 0 or more, with up to 2 decimals.",
+      "rangeInvalid": "The minimum price can't be higher than the maximum price."
+    },
+    "sizes": "Size",
+    "colors": "Color",
+    "clearAll": "Clear all filters",
+    "optionsError": "Some filters couldn't be loaded.",
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low"
+    },
+    "empty": {
+      "searchTitle": "No results for “<bdi>{{q}}</bdi>”",
+      "searchDescription": "Check the spelling, try a more general word, or browse our categories.",
+      "clearSearch": "Clear search",
+      "browseCategories": "Browse categories",
+      "filtersTitle": "No products match these filters",
+      "filtersDescription": "Try removing some filters to see more products.",
+      "clearFilters": "Clear filters",
+      "allTitle": "No products yet",
+      "allDescription": "New items are added regularly. Please check back soon."
+    },
+    "categoryNotFound": {
+      "title": "Category not found",
+      "description": "The selected category doesn't exist or is no longer available.",
+      "showAll": "Show products from all categories"
+    }
   }
 }

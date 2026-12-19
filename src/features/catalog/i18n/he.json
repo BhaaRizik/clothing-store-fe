@@ -21,5 +21,55 @@
     "loadMore": "הצגת עוד",
     "loadingMore": "טוען…",
     "loadMoreError": "לא הצלחנו לטעון מוצרים נוספים. {{reason}}"
+  },
+  "search": {
+    "label": "חיפוש מוצרים",
+    "placeholder": "חיפוש מוצרים",
+    "submit": "חיפוש",
+    "allTitle": "כל המוצרים",
+    "resultsTitle": "תוצאות עבור \"<bdi>{{q}}</bdi>\"",
+    "resultsPageTitle": "תוצאות עבור \"{{q}}\""
+  },
+  "discovery": {
+    "filtersTitle": "סינון",
+    "showFilters": "סינון",
+    "showFiltersActive": "סינון ({{active, number}})",
+    "category": "קטגוריה",
+    "allCategories": "כל הקטגוריות",
+    "price": {
+      "legend": "מחיר",
+      "min": "מחיר מינימלי",
+      "max": "מחיר מקסימלי",
+      "apply": "החלת מחיר",
+      "rangeHint": "מחירים מ־{{min}} עד {{max}}",
+      "invalid": "יש להזין מחיר של 0 ומעלה, עם עד 2 ספרות אחרי הנקודה.",
+      "rangeInvalid": "המחיר המינימלי לא יכול להיות גבוה מהמחיר המקסימלי."
+    },
+    "sizes": "מידה",
+    "colors": "צבע",
+    "clearAll": "ניקוי כל המסננים",
+    "optionsError": "לא הצלחנו לטעון חלק מאפשרויות הסינון.",
+    "sort": {
+      "label": "מיון לפי",
+      "newest": "החדשים ביותר",
+      "price_asc": "מחיר: מהנמוך לגבוה",
+      "price_desc": "מחיר: מהגבוה לנמוך"
+    },
+    "empty": {
+      "searchTitle": "לא נמצאו תוצאות עבור \"<bdi>{{q}}</bdi>\"",
+      "searchDescription": "כדאי לבדוק את האיות, לנסות מילה כללית יותר או לעיין בקטגוריות שלנו.",
+      "clearSearch": "ניקוי החיפוש",
+      "browseCategories": "מעבר לקטגוריות",
+      "filtersTitle": "אין מוצרים שתואמים לסינון",
+      "filtersDescription": "אפשר להסיר חלק מהמסננים כדי לראות מוצרים נוספים.",
+      "clearFilters": "ניקוי המסננים",
+      "allTitle": "אין עדיין מוצרים",
+      "allDescription": "פריטים חדשים מתווספים כל הזמן. כדאי לחזור בקרוב."
+    },
+    "categoryNotFound": {
+      "title": "הקטגוריה לא נמצאה",
+      "description": "הקטגוריה שנבחרה לא קיימת או שאינה זמינה עוד.",
+      "showAll": "הצגת מוצרים מכל הקטגוריות"
+    }
   }
 }

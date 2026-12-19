@@ -121,3 +121,12 @@ describe('httpClient content language', () => {
     expect(acceptLanguage(0)).toBe('en')
   })
 })
+
+describe('httpClient query parameters', () => {
+  it('sends array parameters as repeated keys, without brackets', () => {
+    const uri = httpClient.getUri({ url: '/products', params: { sizes: ['M', 'L'] } })
+
+    expect(uri).toContain('sizes=M&sizes=L')
+    expect(uri).not.toContain('%5B')
+  })
+})

@@ -3,7 +3,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import styled, { css } from 'styled-components'
 import { VisuallyHidden } from '@/shared/components/ui/VisuallyHidden'
 import type { ColorOption, VariantOption } from '../hooks/useVariantSelection'
-import { safeHex } from '../utils/safeHex'
+import { safeHex } from '@/shared/utils/safeHex'
 
 const Groups = styled.div`
   display: flex;

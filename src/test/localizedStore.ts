@@ -160,6 +160,12 @@ export function installLocalizedStore({ cart, product = linenShirt, routes = {} 
       const items = Array.from({ length: total }, (_, i) => card(i + 1, language)).slice(page * size, page * size + size)
       return ok({ items, page, size, totalItems: total, totalPages: Math.ceil(total / size) })
     },
+    'GET /products/filters': ({ language }) =>
+      ok({
+        sizes: ['S', 'M'],
+        colors: [colorOf('white', language), colorOf('light-blue', language)],
+        priceRange: { min: ils('50.00'), max: ils('149.90') },
+      }),
     'GET /products/linen-shirt': ({ language }) => ok(product(language)),
     'POST /cart': ({ language }) => {
       cartExists = true

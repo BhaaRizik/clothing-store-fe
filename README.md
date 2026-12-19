@@ -36,7 +36,8 @@ npm run dev        # http://localhost:5173
 |---|---|
 | `/` | Storefront homepage: promotions, category highlights, featured products |
 | `/categories` | Category list |
-| `/categories/:slug` | Product listing for a category ("Load more" pagination, 20 per page, newest first) |
+| `/categories/:slug` | Product listing for a category ("Load more" pagination, 20 per page) with price, size and color filters and price sort |
+| `/products` | Product search and discovery: `?q` (from the header search box), `category`, `minPrice`, `maxPrice`, repeated `sizes` and `colors`, `sort=newest\|price_asc\|price_desc`. All criteria live in the URL (shareable, back/forward); invalid values are ignored |
 | `/products/:slug` | Product details: variant selection, quantity and "Add to cart" |
 | `/cart` | Shopping cart: lines, quantity update, remove, backend subtotal, "Proceed to checkout" |
 | `/checkout` | Checkout: contact, delivery/pickup, address (delivery only), backend quote, start payment |
@@ -62,7 +63,7 @@ src/
 - Each feature exposes its public API through `index.ts`; other code must not import a feature's internals.
 - `shared/` contains only generic, feature-agnostic code.
 - Import alias: `@/` → `src/`.
-- Route entries imported only lazily by the router: `features/cart/pages.ts`, `features/checkout/routes.ts`, `features/orders/pages.ts`.
+- Route entries imported only lazily by the router: `features/catalog/pages.ts`, `features/cart/pages.ts`, `features/checkout/routes.ts`, `features/orders/pages.ts`.
 - Exception: `features/cart/pages.ts` is the cart's route entry, imported only lazily by the router, so the always-loaded header (`CartLink` from `features/cart/index.ts`) doesn't pull the cart page into the main chunk.
 
 ## API

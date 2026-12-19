@@ -29,7 +29,11 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
           },
           {
             path: 'categories/:slug',
-            lazy: async () => ({ Component: (await import('@/features/catalog')).CategoryProductsPage }),
+            lazy: async () => ({ Component: (await import('@/features/catalog/pages')).CategoryProductsPage }),
+          },
+          {
+            path: 'products',
+            lazy: async () => ({ Component: (await import('@/features/catalog/pages')).ProductSearchPage }),
           },
           {
             path: 'products/:slug',
