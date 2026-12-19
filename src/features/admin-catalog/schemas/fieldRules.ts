@@ -20,6 +20,7 @@ export const VALIDATION_KEYS = [
   'skuTaken',
   'variantExists',
   'categoryMissing',
+  'categoryInactiveForActiveProduct',
 ] as const
 
 export type ValidationKey = (typeof VALIDATION_KEYS)[number]

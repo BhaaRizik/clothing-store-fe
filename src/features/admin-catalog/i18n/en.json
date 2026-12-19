@@ -48,7 +48,8 @@
     "slugTaken": "This slug is already used. Choose another one.",
     "skuTaken": "This SKU is already used. Choose another one.",
     "variantExists": "This product already has a variant with this size and color.",
-    "categoryMissing": "This category no longer exists. Choose another one."
+    "categoryMissing": "This category no longer exists. Choose another one.",
+    "categoryInactiveForActiveProduct": "An active product can't be moved into an inactive category. Choose an active category, or deactivate the product first."
   },
   "categories": {
     "pageTitle": "Categories",

@@ -182,6 +182,23 @@ describe('admin product pages', () => {
       })
     })
 
+    it('explains on the category field when an active product cannot move into an inactive category (409 PRODUCT_NOT_ACTIVATABLE)', async () => {
+      const { user } = setup(
+        { [DETAIL]: () => ok(makeAdminProductDetails({ active: true })), [UPDATE]: () => problem(409, 'PRODUCT_NOT_ACTIVATABLE') },
+        PRODUCT_PATH,
+      )
+      const category = await screen.findByRole('combobox', { name: 'Category' })
+      await user.selectOptions(category, 'Men (inactive)')
+      await user.click(screen.getByRole('button', { name: 'Save changes' }))
+
+      await waitFor(() =>
+        expect(category).toHaveAccessibleDescription(
+          "An active product can't be moved into an inactive category. Choose an active category, or deactivate the product first.",
+        ),
+      )
+      expect(category).toHaveFocus()
+    })
+
     it('activates a product', async () => {
       const store = productStore(makeAdminProductDetails())
       const { backend, user } = setup(

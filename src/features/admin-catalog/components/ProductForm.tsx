@@ -33,6 +33,8 @@ const isField = (path: string): path is Path<ProductFormInput> => FIELD_PATH.tes
 const SERVER_CODES = {
   PRODUCT_SLUG_EXISTS: { field: 'slug', message: 'slugTaken' },
   CATEGORY_NOT_FOUND: { field: 'categoryId', message: 'categoryMissing' },
+  // An active product cannot be moved into an inactive category.
+  PRODUCT_NOT_ACTIVATABLE: { field: 'categoryId', message: 'categoryInactiveForActiveProduct' },
 } as const
 
 type ProductFormProps = {
