@@ -39,6 +39,7 @@
     "slugInvalid": "استخدم أحرفًا لاتينية صغيرة وأرقامًا وشرطات مفردة (مثل summer-dresses).",
     "imageUrlInvalid": "أدخل عنوان https://‎ أو مسارًا يبدأ بـ ‎/images/‎.",
     "wholeNumberInvalid": "أدخل عددًا صحيحًا، 0 أو أكثر.",
+    "stockInvalid": "أدخل عددًا صحيحًا من 0 إلى 1,000,000.",
     "priceInvalid": "أدخل سعرًا أكبر من 0 بخانتين عشريتين على الأكثر (مثل 129.90).",
     "salePriceNotLower": "يجب أن يكون سعر التخفيض أقل من السعر.",
     "categoryRequired": "اختر فئة.",

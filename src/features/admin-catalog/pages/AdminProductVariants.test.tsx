@@ -146,7 +146,7 @@ describe('product variants', () => {
     expect(textbox('SKU')).toHaveAccessibleDescription('Enter a value.')
     expect(textbox('Color code')).toHaveAccessibleDescription(expect.stringContaining('Use lowercase letters, digits and single hyphens'))
     expect(textbox('Swatch color')).toHaveAccessibleDescription(expect.stringContaining('Enter a color as #RRGGBB'))
-    expect(textbox('Stock')).toHaveAccessibleDescription('Enter a whole number, 0 or more.')
+    expect(textbox('Stock')).toHaveAccessibleDescription('Enter a whole number from 0 to 1,000,000.')
     expect(textbox('Color name (Arabic)')).toHaveAttribute('aria-invalid', 'true')
     expect(backend.requestsTo(ADD_VARIANT)).toHaveLength(0)
   })

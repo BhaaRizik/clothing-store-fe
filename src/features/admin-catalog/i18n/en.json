@@ -39,6 +39,7 @@
     "slugInvalid": "Use lowercase letters, digits and single hyphens (e.g. summer-dresses).",
     "imageUrlInvalid": "Enter an https:// address or a path starting with /images/.",
     "wholeNumberInvalid": "Enter a whole number, 0 or more.",
+    "stockInvalid": "Enter a whole number from 0 to 1,000,000.",
     "priceInvalid": "Enter a price above 0 with at most 2 decimals (e.g. 129.90).",
     "salePriceNotLower": "The sale price must be lower than the price.",
     "categoryRequired": "Choose a category.",

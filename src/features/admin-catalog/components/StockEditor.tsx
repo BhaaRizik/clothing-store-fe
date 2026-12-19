@@ -6,7 +6,7 @@ import { Button } from '@/shared/components/ui/Button'
 import { Input } from '@/shared/components/ui/FormField'
 import { useLocaleFormat } from '@/shared/i18n/useLocaleFormat'
 import { currentStockOf, isStockConflict, useUpdateStock } from '../hooks/useUpdateStock'
-import { wholeNumberSchema } from '../schemas/fieldRules'
+import { stockQuantitySchema } from '../schemas/fieldRules'
 import type { AdminVariant } from '../types/adminCatalog'
 
 const Form = styled.form`
@@ -64,7 +64,7 @@ export function StockEditor({ productId, variant, label }: StockEditorProps) {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (update.isPending) return
-    const parsed = wholeNumberSchema.safeParse(value)
+    const parsed = stockQuantitySchema.safeParse(value)
     if (!parsed.success) {
       setOutcome({ kind: 'invalid' })
       return
@@ -98,7 +98,7 @@ export function StockEditor({ productId, variant, label }: StockEditorProps) {
       case 'saved':
         return { tone: 'neutral' as const, text: t('stock.saved', { stock: formatNumber(shown) }) }
       case 'invalid':
-        return { tone: 'danger' as const, text: t('validation.wholeNumberInvalid') }
+        return { tone: 'danger' as const, text: t('validation.stockInvalid') }
       case 'conflict':
         return { tone: 'danger' as const, text: t('stock.conflict', { stock: formatNumber(outcome.current ?? shown) }) }
       case 'failed':

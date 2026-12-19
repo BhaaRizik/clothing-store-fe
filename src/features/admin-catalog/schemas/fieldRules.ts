@@ -10,6 +10,7 @@ export const VALIDATION_KEYS = [
   'slugInvalid',
   'imageUrlInvalid',
   'wholeNumberInvalid',
+  'stockInvalid',
   'priceInvalid',
   'salePriceNotLower',
   'categoryRequired',
@@ -33,7 +34,7 @@ export const key = (value: ValidationKey) => value
 export const MAX_LENGTH = {
   slug: 200,
   name: 200,
-  description: 4000,
+  description: 5000,
   url: 2048,
   brand: 100,
   alt: 300,
@@ -97,3 +98,13 @@ export const wholeNumberSchema = z
   .min(1, key('required'))
   .regex(WHOLE_NUMBER, key('wholeNumberInvalid'))
   .transform(Number)
+
+export const MAX_STOCK_QUANTITY = 1_000_000
+
+export const stockQuantitySchema = z
+  .string()
+  .trim()
+  .min(1, key('required'))
+  .regex(WHOLE_NUMBER, key('stockInvalid'))
+  .transform(Number)
+  .refine((value) => value <= MAX_STOCK_QUANTITY, key('stockInvalid'))

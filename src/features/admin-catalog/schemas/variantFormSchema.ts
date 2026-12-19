@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { AdminVariant } from '../types/adminCatalog'
-import { key, MAX_LENGTH, optionalText, requiredLocalized, SLUG_PATTERN, wholeNumberSchema } from './fieldRules'
+import { key, MAX_LENGTH, optionalText, requiredLocalized, SLUG_PATTERN, stockQuantitySchema, wholeNumberSchema } from './fieldRules'
 
 /** Sizes a variant may have; an empty size means "one size". */
 export const ALLOWED_SIZES = [
@@ -33,7 +33,7 @@ export const variantFormSchema = z.object({
   colorName: requiredLocalized(MAX_LENGTH.colorName),
   hexCode: optionalText(7).refine((value) => value === '' || HEX_COLOR.test(value), key('hexInvalid')),
   displayOrder: wholeNumberSchema,
-  stockQuantity: wholeNumberSchema,
+  stockQuantity: stockQuantitySchema,
   active: z.boolean(),
 })
 

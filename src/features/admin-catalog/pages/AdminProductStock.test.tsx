@@ -51,7 +51,7 @@ describe('variant stock editor', () => {
     expect(request?.authorization).toBe(`Bearer ${ADMIN_TOKEN}`)
   })
 
-  it.each(['-1', '2.5', 'ten', ''])('refuses %j without sending it', async (value) => {
+  it.each(['-1', '2.5', 'ten', '', '1000001'])('refuses %j without sending it', async (value) => {
     const { backend, user } = setup(() => () => ok({}))
     await screen.findByRole('textbox', { name: `Stock of ${LABEL}` })
 
@@ -60,7 +60,7 @@ describe('variant stock editor', () => {
     await user.click(save())
 
     expect(field()).toHaveAttribute('aria-invalid', 'true')
-    expect(field()).toHaveAccessibleDescription('Enter a whole number, 0 or more.')
+    expect(field()).toHaveAccessibleDescription('Enter a whole number from 0 to 1,000,000.')
     expect(backend.requestsTo(STOCK)).toHaveLength(0)
   })
 
