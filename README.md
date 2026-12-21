@@ -38,12 +38,16 @@ npm run dev        # http://localhost:5173
 | `/categories` | Category list |
 | `/categories/:slug` | Product listing for a category ("Load more" pagination, 20 per page) with price, size and color filters and price sort |
 | `/products` | Product search and discovery: `?q` (from the header search box), `category`, `minPrice`, `maxPrice`, repeated `sizes` and `colors`, `sort=newest\|price_asc\|price_desc`. All criteria live in the URL (shareable, back/forward); invalid values are ignored |
-| `/products/:slug` | Product details: variant selection, quantity and "Add to cart" |
+| `/products/:slug` | Product details: variant selection, quantity and "Add to cart". A product with no variants left shows "Currently unavailable" without add to cart; one whose variants are all out of stock shows "Out of stock" and a disabled add to cart |
 | `/cart` | Shopping cart: lines, quantity update, remove, backend subtotal, "Proceed to checkout" |
 | `/checkout` | Checkout: contact, delivery/pickup, address (delivery only), backend quote, start payment |
 | `/checkout/mock-payment/:providerPaymentId` | Simulated payment provider page (only while the backend uses its mock provider; no card fields) |
 | `/checkout/result/:paymentId` | Where the provider returns the customer: polls the backend's payment status |
 | `/orders/:orderNumber` | Order confirmation (only in the tab that placed the order) |
+| `/admin/categories` | Admin (signed in): categories with status and product counts; create, edit, activate/deactivate (no delete). Deactivating a category that still has active products is refused (409 `CATEGORY_HAS_ACTIVE_PRODUCTS`) |
+| `/admin/products` | Admin: product list with `?q` (search text), `categoryId`, `active=true\|false` and `page` in the URL; links to each product |
+| `/admin/products/new` | Admin: create a product (names/descriptions per language, category, brand, prices, featured). It is created inactive and opens its own page |
+| `/admin/products/:id` | Admin: product status (activation is refused with 409 `PRODUCT_NOT_ACTIVATABLE` while its category is inactive or it has no active variant), a details form with image URL rows (alt text per language, optional variant color, preview; no upload), and variants (SKU, size from XS–XXL or 35–47 or one size, color code/names/swatch): add, edit, activate/deactivate (no delete). 409 `VARIANT_ALREADY_EXISTS` / `SKU_EXISTS` are shown on their field. Per-variant stock editor: sends `expectedStockQuantity` (the stock shown); on 409 `STOCK_CONFLICT` the product is reloaded and the field is refilled with `currentStockQuantity` |
 | `*` | Not found |
 
 ## Project structure (feature-first)

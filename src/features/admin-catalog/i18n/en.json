@@ -1,0 +1,241 @@
+{
+  "languages": {
+    "he": "Hebrew",
+    "en": "English",
+    "ar": "Arabic"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "edit": "Edit",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "editItem": "Edit {{name}}",
+    "activateItem": "Activate {{name}}",
+    "deactivateItem": "Deactivate {{name}}"
+  },
+  "form": {
+    "inLanguage": "{{field}} ({{language}})",
+    "slug": "Slug",
+    "slugHint": "Used in the store's links. Lowercase letters, digits and hyphens, e.g. summer-dresses. It can't be changed later.",
+    "slugLocked": "The slug can't be changed after creation.",
+    "name": "Name",
+    "description": "Description",
+    "imageUrl": "Image URL",
+    "imageUrlHint": "An https:// address or a path starting with /images/.",
+    "displayOrder": "Display order",
+    "displayOrderHint": "Lower numbers are shown first.",
+    "saveChanges": "Save changes",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveFailed": "The changes weren't saved.",
+    "optional": "Optional."
+  },
+  "validation": {
+    "required": "Enter a value.",
+    "tooLong": "This value is too long.",
+    "slugInvalid": "Use lowercase letters, digits and single hyphens (e.g. summer-dresses).",
+    "imageUrlInvalid": "Enter an https:// address or a path starting with /images/.",
+    "wholeNumberInvalid": "Enter a whole number, 0 or more.",
+    "stockInvalid": "Enter a whole number from 0 to 1,000,000.",
+    "priceInvalid": "Enter a price above 0 with at most 2 decimals (e.g. 129.90).",
+    "salePriceNotLower": "The sale price must be lower than the price.",
+    "categoryRequired": "Choose a category.",
+    "hexInvalid": "Enter a color as #RRGGBB (e.g. #1f2a44), or leave it empty.",
+    "sizeInvalid": "Choose a size from the list.",
+    "colorCodeInvalid": "Use lowercase letters, digits and single hyphens (e.g. light-blue).",
+    "slugTaken": "This slug is already used. Choose another one.",
+    "skuTaken": "This SKU is already used. Choose another one.",
+    "variantExists": "This product already has a variant with this size and color.",
+    "categoryMissing": "This category no longer exists. Choose another one.",
+    "categoryInactiveForActiveProduct": "An active product can't be moved into an inactive category. Choose an active category, or deactivate the product first."
+  },
+  "categories": {
+    "pageTitle": "Categories",
+    "title": "Categories",
+    "intro": "Categories group products in the store. Categories can't be deleted; deactivate one to hide it from the store.",
+    "new": "New category",
+    "listTitle": "All categories",
+    "caption": "Categories in display order",
+    "loading": "Loading categories",
+    "error": "We couldn't load the categories",
+    "emptyTitle": "No categories yet",
+    "emptyDescription": "Create the first category, then add products to it.",
+    "productCounts": "{{active}} active of {{total}}",
+    "columns": {
+      "name": "Name",
+      "slug": "Slug",
+      "displayOrder": "Order",
+      "products": "Products",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "form": {
+      "createTitle": "New category",
+      "editTitle": "Edit category {{slug}}",
+      "activeOnCreate": "Show this category in the store (active)",
+      "create": "Create category"
+    },
+    "outcome": {
+      "created": "Category created.",
+      "saved": "Category saved.",
+      "activated": "{{name}} is now active and shown in the store.",
+      "deactivated": "{{name}} is now inactive and hidden from the store.",
+      "hasActiveProducts": "{{name}} still has active products. Deactivate those products or move them to another category first.",
+      "statusFailed": "The status of {{name}} wasn't changed."
+    }
+  },
+  "pagination": {
+    "label": "Pages",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "firstPage": "Go to the first page"
+  },
+  "products": {
+    "pageTitle": "Products",
+    "title": "Products",
+    "intro": "Products can't be deleted; deactivate a product to hide it from the store. New products start inactive.",
+    "new": "New product",
+    "resultsTitle": "Results",
+    "caption": "Products",
+    "loading": "Loading products",
+    "error": "We couldn't load the products",
+    "total": "Products found: {{total}}",
+    "featured": "Featured",
+    "inactiveCategory": "{{name}} (inactive)",
+    "emptyTitle": "No products yet",
+    "emptyDescription": "Create the first product, add its variants and stock, then activate it.",
+    "noMatchesTitle": "No products match these filters",
+    "noMatchesDescription": "Change the filters or clear them to see all products.",
+    "pageEmptyTitle": "This page has no products",
+    "columns": {
+      "name": "Name",
+      "category": "Category",
+      "price": "Price",
+      "variants": "Variants",
+      "stock": "Stock",
+      "status": "Status"
+    },
+    "filters": {
+      "title": "Filters",
+      "q": "Search",
+      "category": "Category",
+      "anyCategory": "All categories",
+      "status": "Status",
+      "anyStatus": "Active and inactive",
+      "apply": "Apply filters",
+      "clear": "Clear filters"
+    }
+  },
+  "productForm": {
+    "basics": "Basics",
+    "texts": "Names and descriptions",
+    "pricing": "Price",
+    "pricingHint": "Amounts in the store currency (ILS), with up to 2 decimals, e.g. 129.90.",
+    "category": "Category",
+    "chooseCategory": "Choose a category",
+    "categoriesLoading": "Loading categories",
+    "categoriesError": "We couldn't load the categories.",
+    "reloadCategories": "Load categories again",
+    "brand": "Brand",
+    "basePrice": "Price",
+    "salePrice": "Sale price",
+    "salePriceHint": "Optional. Leave empty when the product is not on sale.",
+    "featured": "Feature this product on the homepage",
+    "create": "Create product"
+  },
+  "productStatus": {
+    "title": "Status",
+    "activeDescription": "Shown and sold in the store.",
+    "inactiveDescription": "Hidden from the store and cannot be bought.",
+    "needsActiveVariant": "Add at least one active variant before activating.",
+    "needsActiveCategory": "Its category is inactive. Activate the category first.",
+    "activate": "Activate product",
+    "deactivate": "Deactivate product",
+    "activated": "The product is now active and shown in the store.",
+    "deactivated": "The product is now inactive and hidden from the store.",
+    "notActivatable": "This product can't be activated yet: its category must be active and it needs at least one active variant.",
+    "failed": "The status wasn't changed."
+  },
+  "productPage": {
+    "pageTitle": "Product",
+    "loading": "Loading product",
+    "error": "We couldn't load this product",
+    "notFoundTitle": "Product not found",
+    "notFoundDescription": "This product doesn't exist.",
+    "backToList": "Back to products",
+    "slug": "Slug:",
+    "detailsTitle": "Details",
+    "saved": "Changes saved.",
+    "created": "Product created. It stays inactive until you add an active variant and activate it."
+  },
+  "productCreate": {
+    "pageTitle": "New product",
+    "title": "New product",
+    "intro": "The product is created inactive. After saving, add its variants and stock, then activate it."
+  },
+  "images": {
+    "title": "Images",
+    "intro": "Add images by URL (no upload). The first image is the main image. Tie an image to a color to show it with that color's variants.",
+    "empty": "No images yet. The store shows a placeholder until you add one.",
+    "add": "Add image",
+    "mainTitle": "Image {{index}} of {{total}} (main image)",
+    "itemTitle": "Image {{index}} of {{total}}",
+    "url": "Image {{index}} URL",
+    "color": "Image {{index}} color",
+    "colorHint": "The color whose variants show this image.",
+    "allColors": "All colors",
+    "alt": "Image {{index}} alt text",
+    "preview": "Preview of image {{index}} of {{total}}",
+    "noPreview": "No preview: enter a valid image URL",
+    "moveUp": "Move image {{index}} up",
+    "moveDown": "Move image {{index}} down",
+    "remove": "Remove image {{index}}"
+  },
+  "variants": {
+    "title": "Variants",
+    "intro": "Each variant is one size and color with its own SKU and stock. Variants can't be deleted; deactivate one to stop selling it. Customers only see active variants.",
+    "add": "Add variant",
+    "caption": "Variants in display order",
+    "emptyTitle": "No variants yet",
+    "emptyDescription": "Add at least one active variant before activating the product.",
+    "label": "{{sku}} ({{size}}, {{color}})",
+    "sku": "SKU",
+    "size": "Size",
+    "oneSize": "One size",
+    "color": "Color",
+    "colorCode": "Color code",
+    "colorCodeHint": "The same code for every variant of this color, e.g. light-blue.",
+    "colorName": "Color name",
+    "hexCode": "Swatch color",
+    "hexCodeHint": "Optional, as #RRGGBB.",
+    "initialStock": "Stock",
+    "stock": "Stock",
+    "status": "Status",
+    "actions": "Actions",
+    "form": {
+      "addTitle": "Add variant",
+      "editTitle": "Edit variant {{sku}}",
+      "activeOnCreate": "Sell this variant (active)",
+      "add": "Add variant"
+    },
+    "outcome": {
+      "added": "Variant added.",
+      "saved": "Variant saved.",
+      "activated": "Variant {{sku}} is now active.",
+      "deactivated": "Variant {{sku}} is now inactive and can't be bought.",
+      "statusFailed": "The status of variant {{sku}} wasn't changed."
+    }
+  },
+  "stock": {
+    "field": "Stock of {{name}}",
+    "save": "Save",
+    "saveItem": "Save stock of {{name}}",
+    "saved": "Stock saved: {{stock}}.",
+    "conflict": "The stock changed meanwhile. The current stock is {{stock}}. Check it and save again.",
+    "failed": "The stock wasn't saved."
+  }
+}

@@ -172,14 +172,23 @@ describe('ProductDetailsPage', () => {
       expect(availability()).toHaveTextContent('Out of stock')
     })
 
-    it('shows an "Out of stock" badge when every variant is unavailable', async () => {
+    it('keeps a product whose variants are all out of stock visible, marked "Out of stock" and not addable to the cart', async () => {
       vi.mocked(getProductDetails).mockResolvedValue(
         makeDetails({ variants: [variant('v1', 'Navy', 'S', false), variant('v2', 'Navy', 'M', false)] }),
       )
-      renderPage()
+      const { user } = renderPage()
 
       expect(await screen.findByText('Out of stock', { selector: 'p:not([role])' })).toBeVisible()
-      expect(screen.getByRole('radio', { name: 'S (out of stock)' })).toBeEnabled()
+      expect(screen.getByRole('heading', { level: 1, name: 'Linen Shirt' })).toBeInTheDocument()
+      expect(availability()).toHaveTextContent('Out of stock')
+      expect(screen.getByRole('button', { name: 'Add to cart' })).toBeDisabled()
+
+      await user.click(screen.getByRole('radio', { name: 'S (out of stock)' }))
+      expect(screen.getByRole('radio', { name: 'S (out of stock)' })).toBeChecked()
+      expect(availability()).toHaveTextContent('Out of stock')
+      expect(screen.getByRole('button', { name: 'Add to cart' })).toBeDisabled()
+      expect(createCart).not.toHaveBeenCalled()
+      expect(addCartItem).not.toHaveBeenCalled()
     })
 
     it('shows "Currently unavailable" and no selectors when the product has no variants', async () => {
@@ -190,6 +199,10 @@ describe('ProductDetailsPage', () => {
       expect(screen.queryByRole('radio')).not.toBeInTheDocument()
       expect(screen.queryByRole('group')).not.toBeInTheDocument()
       expect(screen.queryByText('Out of stock')).not.toBeInTheDocument()
+      // An active product whose variants were all deactivated stays visible but cannot be added to the cart.
+      expect(screen.getByRole('heading', { level: 1, name: 'Linen Shirt' })).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Add to cart' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('group', { name: 'Quantity' })).not.toBeInTheDocument()
     })
 
     it('resets the selection when navigating to another product', async () => {

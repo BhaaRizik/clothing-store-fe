@@ -2,6 +2,7 @@ import type { Resource } from 'i18next'
 import { accountTranslations } from '@/features/account/i18n'
 import { adminTranslations } from '@/features/admin/i18n'
 import { adminOrdersTranslations } from '@/features/admin-orders/i18n'
+import { adminCatalogTranslations } from '@/features/admin-catalog/i18n'
 import { authTranslations } from '@/features/auth/i18n'
 import { cartTranslations } from '@/features/cart/i18n'
 import { checkoutTranslations } from '@/features/checkout/i18n'
@@ -29,6 +30,7 @@ export const namespaces = {
   account: accountTranslations,
   admin: adminTranslations,
   adminOrders: adminOrdersTranslations,
+  adminCatalog: adminCatalogTranslations,
 } satisfies Record<string, Translations>
 
 export type Namespace = keyof typeof namespaces

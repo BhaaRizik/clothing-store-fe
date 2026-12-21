@@ -36,7 +36,13 @@ const Status = styled.p<{ $tone: Tone }>`
 
 type StatusKey = MissingSelectionKey | 'inStock' | 'outOfStock' | 'currentlyUnavailable'
 
-function statusFor(missing: VariantDimension[], variant: ProductVariant | null): { tone: Tone; messageKey: StatusKey } {
+function statusFor(
+  missing: VariantDimension[],
+  variant: ProductVariant | null,
+  soldOut: boolean,
+): { tone: Tone; messageKey: StatusKey } {
+  // Nothing to choose between when every variant is out of stock: say so instead of asking for a selection.
+  if (soldOut && !variant) return { tone: 'outOfStock', messageKey: 'outOfStock' }
   const missingKey = missingSelectionKey(missing)
   if (missingKey) return { tone: 'hint', messageKey: missingKey }
   if (variant?.available) return { tone: 'inStock', messageKey: 'inStock' }
@@ -48,12 +54,14 @@ const ICONS: Partial<Record<Tone, string>> = { inStock: '✓', outOfStock: '✕'
 type ProductVariantOptionsProps = {
   /** Owned by the parent (see `useVariantSelection`) so the gallery can follow the selected color. */
   selection: VariantSelection
+  /** Every variant is out of stock. */
+  soldOut?: boolean
 }
 
 /** Variant selector plus the live availability status for the exact combination. */
-export function ProductVariantOptions({ selection }: ProductVariantOptionsProps) {
+export function ProductVariantOptions({ selection, soldOut = false }: ProductVariantOptionsProps) {
   const { t } = useTranslation('productDetails')
-  const { tone, messageKey } = statusFor(selection.missingSelections, selection.selectedVariant)
+  const { tone, messageKey } = statusFor(selection.missingSelections, selection.selectedVariant, soldOut)
   const icon = ICONS[tone]
 
   return (
