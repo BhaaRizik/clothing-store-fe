@@ -53,6 +53,11 @@ export const Input = styled.input`
   ${controlStyles}
 `
 
+export const Select = styled.select`
+  ${controlStyles}
+  cursor: pointer;
+`
+
 export const TextArea = styled.textarea`
   ${controlStyles}
   resize: vertical;

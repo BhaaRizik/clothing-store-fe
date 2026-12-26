@@ -1,21 +1,38 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CategoryResponse } from '@/features/categories'
 import { getCategory } from '@/features/categories/api/categoryApi'
 import { ApiError } from '@/shared/api/apiError'
 import type { PageResponse } from '@/shared/types/page'
-import { countH1, deferred, invalidSlug, makeCategory, notFound, serverError } from '@/test/fixtures'
+import { countH1, deferred, ils, invalidSlug, makeCategory, notFound, serverError } from '@/test/fixtures'
 import { makeProducts, productPage } from '@/test/products'
 import { renderRoute } from '@/test/renderRoute'
-import { getProducts } from '../api/productApi'
-import type { ProductCardResponse } from '../types/product'
+import { getProductFilterOptions, getProducts } from '../api/productApi'
+import type { ProductCardResponse, ProductFilterOptions } from '../types/product'
 import { CategoryProductsPage } from './CategoryProductsPage'
 
 vi.mock('@/features/categories/api/categoryApi')
 vi.mock('../api/productApi')
 
-const renderPage = (slug = 'women') =>
-  renderRoute(<CategoryProductsPage />, { path: '/categories/:slug', url: `/categories/${slug}` })
+const renderPage = (slug = 'women', query = '') =>
+  renderRoute(<CategoryProductsPage />, { path: '/categories/:slug', url: `/categories/${slug}${query}` })
+
+const NO_OPTIONS: ProductFilterOptions = { sizes: [], colors: [], priceRange: null }
+
+const WOMEN_OPTIONS: ProductFilterOptions = {
+  sizes: ['S', 'M', 'L'],
+  colors: [
+    { code: 'navy', name: 'Navy', hexCode: '#1f2a44' },
+    { code: 'black', name: 'Black', hexCode: null },
+  ],
+  priceRange: { min: ils('39.90'), max: ils('249.00') },
+}
+
+const lastProductsRequest = () => vi.mocked(getProducts).mock.lastCall?.[0]
+
+beforeEach(() => {
+  vi.mocked(getProductFilterOptions).mockResolvedValue(NO_OPTIONS)
+})
 
 describe('CategoryProductsPage', () => {
   it('shows the category header and its product cards', async () => {
@@ -244,5 +261,236 @@ describe('CategoryProductsPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Women' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Product 2' })).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})
+
+describe('CategoryProductsPage discovery (filters and sort)', () => {
+  /** The filter panel starts collapsed on small screens (jsdom applies no media query, so the mobile layout). */
+  const renderWithFiltersOpen = async (query = '') => {
+    const rendered = renderPage('women', query)
+    await rendered.user.click(await screen.findByRole('button', { name: /^Filters/ }))
+    return rendered
+  }
+
+  const setup = (query = '', options = WOMEN_OPTIONS) => {
+    vi.mocked(getCategory).mockResolvedValue(makeCategory())
+    vi.mocked(getProductFilterOptions).mockResolvedValue(options)
+    vi.mocked(getProducts).mockResolvedValue(productPage(makeProducts(1, 2), 0, 2))
+    return renderWithFiltersOpen(query)
+  }
+
+  it('asks for the filter options of the category and offers its sizes and colors (with their names)', async () => {
+    await setup()
+
+    expect(await screen.findByRole('checkbox', { name: 'M' })).not.toBeChecked()
+    expect(screen.getByRole('group', { name: 'Size' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Color' })).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Navy' })).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Black' })).toBeInTheDocument()
+    expect(screen.getByText(/Prices from .*39\.90 to .*249\.00/)).toBeInTheDocument()
+    expect(getProductFilterOptions).toHaveBeenCalledWith({ category: 'women' }, 'en')
+    // The category is fixed by the page: no category filter or search here.
+    expect(screen.queryByRole('combobox', { name: 'Category' })).not.toBeInTheDocument()
+  })
+
+  it('hides the size and color filters when the products have none, keeping the price filter', async () => {
+    await setup('', NO_OPTIONS)
+
+    expect(await screen.findByRole('link', { name: 'Product 1' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Price' })).toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'Size' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'Color' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
+  })
+
+  it('applies and clears size and color filters through the URL, starting again at the first page', async () => {
+    const { user, router } = await setup()
+
+    await user.click(await screen.findByRole('checkbox', { name: 'M' }))
+    await user.click(screen.getByRole('checkbox', { name: 'L' }))
+    await user.click(screen.getByRole('checkbox', { name: 'Navy' }))
+
+    await waitFor(() =>
+      expect(lastProductsRequest()).toEqual({ category: 'women', sizes: ['M', 'L'], colors: ['navy'], sort: 'newest', page: 0, size: 20 }),
+    )
+    expect(router.state.location.search).toBe('?sizes=M&sizes=L&colors=navy')
+    expect(screen.getByRole('checkbox', { name: 'M' })).toBeChecked()
+
+    await user.click(screen.getByRole('checkbox', { name: 'M' }))
+    await waitFor(() => expect(lastProductsRequest()).toMatchObject({ sizes: ['L'], colors: ['navy'], page: 0 }))
+
+    await user.click(screen.getByRole('button', { name: 'Clear all filters' }))
+    await waitFor(() => expect(router.state.location.search).toBe(''))
+    // The unfiltered list of the first visit is still cached.
+    expect(screen.getByRole('checkbox', { name: 'L' })).not.toBeChecked()
+    expect(screen.getByRole('checkbox', { name: 'Navy' })).not.toBeChecked()
+    expect(screen.getByRole('link', { name: 'Product 1' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Clear all filters' })).not.toBeInTheDocument()
+  })
+
+  it('restores the filters of a shared link and follows browser back/forward', async () => {
+    const { user, router } = await setup('?sizes=S&colors=black&minPrice=50')
+
+    expect(await screen.findByRole('checkbox', { name: 'S' })).toBeChecked()
+    expect(screen.getByRole('checkbox', { name: 'Black' })).toBeChecked()
+    expect(screen.getByRole('spinbutton', { name: 'Minimum price' })).toHaveValue(50)
+    expect(getProducts).toHaveBeenCalledWith(
+      { category: 'women', minPrice: '50', sizes: ['S'], colors: ['black'], sort: 'newest', page: 0, size: 20 },
+      'en',
+    )
+
+    await user.click(screen.getByRole('checkbox', { name: 'S' }))
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: 'S' })).not.toBeChecked())
+
+    await act(() => router.navigate(-1))
+    expect(screen.getByRole('checkbox', { name: 'S' })).toBeChecked()
+    expect(router.state.location.search).toBe('?sizes=S&colors=black&minPrice=50')
+  })
+
+  it('keeps a selected value the options no longer list, so it can still be removed', async () => {
+    const { user, router } = await setup('?sizes=XXL&colors=olive')
+
+    const size = await screen.findByRole('checkbox', { name: 'XXL' })
+    expect(size).toBeChecked()
+    expect(screen.getByRole('checkbox', { name: 'olive' })).toBeChecked()
+
+    await user.click(size)
+    await waitFor(() => expect(router.state.location.search).toBe('?colors=olive'))
+  })
+
+  it('applies a price range with the Apply button or Enter, not on every keystroke', async () => {
+    const { user, router } = await setup()
+    await screen.findByRole('link', { name: 'Product 1' })
+    const calls = vi.mocked(getProducts).mock.calls.length
+
+    await user.type(screen.getByRole('spinbutton', { name: 'Minimum price' }), '50')
+    await user.type(screen.getByRole('spinbutton', { name: 'Maximum price' }), '120.5')
+    expect(getProducts).toHaveBeenCalledTimes(calls)
+
+    await user.click(screen.getByRole('button', { name: 'Apply price' }))
+    await waitFor(() => expect(lastProductsRequest()).toMatchObject({ minPrice: '50', maxPrice: '120.5', page: 0 }))
+    expect(router.state.location.search).toBe('?minPrice=50&maxPrice=120.5')
+
+    await user.clear(screen.getByRole('spinbutton', { name: 'Minimum price' }))
+    await user.type(screen.getByRole('spinbutton', { name: 'Maximum price' }), '0{Enter}')
+    await waitFor(() => expect(router.state.location.search).toBe('?maxPrice=120.50'))
+  })
+
+  it('blocks a minimum price above the maximum with an accessible message, without requesting anything', async () => {
+    const { user, router } = await setup()
+    await screen.findByRole('link', { name: 'Product 1' })
+    const calls = vi.mocked(getProducts).mock.calls.length
+    const min = screen.getByRole('spinbutton', { name: 'Minimum price' })
+    const max = screen.getByRole('spinbutton', { name: 'Maximum price' })
+
+    await user.type(min, '200')
+    await user.type(max, '100')
+    await user.click(screen.getByRole('button', { name: 'Apply price' }))
+
+    const message = "The minimum price can't be higher than the maximum price."
+    expect(screen.getByText(message)).toBeInTheDocument()
+    expect(min).toHaveAttribute('aria-invalid', 'true')
+    expect(min).toHaveAccessibleDescription(expect.stringContaining(message))
+    expect(max).toHaveAccessibleDescription(expect.stringContaining(message))
+    expect(min).toHaveFocus()
+    expect(getProducts).toHaveBeenCalledTimes(calls)
+    expect(router.state.location.search).toBe('')
+
+    await user.clear(min)
+    await user.type(min, '80')
+    await user.click(screen.getByRole('button', { name: 'Apply price' }))
+    await waitFor(() => expect(router.state.location.search).toBe('?minPrice=80&maxPrice=100'))
+    expect(screen.queryByText(message)).not.toBeInTheDocument()
+  })
+
+  it('sorts by price in both directions, keeping the applied filters', async () => {
+    const { user, router } = await setup('?sizes=M&colors=navy&maxPrice=90')
+    await screen.findByRole('link', { name: 'Product 1' })
+    const sort = screen.getByRole('combobox', { name: 'Sort by' })
+    expect(sort).toHaveValue('newest')
+    expect(within(sort).getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'Newest',
+      'Price: low to high',
+      'Price: high to low',
+    ])
+
+    await user.selectOptions(sort, 'price_asc')
+    await waitFor(() =>
+      expect(lastProductsRequest()).toEqual({
+        category: 'women',
+        maxPrice: '90',
+        sizes: ['M'],
+        colors: ['navy'],
+        sort: 'price_asc',
+        page: 0,
+        size: 20,
+      }),
+    )
+
+    await user.selectOptions(sort, 'price_desc')
+    await waitFor(() => expect(lastProductsRequest()).toMatchObject({ sizes: ['M'], colors: ['navy'], maxPrice: '90', sort: 'price_desc' }))
+    expect(router.state.location.search).toBe('?maxPrice=90&sizes=M&colors=navy&sort=price_desc')
+    expect(screen.getByRole('checkbox', { name: 'M' })).toBeChecked()
+  })
+
+  it('shows a "no matches" state with a Clear filters action when filters leave nothing', async () => {
+    vi.mocked(getCategory).mockResolvedValue(makeCategory())
+    vi.mocked(getProductFilterOptions).mockResolvedValue(WOMEN_OPTIONS)
+    vi.mocked(getProducts).mockImplementation(async (params) =>
+      params.sizes ? productPage([], 0, 0) : productPage(makeProducts(1, 2), 0, 2),
+    )
+    const { user } = await renderWithFiltersOpen('?sizes=L')
+
+    expect(await screen.findByRole('heading', { name: 'No products match these filters' })).toBeInTheDocument()
+    expect(screen.queryByText(/^Showing/)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }))
+
+    expect(await screen.findByRole('link', { name: 'Product 1' })).toBeInTheDocument()
+    expect(screen.getByText('Showing 2 of 2 products')).toBeInTheDocument()
+  })
+
+  it('ignores invalid filter values of an edited link instead of failing', async () => {
+    await setup('?sizes=%20&colors=Not_A_Code&minPrice=-1&maxPrice=abc&sort=cheapest&q=shirt&category=men')
+
+    expect(await screen.findByRole('link', { name: 'Product 1' })).toBeInTheDocument()
+    expect(getProducts).toHaveBeenCalledWith({ category: 'women', sort: 'newest', page: 0, size: 20 }, 'en')
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue('newest')
+  })
+
+  it('puts the filters behind a "Filters" disclosure button on small screens', async () => {
+    vi.mocked(getCategory).mockResolvedValue(makeCategory())
+    vi.mocked(getProductFilterOptions).mockResolvedValue(WOMEN_OPTIONS)
+    vi.mocked(getProducts).mockResolvedValue(productPage(makeProducts(1, 2), 0, 2))
+    const { user } = renderPage('women', '?sizes=M&colors=navy')
+    await screen.findByRole('link', { name: 'Product 1' })
+    const toggle = screen.getByRole('button', { name: 'Filters (2)' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('region', { name: 'Filters' })).not.toBeInTheDocument()
+
+    await user.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(toggle).toHaveAttribute('aria-controls', screen.getByRole('region', { name: 'Filters' }).id)
+    expect(screen.getByRole('checkbox', { name: 'M' })).toBeChecked()
+
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('keeps listing products when the filter options fail, and retries them', async () => {
+    vi.mocked(getCategory).mockResolvedValue(makeCategory())
+    vi.mocked(getProducts).mockResolvedValue(productPage(makeProducts(1, 2), 0, 2))
+    vi.mocked(getProductFilterOptions).mockRejectedValueOnce(serverError()).mockResolvedValueOnce(WOMEN_OPTIONS)
+    const { user } = await renderWithFiltersOpen()
+
+    expect(await screen.findByText("Some filters couldn't be loaded.")).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Product 1' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+
+    expect(await screen.findByRole('checkbox', { name: 'Navy' })).toBeInTheDocument()
+    expect(screen.queryByText("Some filters couldn't be loaded.")).not.toBeInTheDocument()
   })
 })

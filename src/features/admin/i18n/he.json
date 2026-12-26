@@ -4,7 +4,9 @@
     "signedInLabel": "מחובר/ת בתור",
     "signOut": "התנתקות",
     "navLabel": "ניהול",
-    "orders": "הזמנות"
+    "orders": "הזמנות",
+    "categories": "קטגוריות",
+    "products": "מוצרים"
   },
   "login": {
     "pageTitle": "כניסת מנהל",
@@ -35,6 +37,10 @@
     "title": "ניהול החנות",
     "signedInAs": "מחובר/ת בתור {{email}}",
     "ordersLink": "ניהול הזמנות",
-    "ordersDescription": "צפייה בהזמנות ועדכון סטטוס הטיפול בהן."
+    "ordersDescription": "צפייה בהזמנות ועדכון סטטוס הטיפול בהן.",
+    "categoriesLink": "ניהול קטגוריות",
+    "categoriesDescription": "יצירה, עריכה, הפעלה והשבתה של קטגוריות החנות.",
+    "productsLink": "ניהול מוצרים",
+    "productsDescription": "יצירה ועריכה של מוצרים, התמונות, הווריאנטים והמלאי שלהם, והפעלתם."
   }
 }

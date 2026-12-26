@@ -10,6 +10,8 @@ export const httpClient = axios.create({
   baseURL: `${apiOrigin}/api/v1`,
   timeout: 15_000,
   headers: { Accept: 'application/json, application/problem+json' },
+  // Arrays are sent as repeated keys (`sizes=M&sizes=L`), the form the backend binds to a list; not `sizes[]=M`.
+  paramsSerializer: { indexes: null },
 })
 
 // Catalog text (names, descriptions, alt text, colors, promotions, cart lines) comes back in the requested language.

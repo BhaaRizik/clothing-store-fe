@@ -31,7 +31,8 @@ const Actions = styled.div`
 `
 
 export type StateMessageProps = {
-  title: string
+  /** Usually plain text; may contain direction-isolated user input (e.g. a search term in `<bdi>`). */
+  title: ReactNode
   description?: string
   /** Next useful action(s): links or buttons. */
   actions?: ReactNode

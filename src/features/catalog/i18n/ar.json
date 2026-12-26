@@ -24,5 +24,55 @@
     "loadMore": "عرض المزيد",
     "loadingMore": "جارٍ التحميل…",
     "loadMoreError": "تعذّر تحميل المزيد من المنتجات. {{reason}}"
+  },
+  "search": {
+    "label": "البحث عن منتجات",
+    "placeholder": "ابحث عن منتجات",
+    "submit": "بحث",
+    "allTitle": "كل المنتجات",
+    "resultsTitle": "نتائج البحث عن «<bdi>{{q}}</bdi>»",
+    "resultsPageTitle": "نتائج البحث عن «{{q}}»"
+  },
+  "discovery": {
+    "filtersTitle": "التصفية",
+    "showFilters": "التصفية",
+    "showFiltersActive": "التصفية ({{active, number}})",
+    "category": "الفئة",
+    "allCategories": "كل الفئات",
+    "price": {
+      "legend": "السعر",
+      "min": "أدنى سعر",
+      "max": "أعلى سعر",
+      "apply": "تطبيق السعر",
+      "rangeHint": "الأسعار من {{min}} إلى {{max}}",
+      "invalid": "أدخل سعرًا يساوي 0 أو أكثر، بخانتين عشريتين على الأكثر.",
+      "rangeInvalid": "لا يمكن أن يكون أدنى سعر أعلى من أعلى سعر."
+    },
+    "sizes": "المقاس",
+    "colors": "اللون",
+    "clearAll": "مسح كل عوامل التصفية",
+    "optionsError": "تعذّر تحميل بعض خيارات التصفية.",
+    "sort": {
+      "label": "الترتيب حسب",
+      "newest": "الأحدث",
+      "price_asc": "السعر: من الأقل إلى الأعلى",
+      "price_desc": "السعر: من الأعلى إلى الأقل"
+    },
+    "empty": {
+      "searchTitle": "لا توجد نتائج للبحث عن «<bdi>{{q}}</bdi>»",
+      "searchDescription": "تحقّق من الإملاء، أو جرّب كلمة أعمّ، أو تصفّح فئاتنا.",
+      "clearSearch": "مسح البحث",
+      "browseCategories": "تصفّح الفئات",
+      "filtersTitle": "لا توجد منتجات تطابق عوامل التصفية هذه",
+      "filtersDescription": "جرّب إزالة بعض عوامل التصفية لعرض منتجات أكثر.",
+      "clearFilters": "مسح عوامل التصفية",
+      "allTitle": "لا توجد منتجات بعد",
+      "allDescription": "نضيف منتجات جديدة باستمرار. عُد إلينا قريبًا."
+    },
+    "categoryNotFound": {
+      "title": "الفئة غير موجودة",
+      "description": "الفئة المختارة غير موجودة أو لم تعد متاحة.",
+      "showAll": "عرض منتجات كل الفئات"
+    }
   }
 }

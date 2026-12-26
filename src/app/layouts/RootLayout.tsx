@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import styled from 'styled-components'
 import { AccountNav } from '@/features/auth'
 import { CartLink } from '@/features/cart'
+import { ProductSearchBox } from '@/features/catalog'
 import { media } from '@/shared/theme/theme'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useFocusMainOnNavigation } from './useFocusMainOnNavigation'
@@ -68,6 +69,18 @@ const HeaderEnd = styled.div`
   }
 `
 
+/** Full width on its own row on small screens; between the brand and the navigation from the medium breakpoint. */
+const HeaderSearch = styled(ProductSearchBox)`
+  order: 3;
+  flex: 1 1 100%;
+
+  ${media.md} {
+    order: 0;
+    flex: 1 1 16rem;
+    max-width: 24rem;
+  }
+`
+
 const Brand = styled(Link)`
   font-size: ${({ theme }) => theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
@@ -128,6 +141,7 @@ export function RootLayout() {
       <Header>
         <HeaderInner>
           <Brand to="/">{storeName}</Brand>
+          <HeaderSearch />
           <HeaderEnd>
             <nav aria-label={t('layout.mainNavigation')}>
               <NavList>

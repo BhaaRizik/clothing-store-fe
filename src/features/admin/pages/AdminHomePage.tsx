@@ -40,6 +40,16 @@ export function AdminHomePage() {
         <p>{t('home.ordersDescription')}</p>
         <ButtonLink to="/admin/orders">{t('home.ordersLink')}</ButtonLink>
       </Section>
+      <Section aria-labelledby="admin-home-categories">
+        <SectionTitle id="admin-home-categories">{t('layout.categories')}</SectionTitle>
+        <p>{t('home.categoriesDescription')}</p>
+        <ButtonLink to="/admin/categories">{t('home.categoriesLink')}</ButtonLink>
+      </Section>
+      <Section aria-labelledby="admin-home-products">
+        <SectionTitle id="admin-home-products">{t('layout.products')}</SectionTitle>
+        <p>{t('home.productsDescription')}</p>
+        <ButtonLink to="/admin/products">{t('home.productsLink')}</ButtonLink>
+      </Section>
     </>
   )
 }

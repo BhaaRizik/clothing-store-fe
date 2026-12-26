@@ -29,7 +29,11 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
           },
           {
             path: 'categories/:slug',
-            lazy: async () => ({ Component: (await import('@/features/catalog')).CategoryProductsPage }),
+            lazy: async () => ({ Component: (await import('@/features/catalog/pages')).CategoryProductsPage }),
+          },
+          {
+            path: 'products',
+            lazy: async () => ({ Component: (await import('@/features/catalog/pages')).ProductSearchPage }),
           },
           {
             path: 'products/:slug',
@@ -130,6 +134,22 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
               {
                 path: 'orders/:orderNumber',
                 lazy: async () => ({ Component: (await import('@/features/admin-orders/routes')).AdminOrderDetailsPage }),
+              },
+              {
+                path: 'categories',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminCategoriesPage }),
+              },
+              {
+                path: 'products',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminProductsPage }),
+              },
+              {
+                path: 'products/new',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminProductCreatePage }),
+              },
+              {
+                path: 'products/:id',
+                lazy: async () => ({ Component: (await import('@/features/admin-catalog/routes')).AdminProductEditPage }),
               },
               { path: '*', Component: NotFoundPage },
             ],
