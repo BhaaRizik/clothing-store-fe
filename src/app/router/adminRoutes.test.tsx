@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { adminSessionStore } from '@/features/admin'
 import { ADMIN_EMAIL, ADMIN_TOKEN, adminProfile, signInAdmin } from '@/test/admin'
@@ -202,7 +202,7 @@ describe('storefront requests', () => {
     const backend = installFakeBackend({ 'GET /categories': () => ok([makeCategory()]) })
     renderApp('/categories')
 
-    expect(await screen.findByRole('link', { name: 'Women' })).toBeInTheDocument()
+    expect(await within(await screen.findByRole('main')).findByRole('link', { name: 'Women' })).toBeInTheDocument()
     const requests = backend.requestsTo('GET /categories')
     expect(requests.length).toBeGreaterThan(0)
     for (const request of requests) expect(request.authorization).toBeNull()

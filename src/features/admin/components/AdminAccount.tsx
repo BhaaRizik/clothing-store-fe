@@ -32,7 +32,7 @@ export function AdminAccount() {
         <VisuallyHidden>{t('layout.signedInLabel')} </VisuallyHidden>
         {profile.email}
       </Email>
-      <Button variant="secondary" onClick={signOut}>
+      <Button variant="secondary" size="sm" onClick={signOut}>
         {t('layout.signOut')}
       </Button>
     </Account>

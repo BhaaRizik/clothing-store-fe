@@ -28,6 +28,8 @@ for (const copy of ALL_LANGUAGES) {
 
       const heading = page.getByRole('heading', { level: 1, name: copy.categoriesTitle })
       await expect(heading).toBeVisible()
+      // Measure after the web fonts have swapped in; the fallback font has different metrics.
+      await page.evaluate(() => document.fonts.ready)
       const edges = await textEdges(heading)
       if (copy.dir === 'rtl') {
         expect(Math.abs(edges.boxRight - edges.textRight)).toBeLessThanOrEqual(EDGE_TOLERANCE)

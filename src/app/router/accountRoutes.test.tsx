@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { adminSessionStore } from '@/features/admin'
 import { customerSessionStore } from '@/features/auth'
@@ -7,12 +7,14 @@ import { ADMIN_TOKEN, adminProfile, signInAdmin } from '@/test/admin'
 import { accountOrderPage, CUSTOMER_TOKEN, inOneHour, makeAccountOrder, signInCustomer } from '@/test/customer'
 import { installFakeBackend, ok, problem, type Handler, type Reply } from '@/test/fakeBackend'
 import { deferred } from '@/test/fixtures'
+import { siteHeader } from '@/test/layout'
 import { renderApp } from '@/test/renderApp'
 
 const currentUrl = (router: ReturnType<typeof renderApp>['router']) =>
   `${router.state.location.pathname}${router.state.location.search}`
 
-const mainNav = () => within(screen.getByRole('navigation', { name: 'Main' }))
+// Account items sit in the header next to the main navigation (they are utilities, not site sections).
+const header = siteHeader
 
 function backend(routes: Record<string, Handler> = {}) {
   return installFakeBackend({
@@ -74,16 +76,16 @@ describe('customer account routes', () => {
     const { router } = renderApp('/categories')
 
     await screen.findByRole('navigation', { name: 'Main' })
-    const signIn = await mainNav().findByRole('link', { name: 'Sign in' })
+    const signIn = await header().findByRole('link', { name: 'Sign in' })
     expect(signIn).toHaveAttribute('href', '/sign-in')
-    expect(mainNav().queryByRole('link', { name: 'My orders' })).not.toBeInTheDocument()
-    expect(mainNav().queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument()
+    expect(header().queryByRole('link', { name: 'My orders' })).not.toBeInTheDocument()
+    expect(header().queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument()
 
     act(() => signInCustomer())
 
-    expect(await mainNav().findByRole('link', { name: 'My orders' })).toHaveAttribute('href', '/account/orders')
-    expect(mainNav().getByRole('button', { name: 'Sign out' })).toBeInTheDocument()
-    expect(mainNav().queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument()
+    expect(await header().findByRole('link', { name: 'My orders' })).toHaveAttribute('href', '/account/orders')
+    expect(header().getByRole('button', { name: 'Sign out' })).toBeInTheDocument()
+    expect(header().queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/categories')
   })
 
@@ -94,13 +96,13 @@ describe('customer account routes', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'My orders' })).toBeInTheDocument()
     expect(await screen.findByRole('link', { name: 'Order CS-20261204-ABC123' })).toBeInTheDocument()
 
-    await user.click(mainNav().getByRole('button', { name: 'Sign out' }))
+    await user.click(header().getByRole('button', { name: 'Sign out' }))
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
     expect(customerSessionStore.get()).toBeNull()
     expect(localStorage.getItem(CUSTOMER_SESSION_STORAGE_KEY)).toBeNull()
     expect(queryClient.getQueryCache().findAll({ queryKey: ['customer'] })).toHaveLength(0)
-    expect(await mainNav().findByRole('link', { name: 'Sign in' })).toBeInTheDocument()
+    expect(await header().findByRole('link', { name: 'Sign in' })).toBeInTheDocument()
   })
 
   it('ends the session and asks to sign in again, returning to the page, when the token is rejected (401)', async () => {
@@ -138,7 +140,7 @@ describe('customer account routes', () => {
     const { router, user } = renderApp('/account/orders')
     expect(await screen.findByRole('link', { name: 'Order CS-A-0001' })).toBeInTheDocument()
 
-    await user.click(mainNav().getByRole('button', { name: 'Sign out' }))
+    await user.click(header().getByRole('button', { name: 'Sign out' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
     act(() => signInCustomer('token-b'))
     await act(() => router.navigate('/account/orders'))

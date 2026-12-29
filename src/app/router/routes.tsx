@@ -25,7 +25,7 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
           },
           {
             path: 'categories',
-            lazy: async () => ({ Component: (await import('@/features/categories')).CategoryListPage }),
+            lazy: async () => ({ Component: (await import('@/features/categories/pages')).CategoryListPage }),
           },
           {
             path: 'categories/:slug',

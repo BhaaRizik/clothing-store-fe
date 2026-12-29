@@ -6,7 +6,10 @@ export type LanguageCopy = {
   dir: 'rtl' | 'ltr'
   optionName: string
   switcherLabel: string
-  categoriesNav: string
+  /** Accessible name of the header's department navigation. */
+  mainNavigation: string
+  /** Footer link to the category list (the header lists the departments themselves). */
+  allCategories: string
   homeHeading: RegExp
   categoriesTitle: string
   categoriesPageTitle: string
@@ -32,7 +35,8 @@ export const LANGUAGES: Record<Language, LanguageCopy> = {
     dir: 'rtl',
     optionName: 'עברית',
     switcherLabel: 'שפה',
-    categoriesNav: 'קטגוריות',
+    mainNavigation: 'ראשי',
+    allCategories: 'כל הקטגוריות',
     homeHeading: /^ברוכים הבאים אל\s*Clothing Store$/,
     categoriesTitle: 'קנייה לפי קטגוריה',
     categoriesPageTitle: 'קטגוריות',
@@ -56,7 +60,8 @@ export const LANGUAGES: Record<Language, LanguageCopy> = {
     dir: 'ltr',
     optionName: 'English',
     switcherLabel: 'Language',
-    categoriesNav: 'Categories',
+    mainNavigation: 'Main',
+    allCategories: 'All categories',
     homeHeading: /^Welcome to\s*Clothing Store$/,
     categoriesTitle: 'Shop by category',
     categoriesPageTitle: 'Categories',
@@ -80,7 +85,8 @@ export const LANGUAGES: Record<Language, LanguageCopy> = {
     dir: 'rtl',
     optionName: 'العربية',
     switcherLabel: 'اللغة',
-    categoriesNav: 'الفئات',
+    mainNavigation: 'الرئيسية',
+    allCategories: 'جميع الفئات',
     homeHeading: /^مرحبًا بكم في\s*Clothing Store$/,
     categoriesTitle: 'تسوّق حسب الفئة',
     categoriesPageTitle: 'الفئات',

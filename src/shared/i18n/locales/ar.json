@@ -9,7 +9,13 @@
     "skipToContent": "انتقل إلى المحتوى",
     "mainNavigation": "الرئيسية",
     "categories": "الفئات",
-    "copyright": "© {{year}} $t(brand.name)"
+    "copyright": "© {{year}} $t(brand.name)",
+    "footerNavigation": "تذييل الصفحة",
+    "footer": {
+      "shop": "تسوّق",
+      "allCategories": "جميع الفئات",
+      "account": "حسابي"
+    }
   },
   "languageSwitcher": {
     "label": "اللغة"

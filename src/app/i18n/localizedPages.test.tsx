@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { getProducts } from '@/features/catalog/api/productApi'
 import { getCategories, getCategory } from '@/features/categories/api/categoryApi'
@@ -34,11 +34,13 @@ describe('localized pages', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'ברוכים הבאים אל Clothing Store' })).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('dir', 'rtl')
     expect(document.documentElement).toHaveAttribute('lang', 'he')
-    expect(screen.getByRole('navigation', { name: 'ראשי' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'קטגוריות' })).toHaveAttribute('href', '/categories')
+    // The header lists the departments as delivered by the backend.
+    const nav = within(screen.getByRole('navigation', { name: 'ראשי' }))
+    expect(await nav.findByRole('link', { name: 'Women' })).toHaveAttribute('href', '/categories/women')
+    expect(screen.getByRole('link', { name: 'כל הקטגוריות' })).toHaveAttribute('href', '/categories')
     expect(screen.getByRole('heading', { level: 2, name: 'קנייה לפי קטגוריה' })).toBeInTheDocument()
     // Backend catalog content is not translated and is direction-isolated.
-    const category = await screen.findByRole('link', { name: 'Women' })
+    const category = await within(screen.getByRole('main')).findByRole('link', { name: 'Women' })
     expect(category.querySelector('bdi')).toHaveTextContent('Women')
     expect(await screen.findByRole('link', { name: 'Product 1' })).toBeInTheDocument()
     expect(screen.getByText(/50\.00/)).not.toHaveTextContent(ARABIC_INDIC_DIGITS)

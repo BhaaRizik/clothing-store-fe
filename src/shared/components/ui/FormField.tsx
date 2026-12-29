@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
+import { iconBefore } from '@/shared/components/icons'
+import { controlStyles, selectChevronStyles } from './controlStyles'
 
 export const Fieldset = styled.fieldset`
   display: flex;
@@ -12,55 +14,63 @@ export const Fieldset = styled.fieldset`
 `
 
 export const Legend = styled.legend`
-  margin-bottom: ${({ theme }) => theme.space.sm};
+  margin-block-end: ${({ theme }) => theme.space.sm};
   padding: 0;
   font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
 `
 
 const Field = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.space.xxs};
+  gap: ${({ theme }) => theme.space.xs};
   min-width: 0;
 `
 
 const Label = styled.label`
+  font-size: ${({ theme }) => theme.fontSizes.md};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
-`
-
-const controlStyles = css`
-  width: 100%;
-  min-height: 44px;
-  padding: ${({ theme }) => `${theme.space.xs} ${theme.space.sm}`};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.md};
-  background: ${({ theme }) => theme.colors.background};
   color: ${({ theme }) => theme.colors.text};
-  font: inherit;
-
-  &[aria-invalid='true'] {
-    border-color: ${({ theme }) => theme.colors.danger};
-  }
-
-  &:focus-visible {
-    outline: 3px solid ${({ theme }) => theme.colors.focus};
-    outline-offset: 2px;
-  }
 `
 
 export const Input = styled.input`
   ${controlStyles}
 `
 
+export const Select = styled.select`
+  ${controlStyles}
+  ${selectChevronStyles}
+  padding-inline-end: ${({ theme }) => theme.space.xl2};
+`
+
 export const TextArea = styled.textarea`
   ${controlStyles}
+  min-height: ${({ theme }) => theme.sizes.textAreaMinHeight};
+  padding-block: ${({ theme }) => theme.space.sm};
   resize: vertical;
 `
 
+/**
+ * Field-level error: alert icon + text (never colour alone). The icon sits in the inline-start padding so the text
+ * and an optional action link keep flowing inline.
+ */
 export const FieldMessage = styled.p`
+  position: relative;
+  padding-inline-start: ${({ theme }) => `calc(${theme.sizes.iconInline} + ${theme.space.xxs})`};
   color: ${({ theme }) => theme.colors.danger};
   font-size: ${({ theme }) => theme.fontSizes.sm};
+  ${iconBefore('alert', (theme) => theme.sizes.iconInline)}
+
+  &::before {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: ${({ theme }) => theme.sizes.inlineIconNudge};
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
 `
 
 /** Attributes connecting a control to its label and validation message. */
@@ -73,6 +83,7 @@ export type FieldControlProps = {
 export const FieldHint = styled.p`
   color: ${({ theme }) => theme.colors.textMuted};
   font-size: ${({ theme }) => theme.fontSizes.sm};
+  line-height: ${({ theme }) => theme.lineHeights.relaxed};
 `
 
 type FormFieldProps = {
