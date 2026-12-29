@@ -23,8 +23,9 @@ test('the homepage renders in Hebrew, right to left, without a backend', async (
   await expect(page.locator('html')).toHaveAttribute('lang', 'he')
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   await expect(page.getByRole('heading', { level: 1, name: 'ברוכים הבאים אל Clothing Store' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Women' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Linen Shirt' })).toBeVisible()
+  const main = page.getByRole('main')
+  await expect(main.getByRole('link', { name: 'Women' })).toBeVisible()
+  await expect(main.getByRole('link', { name: 'Linen Shirt' })).toBeVisible()
 
   // Nothing overflows the viewport horizontally.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

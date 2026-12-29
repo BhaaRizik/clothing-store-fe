@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { cartLink, languageSwitcher } from './support/header'
+import { cartLink, languageSwitcher, mainNav } from './support/header'
 import { LANGUAGE_STORAGE_KEY, LANGUAGES, type LanguageCopy } from './support/languages'
 import { expectFullyInViewport, expectMinTouchTarget, expectResponsivePage } from './support/layout'
-import { linenShirtVariant, mockStoreApi, seedCartId } from './support/storeApi'
+import { CATALOG_TEXT, linenShirtVariant, mockStoreApi, seedCartId } from './support/storeApi'
 
 const { he, en, ar } = LANGUAGES
 
@@ -58,7 +58,9 @@ test.describe('language switcher', () => {
     await expectLanguage(page, en)
     await expect(page.getByRole('heading', { level: 1, name: en.categoriesTitle })).toBeVisible()
     await expect(page).toHaveTitle(`${en.categoriesPageTitle} | Clothing Store`)
-    await expect(page.getByRole('banner').getByRole('link', { name: en.categoriesNav, exact: true })).toBeVisible()
+    // The header departments are refetched in the new content language.
+    await expect(mainNav(page, en).getByRole('link', { name: CATALOG_TEXT.women.en, exact: true })).toBeVisible()
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: en.allCategories, exact: true })).toBeVisible()
     await expect(cartLink(page, en.cartWithTwo)).toBeVisible()
     await expect(page).toHaveURL(/\/categories$/)
     await expect(languageSwitcher(page, en)).toBeFocused()

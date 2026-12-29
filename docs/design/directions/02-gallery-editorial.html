@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 02: Gallery Editorial · Design direction board (pending owner approval)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Preview only: fonts load from Google Fonts. The final product will self-host woff2 in the repo (no CDN). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Markazi+Text:wght@500&family=Assistant:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{--c-bg:#FAF7F2;--c-surface:#F1ECE4;--c-surface2:#E4DCD0;--c-text:#141414;--c-muted:#5C5750;--c-borderSubtle:#DDD5C9;--c-control:#857D72;--c-primary:#141414;--c-primaryHover:#3A3631;--c-onPrimary:#FAF7F2;--c-secBg:#FAF7F2;--c-secText:#141414;--c-secBorder:#141414;--c-link:#141414;--c-accent:#7A2A25;--c-accentTint:#F1ECE4;--c-focus:#141414;--c-focusInverse:#FAF7F2;--c-sale:#7A2A25;--c-danger:#9B2C22;--c-dangerBg:#F6E8E4;--c-success:#2F5E3A;--c-successBg:#E7EEE3;--c-info:#2E3A4A;--c-infoBg:#ECE7DF;--c-infoBorder:#141414;--c-disabledBg:#E4DCD0;--c-disabledText:#6A645B;--c-headerBg:#FAF7F2;--c-footerBg:#141414;--c-footerText:#FAF7F2;--c-footerMuted:#B8B0A4;--c-admSideBg:#F1ECE4;--c-admSideText:#141414;--c-admSideMuted:#5C5750;--c-admSideActive:#E4DCD0;--c-admBg:#FFFFFF;--c-badgeBg:#F1ECE4;--c-countBg:#141414;--c-countText:#FAF7F2;--c-inverseBg:#141414;--c-inverseText:#FAF7F2;--c-ph1:#E4DCD0;--c-ph2:#CFC4B4;--font-text:'Assistant', 'Noto Sans Arabic', sans-serif;--font-display:'Frank Ruhl Libre', 'Markazi Text', serif;--fw-regular:400;--fw-medium:600;--fw-strong:600;--fw-display:400;--fw-btn:600;--fs-xs:0.8125rem;--fs-sm:0.9375rem;--fs-md:1.0625rem;--fs-lg:1.25rem;--fs-xl:1.75rem;--fs-2xl:clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);--fs-3xl:clamp(2rem, 1.2rem + 2.8vw, 3.5rem);--fs-display:clamp(2.5rem, 1.2rem + 4.4vw, 4.5rem);--lh-body:1.6;--lh-body-ar:1.8;--lh-tight:1.05;--lh-display-ar:1.4;--tracking-display:-0.01em;--r-control:0;--r-card:0;--r-badge:0;--btn-h:52px;--btn-px:28px;--btn-transform:uppercase;--btn-tracking:0.12em;--shadow-card:none;--shadow-overlay:none;--dur-fast:200ms;--dur-base:320ms;--dur-slow:700ms;--ease:cubic-bezier(0.22, 1, 0.36, 1);--focus-outline:2px solid var(--c-focus);--focus-offset:3px;--grid-gap:40px 16px;--sec-space:72px;}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;font-family:var(--font-text);font-size:var(--fs-md);line-height:var(--lh-body);color:var(--c-text);background:var(--c-bg);-webkit-font-smoothing:antialiased;font-weight:var(--fw-regular)}
+:lang(ar){line-height:var(--lh-body-ar)}
+h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+svg{display:block}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic-lg{width:40px;height:40px;stroke-width:1.2}
+[dir=rtl] .ic-dir{transform:scaleX(-1)}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible,.is-focus{outline:var(--focus-outline);outline-offset:var(--focus-offset)}
+.price,.price-now,.price-was,.num,.count,.tabular{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card:hover,.tile:hover{transform:none!important}.card:hover .card-img{transform:none!important}}
+
+/* board chrome */
+.board{max-width:1440px;margin:0 auto;padding-inline:16px;padding-block:24px 64px}
+@media (min-width:768px){.board{padding-inline:40px}}
+.board-head{display:grid;gap:12px;padding-block:24px 32px}
+.board-head .eyebrow{font-size:var(--fs-xs);color:var(--c-muted);font-weight:var(--fw-medium)}
+.board-head h1{font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-display);line-height:var(--lh-tight);letter-spacing:var(--tracking-display)}
+.pending{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:6px 12px;border:2px solid var(--c-text);font-weight:var(--fw-strong);font-size:var(--fs-sm)}
+.mood{font-size:var(--fs-lg);max-width:70ch}
+.based{color:var(--c-muted);font-size:var(--fs-sm)}
+.axes{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:var(--fs-sm)}
+.axes li{display:flex;align-items:center;gap:8px}
+.meter{display:inline-flex;gap:3px}.meter i{width:10px;height:10px;border:1px solid var(--c-text);border-radius:var(--r-badge)}.meter i.on{background:var(--c-text)}
+.toc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--fs-sm);padding-block:12px;border-block:1px solid var(--c-borderSubtle)}
+.toc a{display:inline-flex;min-height:44px;align-items:center}
+.sec{padding-block:var(--sec-space) 0}
+.sec>h2{font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-2xl);line-height:1.15;margin-bottom:8px}
+.sec>.lead{color:var(--c-muted);max-width:72ch;margin-bottom:20px}
+.sub{font-size:var(--fs-lg);font-weight:var(--fw-strong);margin-block:24px 12px}
+.frame{border:1px solid var(--c-control);margin-block:16px;background:var(--c-bg)}
+.frame-label{font-family:var(--font-text);font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--c-muted);padding:6px 12px;background:var(--c-surface);border-bottom:1px solid var(--c-borderSubtle)}
+.frame-body{padding:20px 16px}
+@media (min-width:768px){.frame-body{padding:28px 32px}}
+.pair{display:grid;gap:16px}
+@media (min-width:1024px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.kv>div{padding:12px 14px;background:var(--c-surface);border-radius:var(--r-card)}
+.kv dt{font-size:var(--fs-xs);color:var(--c-muted);font-weight:var(--fw-medium)}
+.kv dd{font-weight:var(--fw-medium);overflow-wrap:anywhere}
+.note{font-size:var(--fs-sm);color:var(--c-muted);max-width:80ch;margin-top:12px}
+.procon{display:grid;gap:16px}
+@media (min-width:768px){.procon{grid-template-columns:1fr 1fr}}
+.procon ul{list-style:disc;padding-inline-start:1.25em;display:grid;gap:6px}
+
+/* palette + contrast */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border:1px solid var(--c-borderSubtle);background:var(--c-bg);border-radius:var(--r-card);overflow:hidden}
+.sw-chip{height:64px;border-bottom:1px solid var(--c-borderSubtle)}
+.sw-meta{padding:8px 10px;font-size:var(--fs-xs);display:grid;gap:2px}
+.sw-meta b{font-weight:var(--fw-strong);overflow-wrap:anywhere}
+.sw-meta code{font-family:inherit;font-variant-numeric:tabular-nums}
+.sw-meta span{color:var(--c-muted)}
+.contrast{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cr{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:8px;border:1px solid var(--c-borderSubtle);border-radius:var(--r-card);background:var(--c-bg);font-size:var(--fs-xs)}
+.cr-sample{height:48px;display:grid;place-items:center;font-weight:var(--fw-strong);font-size:1rem;border-radius:var(--r-badge)}
+.cr-sample.ui{font-size:0}
+.cr-sample.ui::after{content:"";width:28px;height:20px;border:3px solid var(--fg);border-radius:var(--r-badge)}
+.cr-desc{display:grid;gap:2px;min-width:0}
+.cr-desc b{font-size:var(--fs-sm);font-weight:var(--fw-medium)}
+.cr-desc span{color:var(--c-muted);overflow-wrap:anywhere}
+.cr-ratio{text-align:end;font-variant-numeric:tabular-nums}
+.cr-ratio strong{display:block;font-size:1rem}
+.pass{color:var(--c-success);font-weight:var(--fw-strong)}
+.fail{color:var(--c-danger);font-weight:var(--fw-strong)}
+
+/* type */
+.fontcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fontcard{padding:16px;background:var(--c-surface);border-radius:var(--r-card);display:grid;gap:4px;font-size:var(--fs-sm)}
+.fontcard h3{font-size:var(--fs-lg);font-weight:var(--fw-strong)}
+.fontcard span{color:var(--c-muted)}
+.scale{display:grid;border-top:1px solid var(--c-borderSubtle)}
+.scale-row{display:grid;gap:4px 16px;padding-block:12px;border-bottom:1px solid var(--c-borderSubtle);align-items:baseline}
+@media (min-width:768px){.scale-row{grid-template-columns:220px 1fr}}
+.scale-meta{font-size:var(--fs-xs);color:var(--c-muted)}
+.scale-meta b{color:var(--c-text);font-size:var(--fs-sm)}
+.scale-sample{overflow-wrap:anywhere;min-width:0}
+.scripts{display:grid;gap:16px}
+@media (min-width:1024px){.scripts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.script{padding:20px;border:1px solid var(--c-borderSubtle);border-radius:var(--r-card);display:grid;gap:10px;align-content:start;background:var(--c-bg)}
+.script .tag{font-size:var(--fs-xs);color:var(--c-muted)}
+.script h3{font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-2xl);line-height:1.15;letter-spacing:var(--tracking-display)}
+:is(:lang(he),:lang(ar)) .script h3{letter-spacing:0}
+:lang(ar) .script h3,:lang(ar) .hero-title,:lang(ar) .list-title,:lang(ar) .sec-head h3,:lang(ar) .band h3{line-height:var(--lh-display-ar)}
+.script .label{font-size:var(--fs-xs);font-weight:var(--fw-strong)}
+.script .p{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.weights{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--fs-lg)}
+
+/* tokens */
+.tok-grid{display:grid;gap:16px}
+@media (min-width:1024px){.tok-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{padding:16px;border:1px solid var(--c-borderSubtle);border-radius:var(--r-card);background:var(--c-bg);display:grid;gap:10px;align-content:start;min-width:0}
+.panel h3{font-size:var(--fs-md);font-weight:var(--fw-strong)}
+.spacebar{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px;font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.spacebar i{display:block;height:12px;background:var(--c-primary);max-width:100%}
+.radii{display:flex;flex-wrap:wrap;gap:12px}
+.radii div{width:88px;height:64px;border:2px solid var(--c-text);display:grid;place-items:center;font-size:var(--fs-xs);text-align:center}
+.shadowdemo{height:72px;background:var(--c-bg);display:grid;place-items:center;font-size:var(--fs-xs);border:1px solid var(--c-borderSubtle)}
+.motion-tile{display:grid;place-items:center;height:88px;background:var(--c-surface);border-radius:var(--r-card);font-size:var(--fs-sm);transition:transform var(--dur-base) var(--ease),background-color var(--dur-fast) var(--ease),box-shadow var(--dur-base) var(--ease)}
+.motion-tile:hover,.motion-tile:focus-visible{transform:translateY(-3px);background:var(--c-surface2);box-shadow:var(--shadow-overlay)}
+.mlist{display:grid;gap:4px;font-size:var(--fs-sm)}
+.mlist li{display:flex;flex-wrap:wrap;gap:4px 12px}
+.mlist code{font-family:inherit;color:var(--c-muted)}
+.focus-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:20px;background:var(--c-bg)}
+.focus-row.on-surface{background:var(--c-surface)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--btn-h);padding-inline:var(--btn-px);border-radius:var(--r-control);font:inherit;font-weight:var(--fw-btn);border:1px solid transparent;cursor:pointer;text-decoration:none;text-transform:var(--btn-transform);letter-spacing:var(--btn-tracking);transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);text-align:center}
+:is(:lang(he),:lang(ar)) .btn{letter-spacing:0;text-transform:none}
+.btn-sm{min-height:44px;padding-inline:14px}
+.btn-primary{background:var(--c-primary);color:var(--c-onPrimary);border-color:var(--c-primary)}
+.btn-primary:hover{background:var(--c-primaryHover);border-color:var(--c-primaryHover)}
+.btn-secondary{background:var(--c-secBg);color:var(--c-secText);border-color:var(--c-secBorder)}
+.btn-secondary:hover{background:var(--c-surface)}
+.btn-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--c-link);text-decoration:underline;text-underline-offset:.25em;font-weight:var(--fw-medium);background:none;border:0;padding:0;font:inherit;font-weight:var(--fw-medium);cursor:pointer}
+.btn[disabled],.btn[aria-disabled=true]{background:var(--c-disabledBg);color:var(--c-disabledText);border-color:var(--c-disabledBg);cursor:not-allowed}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin 800ms linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.comp{display:grid;gap:20px}
+.comp h4{font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--c-muted)}
+
+/* fields */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.inline-field label{font-weight:var(--fw-medium)}
+.control{width:100%;min-height:48px;padding-inline:14px;border:1px solid var(--c-control);border-radius:var(--r-control);background:var(--c-bg);color:var(--c-text);font:inherit}
+.control-sm{min-height:44px;width:auto}
+.control[aria-invalid=true]{border:2px solid var(--c-danger)}
+select.control{appearance:none;-webkit-appearance:none;padding-inline-end:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 12px center}
+[dir=rtl] select.control{background-position:left 12px center}
+.help{color:var(--c-muted);font-size:var(--fs-sm)}
+.err{color:var(--c-danger);font-size:var(--fs-sm);display:flex;gap:6px;align-items:flex-start}
+.err .ic{margin-top:2px;width:18px;height:18px}
+.inline-field{display:flex;align-items:center;gap:8px}
+
+/* states */
+.state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:32px 16px;background:var(--c-surface)}
+.state-title{font-size:var(--fs-xl);font-weight:var(--fw-strong);line-height:1.2}
+.state p{color:var(--c-muted);max-width:40ch}
+.state .row{justify-content:center;margin-top:4px}
+.state-error{background:var(--c-dangerBg)}
+.state-error p{color:var(--c-danger)}
+.state-error .ic-lg{color:var(--c-danger)}
+.notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-inline-start:4px solid;border-radius:var(--r-badge);font-size:var(--fs-sm)}
+.notice .ic{margin-top:1px}
+.notice b{display:block;font-size:var(--fs-md)}
+.notice-success{background:var(--c-successBg);color:var(--c-success);border-color:var(--c-success)}
+.notice-success .btn-link{color:var(--c-success)}
+.notice-info{background:var(--c-infoBg);color:var(--c-info);border-color:var(--c-infoBorder)}
+.loading{display:grid;gap:12px}
+.loading-label{display:flex;gap:10px;align-items:center;color:var(--c-muted);font-size:var(--fs-sm)}
+.skel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skel div{display:grid;gap:8px}
+.skel i{display:block;background:var(--c-surface2);border-radius:var(--r-badge);background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.skel i:first-child{aspect-ratio:3/4;border-radius:var(--r-card)}
+.skel i:nth-child(2){height:12px;width:80%}.skel i:nth-child(3){height:12px;width:40%}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* storefront header */
+.site-header{background:var(--c-headerBg);border-bottom:1px solid var(--c-borderSubtle)}
+.hdr-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand acct cart" "nav nav lang";align-items:center;column-gap:4px;padding-inline:16px;padding-block:8px}
+.wordmark{grid-area:brand;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.dept-nav{grid-area:nav;overflow-x:auto;scrollbar-width:none;margin-inline-start:-16px;padding-inline-start:16px;min-width:0}
+.dept-nav ul{display:flex;white-space:nowrap}
+.dept-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hdr-utils{display:contents}
+.hdr-lang{grid-area:lang;justify-self:end;padding-inline-start:8px}
+.util-link.account{grid-area:acct}.util-link.cart{grid-area:cart}
+.util-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;text-decoration:none;font-weight:var(--fw-medium);position:relative;padding-inline:4px;border-radius:var(--r-control)}
+.util-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding-inline:5px;border-radius:999px;font-size:12px;font-weight:var(--fw-strong);line-height:1;background:var(--c-countBg);color:var(--c-countText)}
+.lang-select{min-height:44px;width:auto;font-size:var(--fs-sm);padding-inline:10px 30px}
+[dir=rtl] .lang-select{padding-inline:10px 30px}
+@media (min-width:768px){.util-text{position:static;width:auto;height:auto;clip:auto}.hdr-row{column-gap:16px;padding-inline:32px}.dept-nav{margin-inline-start:-32px;padding-inline-start:32px}}
+@media (min-width:1280px){
+  .hdr-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav utils";column-gap:32px}
+  .dept-nav{margin:0;padding:0;overflow:visible}
+  .hdr-utils{display:flex;grid-area:utils;align-items:center;gap:12px}
+  .hdr-lang{padding:0}
+}
+/* footer */
+.site-footer{background:var(--c-footerBg);color:var(--c-footerText);padding:40px 16px 24px}
+@media (min-width:768px){.site-footer{padding-inline:32px}}
+.ft-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px 16px}
+.ft-h{font-weight:var(--fw-strong);margin-bottom:8px}
+.ft-cols a{display:inline-flex;min-height:32px;align-items:center;color:var(--c-footerMuted);text-decoration:none;font-size:var(--fs-sm)}
+.ft-cols a:hover{color:var(--c-footerText);text-decoration:underline}
+.ft-cols li{line-height:1.2}
+.ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--c-footerMuted) 40%,transparent);font-size:var(--fs-sm);color:var(--c-footerMuted)}
+.ft-wordmark{color:var(--c-footerText)}
+
+/* listing helpers */
+.screen{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.screen>*,.comp>*,.tok-grid>*,.pair>*{min-width:0}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:var(--fs-sm);color:var(--c-muted)}
+.crumbs li{display:inline-flex;align-items:center;min-height:32px}
+.crumbs li+li::before{content:"/";margin-inline-end:4px;color:var(--c-muted)}
+.crumbs a{display:inline-flex;min-height:32px;align-items:center}
+.list-head{display:grid;gap:4px}
+.list-intro{color:var(--c-muted)}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;border-block:1px solid var(--c-borderSubtle)}
+.toolbar .count{background:none;color:var(--c-muted);font-size:var(--fs-sm);font-weight:var(--fw-regular);height:auto;padding:0;display:block;min-width:0;border-radius:0}
+.toolbar-actions{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card-img{aspect-ratio:3/4;width:100%;transition:opacity var(--dur-fast) var(--ease)}
+.card-name{font-size:var(--fs-sm);font-weight:var(--fw-medium);line-height:1.35;overflow-wrap:anywhere}
+.card-name a{text-decoration:none}
+.card-name a::after{content:"";position:absolute;inset:0;border-radius:var(--r-card)}
+.card-name a:focus-visible{outline:none}
+.card-name a:focus-visible::after{outline:var(--focus-outline);outline-offset:var(--focus-offset)}
+.card:hover .card-name a{text-decoration:underline}
+.card-price{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:var(--fs-sm)}
+.price{font-weight:var(--fw-medium)}
+.price-now{color:var(--c-sale);font-weight:var(--fw-strong)}
+.price-was{color:var(--c-muted);font-size:var(--fs-xs)}
+.card-colors{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--c-muted)}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--c-control)}
+.dots i:nth-child(1){background:var(--c-text)}.dots i:nth-child(2){background:var(--c-surface2)}.dots i:nth-child(3){background:var(--c-bg)}
+.load-more{display:flex;justify-content:center;padding-top:8px}
+.ph{--ph-a:var(--c-ph1);--ph-b:var(--c-ph2);background:radial-gradient(ellipse 26% 18% at 50% 24%,rgba(255,255,255,.45),transparent 70%),radial-gradient(ellipse 36% 40% at 50% 66%,rgba(255,255,255,.28),transparent 70%),linear-gradient(165deg,var(--ph-a),var(--ph-b))}
+
+/* admin */
+.admin{display:grid;grid-template-columns:minmax(0,1fr);background:var(--c-admBg)}
+.adm-side{background:var(--c-admSideBg);color:var(--c-admSideText);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-width:0}
+.adm-brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.adm-area{font-size:var(--fs-xs);color:var(--c-admSideMuted);font-weight:var(--fw-medium)}
+.adm-nav{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.adm-nav ul{display:flex;gap:4px}
+.adm-nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;border-radius:var(--r-control);text-decoration:none;font-weight:var(--fw-medium);white-space:nowrap}
+.adm-nav a:hover{text-decoration:underline}
+.adm-side .wordmark{min-height:0;white-space:normal}
+@media (min-width:1024px){.admin{grid-template-columns:232px minmax(0,1fr)}.adm-side{flex-direction:column;align-items:stretch;padding:24px 16px;gap:24px}.adm-nav ul{flex-direction:column}}
+.adm-main{padding:16px;min-width:0;display:grid;gap:16px;align-content:start}
+@media (min-width:768px){.adm-main{padding:24px 28px}}
+.adm-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.adm-top h3{font-size:var(--fs-xl);font-weight:var(--fw-strong)}
+.adm-user{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:var(--fs-sm);color:var(--c-muted)}
+.adm-user span{overflow-wrap:anywhere}
+.adm-filters{display:grid;gap:12px;padding:16px;background:var(--c-surface);border-radius:var(--r-card)}
+@media (min-width:768px){.adm-filters{grid-template-columns:minmax(0,180px) minmax(0,1fr) auto auto;align-items:end}}
+.adm-count{font-size:var(--fs-sm);color:var(--c-muted)}
+.adm-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.adm-table th{text-align:start;font-weight:var(--fw-strong);color:var(--c-muted);font-size:var(--fs-xs);padding:8px 12px;border-bottom:1px solid var(--c-control)}
+.adm-table td{padding:12px;border-bottom:1px solid var(--c-borderSubtle);vertical-align:middle}
+.adm-table .num{text-align:end}
+.adm-table a{font-weight:var(--fw-medium)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--r-badge);background:var(--c-badgeBg);color:var(--c-text);font-weight:var(--fw-medium);font-size:var(--fs-xs);white-space:nowrap}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,currentColor)}
+.st-new{--dot:var(--c-primaryHover)}.st-ready{--dot:var(--c-sale)}.st-shipped{--dot:var(--c-success)}
+@media (max-width:767px){
+  .adm-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .adm-table,.adm-table tbody,.adm-table tr,.adm-table td{display:block}
+  .adm-table tr{border:1px solid var(--c-borderSubtle);border-radius:var(--r-card);padding:8px 12px;margin-bottom:10px}
+  .adm-table td{display:flex;justify-content:space-between;gap:12px;border:0;padding:6px 0;text-align:start}
+  .adm-table td::before{content:attr(data-label);color:var(--c-muted);font-size:var(--fs-xs)}
+  .adm-table .num{text-align:start}
+}
+
+/* direction-specific */
+
+.wordmark{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.16em;font-size:1.0625rem;font-weight:500}
+.site-header{border-bottom:1px solid var(--c-text)}
+@media (max-width:419px){.hdr-row .wordmark{font-size:.9375rem;letter-spacing:.05em}}
+@media (min-width:1024px){
+  .hdr-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:". brand utils" "nav nav nav";padding-block:12px 0;column-gap:24px}
+  .hdr-utils{display:flex;grid-area:utils;align-items:center;gap:12px}
+  .hdr-lang{padding:0}
+  .dept-nav{margin:0;padding:0;overflow:visible}
+  .wordmark{justify-self:center;font-size:1.75rem}
+  .hdr-utils{justify-self:end}
+  .dept-nav{border-top:1px solid var(--c-borderSubtle);margin-top:12px}
+  .dept-nav ul{justify-content:center;gap:40px}
+}
+.dept-nav ul{gap:24px}
+.dept-nav a{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+:is(:lang(he),:lang(ar)) .dept-nav a{font-size:var(--fs-sm);letter-spacing:0}
+.dept-nav a[aria-current]{text-decoration:underline;text-underline-offset:.5em;text-decoration-thickness:1px}
+:is(:lang(he),:lang(ar)) .btn{font-size:var(--fs-md)}
+.btn{font-size:var(--fs-xs)}
+.btn-link{text-decoration-thickness:1px}
+.btn-on-inverse{background:var(--c-inverseText);color:var(--c-inverseBg)}
+.btn-on-inverse:hover{background:var(--c-surface2)}
+.inverse{background:var(--c-inverseBg);color:var(--c-inverseText);--c-focus:var(--c-focusInverse)}
+.hero{display:grid;gap:24px}
+.hero-img{aspect-ratio:4/5;max-height:72vh;width:100%}
+.hero-copy{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.kicker{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.16em;color:var(--c-muted);font-weight:600}
+:is(:lang(he),:lang(ar)) .kicker{letter-spacing:0;font-size:var(--fs-sm)}
+.hero-title{font-family:var(--font-display);font-weight:400;font-size:var(--fs-display);line-height:var(--lh-tight);letter-spacing:var(--tracking-display)}
+.hero-text{font-size:var(--fs-lg);color:var(--c-muted);max-width:36ch}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:8px}
+@media (min-width:1024px){.hero{grid-template-columns:7fr 5fr;gap:64px;align-items:center}}
+.dept-index{margin-block:48px;border-top:1px solid var(--c-text)}
+.dept-index a{display:flex;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid var(--c-borderSubtle);text-decoration:none;font-family:var(--font-display);font-size:var(--fs-xl)}
+.dept-index a .ic{margin-inline-start:auto}
+.dept-index .idx{font-family:var(--font-text);font-size:var(--fs-xs);color:var(--c-accent);font-weight:600;min-width:2ch}
+.dept-index a:hover span:not(.idx){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:24px}
+.sec-head h3{font-family:var(--font-display);font-weight:400;font-size:var(--fs-2xl);line-height:1.1}
+.card-img{transition:transform var(--dur-slow) var(--ease)}
+.card{overflow:hidden}
+.card:hover .card-img{transform:scale(1.03)}
+.card-name{font-family:var(--font-display);font-weight:400;font-size:var(--fs-lg)}
+.price-now{color:var(--c-accent)}
+.badge-new{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:var(--c-bg);padding:4px 10px;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+:is(:lang(he),:lang(ar)) .badge-new{letter-spacing:0}
+@media (min-width:1024px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
+.band{margin-top:64px;padding:48px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.band h3{font-family:var(--font-display);font-weight:400;font-size:var(--fs-2xl)}
+.band p{color:var(--c-footerMuted);max-width:48ch}
+@media (min-width:1024px){.band{padding:80px 64px}}
+.site-footer{--c-focus:var(--c-focusInverse)}
+.state{border:1px solid var(--c-borderSubtle)}
+.state-title{font-family:var(--font-display);font-weight:400}
+.sec>h2,.board-head h1{font-family:var(--font-display);font-weight:400}
+.adm-side .wordmark{font-size:1rem}
+
+</style>
+</head>
+<body>
+<div class="board">
+<header class="board-head">
+  <p class="eyebrow">SCRUM-54 · Design direction 02 of 03 · Clothing Store (store name is a temporary placeholder)</p>
+  <h1>02 · Gallery Editorial</h1>
+  <p class="pending" role="note">Pending owner approval: nothing is final.</p>
+  <p class="mood">A printed lookbook on warm paper. Slow, confident pacing, a classic serif voice in Hebrew, Arabic and English, square edges and ink-black inversions. Desire first, but the shop is never more than one click away.</p>
+  <p class="based">Library: editorial-luxury, softened toward boutique-premium (commerce flows kept efficient)</p>
+  <ul class="axes" aria-label="Positioning on the comparison axes (1 low, 5 high)"><li>Energy <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="vh">2 of 5</span></li><li>Storytelling <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="vh">5 of 5</span></li><li>Shopping efficiency <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="vh">3 of 5</span></li><li>Premium signal <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="vh">5 of 5</span></li><li>Density <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="vh">2 of 5</span></li></ul>
+  <nav class="toc" aria-label="Board sections"><a href="#palette">Palette and contrast</a><a href="#type">Typography</a><a href="#tokens">Space, shape, motion</a><a href="#focus">Focus</a><a href="#components">Components</a><a href="#shell">Header and footer</a><a href="#admin">Admin shell</a><a href="#screen">Sample screen</a><a href="#fit">Fit and risks</a></nav>
+</header>
+
+<section class="sec" id="palette" aria-labelledby="h-palette">
+  <h2 id="h-palette">Palette and contrast</h2>
+  <p class="lead">Semantic tokens with hex values. Every text/background and UI pair used on this board is measured with the WCAG 2.x relative-luminance formula. All 23 required pairs pass: lowest text pair 6.09:1, lowest UI/focus pair 3.80:1.</p>
+  <div class="swatches"><div class="sw"><div class="sw-chip" style="background:#FAF7F2"></div><div class="sw-meta"><b>color.surface.paper</b><code>#FAF7F2</code><span>Page background (warm paper)</span></div></div><div class="sw"><div class="sw-chip" style="background:#F1ECE4"></div><div class="sw-meta"><b>color.surface.paperDeep</b><code>#F1ECE4</code><span>Sections, state panels, admin sidebar</span></div></div><div class="sw"><div class="sw-chip" style="background:#E4DCD0"></div><div class="sw-meta"><b>color.surface.tone</b><code>#E4DCD0</code><span>Image wells, skeletons</span></div></div><div class="sw"><div class="sw-chip" style="background:#141414"></div><div class="sw-meta"><b>color.text.ink</b><code>#141414</code><span>Text, primary fill, inverse sections</span></div></div><div class="sw"><div class="sw-chip" style="background:#5C5750"></div><div class="sw-meta"><b>color.text.muted</b><code>#5C5750</code><span>Captions, metadata, help</span></div></div><div class="sw"><div class="sw-chip" style="background:#DDD5C9"></div><div class="sw-meta"><b>color.border.hairline</b><code>#DDD5C9</code><span>Hairline rules (decorative)</span></div></div><div class="sw"><div class="sw-chip" style="background:#857D72"></div><div class="sw-meta"><b>color.border.control</b><code>#857D72</code><span>Input / select borders</span></div></div><div class="sw"><div class="sw-chip" style="background:#3A3631"></div><div class="sw-meta"><b>color.action.primaryHover</b><code>#3A3631</code><span>Primary hover</span></div></div><div class="sw"><div class="sw-chip" style="background:#7A2A25"></div><div class="sw-meta"><b>color.accent.oxblood</b><code>#7A2A25</code><span>Sparingly: sale price, active index number, editorial links</span></div></div><div class="sw"><div class="sw-chip" style="background:#9B2C22"></div><div class="sw-meta"><b>color.feedback.danger</b><code>#9B2C22</code><span>Errors (always icon + "Error:" text)</span></div></div><div class="sw"><div class="sw-chip" style="background:#F6E8E4"></div><div class="sw-meta"><b>color.feedback.dangerBg</b><code>#F6E8E4</code><span>Error panel</span></div></div><div class="sw"><div class="sw-chip" style="background:#2F5E3A"></div><div class="sw-meta"><b>color.feedback.success</b><code>#2F5E3A</code><span>Success</span></div></div><div class="sw"><div class="sw-chip" style="background:#E7EEE3"></div><div class="sw-meta"><b>color.feedback.successBg</b><code>#E7EEE3</code><span>Success notice</span></div></div><div class="sw"><div class="sw-chip" style="background:#2E3A4A"></div><div class="sw-meta"><b>color.feedback.info</b><code>#2E3A4A</code><span>Refresh notice text</span></div></div><div class="sw"><div class="sw-chip" style="background:#ECE7DF"></div><div class="sw-meta"><b>color.feedback.infoBg</b><code>#ECE7DF</code><span>Refresh notice</span></div></div><div class="sw"><div class="sw-chip" style="background:#B8B0A4"></div><div class="sw-meta"><b>color.text.inverseMuted</b><code>#B8B0A4</code><span>Muted text on ink</span></div></div><div class="sw"><div class="sw-chip" style="background:#FFFFFF"></div><div class="sw-meta"><b>color.surface.admin</b><code>#FFFFFF</code><span>Admin work area (white for dense tables)</span></div></div></div>
+  <h3 class="sub">Measured pairs</h3>
+  <div class="contrast"><div class="cr"><div class="cr-sample" style="background:#FAF7F2;color:#141414;--fg:#141414;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Body text on paper</b><span>#141414 on #FAF7F2 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>17.24:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#F1ECE4;color:#141414;--fg:#141414;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Text on deep paper</b><span>#141414 on #F1ECE4 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>15.67:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#FAF7F2;color:#5C5750;--fg:#5C5750;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Captions on paper</b><span>#5C5750 on #FAF7F2 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>6.70:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample" style="background:#F1ECE4;color:#5C5750;--fg:#5C5750;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Captions on deep paper</b><span>#5C5750 on #F1ECE4 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>6.09:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample" style="background:#141414;color:#FAF7F2;--fg:#FAF7F2;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Primary button label / inverse text</b><span>#FAF7F2 on #141414 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>17.24:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#3A3631;color:#FAF7F2;--fg:#FAF7F2;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Primary button label (hover)</b><span>#FAF7F2 on #3A3631 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>11.22:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#141414;color:#B8B0A4;--fg:#B8B0A4;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Muted text on ink (footer, bands)</b><span>#B8B0A4 on #141414 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>8.58:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#FAF7F2;color:#7A2A25;--fg:#7A2A25;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Oxblood sale price / accent link</b><span>#7A2A25 on #FAF7F2 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>8.99:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#F1ECE4;color:#7A2A25;--fg:#7A2A25;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Oxblood on deep paper</b><span>#7A2A25 on #F1ECE4 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>8.17:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#FAF7F2;color:#9B2C22;--fg:#9B2C22;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Field error message</b><span>#9B2C22 on #FAF7F2 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>7.08:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#F6E8E4;color:#9B2C22;--fg:#9B2C22;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Error panel text</b><span>#9B2C22 on #F6E8E4 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>6.33:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample" style="background:#E7EEE3;color:#2F5E3A;--fg:#2F5E3A;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Success notice</b><span>#2F5E3A on #E7EEE3 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>6.37:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample" style="background:#ECE7DF;color:#2E3A4A;--fg:#2E3A4A;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Refresh-error notice</b><span>#2E3A4A on #ECE7DF · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>9.37:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#FFFFFF;color:#141414;--fg:#141414;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Admin table text</b><span>#141414 on #FFFFFF · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>18.42:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#FFFFFF;color:#5C5750;--fg:#5C5750;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Admin table metadata</b><span>#5C5750 on #FFFFFF · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>7.16:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample" style="background:#E4DCD0;color:#141414;--fg:#141414;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Admin sidebar current item</b><span>#141414 on #E4DCD0 · ≥ 4.5 text</span></div><div class="cr-ratio"><strong>13.55:1</strong><span class="pass">AAA</span></div></div><div class="cr"><div class="cr-sample ui" style="background:#FAF7F2;color:#857D72;--fg:#857D72;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Input / select border</b><span>#857D72 on #FAF7F2 · ≥ 3 UI / focus</span></div><div class="cr-ratio"><strong>3.80:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample ui" style="background:#FFFFFF;color:#857D72;--fg:#857D72;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Input border in admin</b><span>#857D72 on #FFFFFF · ≥ 3 UI / focus</span></div><div class="cr-ratio"><strong>4.06:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample ui" style="background:#FAF7F2;color:#141414;--fg:#141414;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Secondary button outline</b><span>#141414 on #FAF7F2 · ≥ 3 UI / focus</span></div><div class="cr-ratio"><strong>17.24:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample ui" style="background:#FAF7F2;color:#141414;--fg:#141414;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Focus ring on paper</b><span>#141414 on #FAF7F2 · ≥ 3 UI / focus</span></div><div class="cr-ratio"><strong>17.24:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample ui" style="background:#F1ECE4;color:#141414;--fg:#141414;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Focus ring on deep paper</b><span>#141414 on #F1ECE4 · ≥ 3 UI / focus</span></div><div class="cr-ratio"><strong>15.67:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample ui" style="background:#141414;color:#FAF7F2;--fg:#FAF7F2;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Focus ring on ink sections</b><span>#FAF7F2 on #141414 · ≥ 3 UI / focus</span></div><div class="cr-ratio"><strong>17.24:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample ui" style="background:#FAF7F2;color:#9B2C22;--fg:#9B2C22;box-shadow:inset 0 0 0 1px #DDD5C9" aria-hidden="true">Aa</div><div class="cr-desc"><b>Invalid field border</b><span>#9B2C22 on #FAF7F2 · ≥ 3 UI / focus</span></div><div class="cr-ratio"><strong>7.08:1</strong><span class="pass">AA</span></div></div><div class="cr"><div class="cr-sample" style="background:#E4DCD0;color:#6A645B;--fg:#6A645B;" aria-hidden="true">Aa</div><div class="cr-desc"><b>Disabled label (exempt)</b><span>#6A645B on #E4DCD0 · exempt (shown for reference)</span></div><div class="cr-ratio"><strong>4.31:1</strong><span class="pass">n/a</span></div></div></div>
+  <p class="note">Meaning never relies on color alone: sale prices carry "Sale price / Original price" text and a strikethrough; errors carry an icon and an "Error:" prefix for screen readers; selected chips and current navigation also change shape or weight; order statuses are always written out.</p>
+</section>
+
+<section class="sec" id="type" aria-labelledby="h-type">
+  <h2 id="h-type">Typography</h2>
+  <p class="lead">Deliberate per-script pairing: a classic Hebrew/Latin serif (Frank Ruhl Libre) with a Naskh-rooted Arabic serif (Markazi Text) for display; a humanist sans for text (Assistant for Hebrew/Latin, Noto Sans Arabic for Arabic). Arabic display needs +6% size and line-height 1.4 to match the serif colour; letter-spacing is 0 for Hebrew and Arabic (tracked capitals are a Latin-only detail). Total ≈ 214 KB; Hebrew page ≈ 90 KB, English ≈ 65 KB, Arabic ≈ 150–190 KB.</p>
+  <div class="fontcards"><div class="fontcard"><h3 style="font-family:'Frank Ruhl Libre'">Frank Ruhl Libre</h3><span>Hebrew + Latin · Display: wordmark, headlines, hero</span><span>Licence: SIL OFL 1.1</span><span>Weights: 400 · 500</span><span>Est. self-hosted woff2: 61 KB (variable; Latin 43 + Hebrew 18)</span></div><div class="fontcard"><h3 style="font-family:'Markazi Text'">Markazi Text</h3><span>Arabic (+ Latin) · Display, Arabic headlines</span><span>Licence: SIL OFL 1.1</span><span>Weights: 500</span><span>Est. self-hosted woff2: 24 KB (Arabic subset)</span></div><div class="fontcard"><h3 style="font-family:'Assistant'">Assistant</h3><span>Hebrew + Latin · Text and UI</span><span>Licence: SIL OFL 1.1</span><span>Weights: 400 · 600</span><span>Est. self-hosted woff2: 29 KB (variable; Latin 22 + Hebrew 7)</span></div><div class="fontcard"><h3 style="font-family:'Noto Sans Arabic'">Noto Sans Arabic</h3><span>Arabic · Text and UI (Arabic)</span><span>Licence: SIL OFL 1.1</span><span>Weights: 400 · 600</span><span>Est. self-hosted woff2: ≈ 100 KB (2 static instances, 48 + 52)</span></div></div>
+  <p class="note">Estimated total: ≈ 214 KB (he page ≈ 90 KB · en ≈ 65 KB · ar ≈ 150–190 KB). Sizes measured from Google Fonts woff2 subsets (Latin, Hebrew, Arabic basic ranges, latin-ext excluded) on 2026-12-29; self-hosted subsets of the same ranges are expected to be within a few KB. Loading plan for the final product: self-hosted woff2, <code>font-display: swap</code>, <code>unicode-range</code> per script, preload only the Latin + Hebrew regular file.</p>
+  <h3 class="sub">Type scale</h3>
+  <div class="scale" dir="rtl" lang="he"><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>display</b> · 72 / 1.05 · serif 400<br>Hero headline (clamps to 40 on mobile)</p><p class="scale-sample" style="font-size:var(--fs-display);font-family:var(--font-display);font-weight:var(--fw-display);line-height:var(--lh-tight);">קולקציית סתיו</p></div><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>3xl</b> · 56 / 1.05 · serif 400<br>Page title</p><p class="scale-sample" style="font-size:var(--fs-3xl);font-family:var(--font-display);font-weight:var(--fw-display);line-height:var(--lh-tight);">קולקציית סתיו</p></div><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>2xl</b> · 40 / 1.1 · serif 400<br>Section title</p><p class="scale-sample" style="font-size:var(--fs-2xl);font-family:var(--font-display);font-weight:var(--fw-display);line-height:var(--lh-tight);">קולקציית סתיו</p></div><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>xl</b> · 28 / 1.2 · serif 500<br>Card group title</p><p class="scale-sample" style="font-size:var(--fs-xl);font-family:var(--font-display);font-weight:var(--fw-display);line-height:var(--lh-tight);">חולצת טי כותנה · ‏149.90 ‏₪</p></div><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>lg</b> · 20 / 1.5 · sans 400<br>Lead text</p><p class="scale-sample" style="font-size:var(--fs-lg);">חולצת טי כותנה · ‏149.90 ‏₪</p></div><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>md</b> · 17 / 1.6 · sans 400<br>Body, controls</p><p class="scale-sample" style="font-size:var(--fs-md);">חולצת טי כותנה · ‏149.90 ‏₪</p></div><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>sm</b> · 15 / 1.5 · sans 400<br>Product name, help</p><p class="scale-sample" style="font-size:var(--fs-sm);">חולצת טי כותנה · ‏149.90 ‏₪</p></div><div class="scale-row"><p class="scale-meta" dir="ltr" lang="en"><b>xs</b> · 13 / 1.4 · sans 600<br>Tracked Latin labels (Hebrew/Arabic untracked)</p><p class="scale-sample" style="font-size:var(--fs-xs);">חולצת טי כותנה · ‏149.90 ‏₪</p></div></div>
+  <h3 class="sub">Script samples</h3>
+  <div class="scripts"><div class="script" dir="rtl" lang="he"><p class="tag" dir="ltr" lang="en">Hebrew · RTL</p><p class="label">חדש באתר</p><h3>קולקציית סתיו חדשה</h3><p>בדים נעימים, גזרות מדויקות ומידות לכל המשפחה. משלוח עד הבית או איסוף מהחנות.</p><p class="p"><span class="price" style="font-size:var(--fs-lg)">‏149.90 ‏₪</span><s class="price-was">‏199.90 ‏₪</s></p><p class="weights"><span style="font-weight:400">נשים</span><span style="font-weight:500">גברים</span><span style="font-weight:700">ילדים</span></p></div><div class="script" dir="rtl" lang="ar"><p class="tag" dir="ltr" lang="en">Arabic · RTL</p><p class="label">وصل حديثًا</p><h3>تشكيلة الخريف الجديدة</h3><p>أقمشة مريحة وقصّات مدروسة ومقاسات لكل العائلة. توصيل إلى المنزل أو استلام من المتجر.</p><p class="p"><span class="price" style="font-size:var(--fs-lg)">‏149.90 ₪</span><s class="price-was">‏199.90 ₪</s></p><p class="weights"><span style="font-weight:400">نساء</span><span style="font-weight:500">رجال</span><span style="font-weight:700">أطفال</span></p></div><div class="script" dir="ltr" lang="en"><p class="tag" dir="ltr" lang="en">English · LTR</p><p class="label">New in</p><h3>The new autumn collection</h3><p>Soft fabrics, considered cuts and sizes for the whole family. Home delivery or store pickup.</p><p class="p"><span class="price" style="font-size:var(--fs-lg)">₪149.90</span><s class="price-was">₪199.90</s></p><p class="weights"><span style="font-weight:400">Women</span><span style="font-weight:500">Men</span><span style="font-weight:700">Kids</span></p></div></div>
+</section>
+
+<section class="sec" id="tokens" aria-labelledby="h-tokens">
+  <h2 id="h-tokens">Space, shape, depth and motion</h2>
+  <p class="lead">Square edges, hairline rules, no shadows. Low density: generous 64–144px section rhythm, 3-column product grid with large images. Ink inversions mark chapters. Commerce flows (cart, checkout, admin) drop to the sans and a tighter scale.</p>
+  <div class="tok-grid">
+    <div class="panel"><h3>Spacing (4px base)</h3><div class="spacebar"><span>4px</span><i style="width:8px"></i></div><div class="spacebar"><span>8px</span><i style="width:16px"></i></div><div class="spacebar"><span>16px</span><i style="width:32px"></i></div><div class="spacebar"><span>24px</span><i style="width:48px"></i></div><div class="spacebar"><span>40px</span><i style="width:80px"></i></div><div class="spacebar"><span>64px</span><i style="width:128px"></i></div><div class="spacebar"><span>96px</span><i style="width:192px"></i></div><div class="spacebar"><span>144px</span><i style="width:288px"></i></div></div>
+    <div class="panel"><h3>Radii</h3><div class="radii"><div style="border-radius:0">control<br>0</div><div style="border-radius:0">card<br>0</div><div style="border-radius:0">badge<br>0</div><div style="border-radius:0">count<br>0 (square)</div></div>
+      <h3>Elevation</h3><p class="note" style="margin:0"><b>card</b>: none</p><p class="note" style="margin:0"><b>overlay</b>: none: 1px ink hairline + paper backdrop</p><div class="shadowdemo" style="box-shadow:var(--shadow-overlay)">overlay</div></div>
+    <div class="panel"><h3>Motion</h3><ul class="mlist"><li><b>fast</b> <code>200ms</code> hover colour</li><li><b>base</b> <code>320ms</code> drawers, menus</li><li><b>slow</b> <code>700ms</code> image reveal, slow 1.03 zoom</li><li><b>ease</b> <code>cubic-bezier(0.22, 1, 0.36, 1)</code> editorial ease-out</li></ul><p class="note" style="margin:0">Slow and cinematic but sparse: image fade-in and a gentle 1.03 zoom on hover, menus that fade. Reduced motion: no zoom, instant reveals.</p><div class="motion-tile" tabindex="0">Hover or focus: base duration + easing</div></div>
+    <div class="panel"><h3>Breakpoints</h3><ul class="mlist"><li><b>360</b> <code>base</code> 2-column grid, header row + scrollable nav</li><li><b>768</b> <code>md</code> 3 columns, admin table as table</li><li><b>1024</b> <code>lg</code> 4 columns, admin sidebar</li><li><b>1280</b> <code>xl</code> single-row header, wider gutters</li><li><b>1440</b> <code>xxl</code> max content width 1440</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="focus" aria-labelledby="h-focus">
+  <h2 id="h-focus">Focus ring</h2>
+  <p class="lead">2px ink ring with 3px offset and a paper halo, so it stays visible on images and paper; paper ring on ink sections. Shown statically below; Tab through the board to see the live <code>:focus-visible</code> ring.</p>
+  <div class="frame"><div class="focus-row"><button class="btn btn-primary is-focus" type="button">Add to cart</button><button class="btn btn-secondary is-focus" type="button">Browse</button><a class="btn-link is-focus" href="#">Continue shopping</a><input class="control is-focus" style="max-width:220px" aria-label="Focused field example" value="Focused field"></div>
+  <div class="focus-row on-surface"><button class="btn btn-primary is-focus" type="button">On subtle surface</button><a class="btn-link is-focus" href="#">Link</a></div>
+  <div class="focus-row inverse" style="background:var(--c-inverseBg);color:var(--c-inverseText);--c-focus:var(--c-focusInverse)"><a class="btn-link is-focus" style="color:var(--c-inverseText)" href="#">On dark surfaces</a></div></div>
+</section>
+
+<section class="sec" id="components" aria-labelledby="h-comp">
+  <h2 id="h-comp">Core components</h2>
+  <p class="lead">Primary, secondary, button link, disabled and loading buttons; text field with label, help and error; select with an unavailable option; loading (skeleton + spinner), empty with a next action, error with retry, success, and the non-blocking refresh-error notice. Copy is taken from the app's locale files where it exists.</p>
+  <div class="pair"><div class="frame" dir="rtl" lang="he"><p class="frame-label" dir="ltr" lang="en">RTL · Hebrew (default)</p><div class="frame-body"><div class="comp">
+  <div><h4>כפתורים</h4><div class="row" style="margin-top:8px">
+    <button class="btn btn-primary" type="button">הוספה לעגלה</button>
+    <button class="btn btn-secondary" type="button">לכל הקטגוריות</button>
+    <a class="btn-link" href="#">להמשך קנייה<svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div><div class="row" style="margin-top:12px">
+    <button class="btn btn-primary" type="button" disabled>אזל מהמלאי</button>
+    <button class="btn btn-primary" type="button" aria-disabled="true" aria-busy="true"><span class="spin" aria-hidden="true"></span>מוסיף לעגלה…</button>
+  </div></div>
+  <div><h4>שדות</h4><div style="display:grid;gap:16px;margin-top:8px">
+    <div class="field"><label for="email-1">אימייל</label>
+      <input class="control" id="email-1" type="email" value="name@example" aria-invalid="true" aria-describedby="email-1-h email-1-e" dir="ltr">
+      <p class="help" id="email-1-h">נשלח לכתובת הזו את אישור ההזמנה.</p>
+      <p class="err" id="email-1-e"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><span><span class="vh">שגיאה: </span>יש להזין כתובת אימייל תקינה, לדוגמה name@example.com</span></p></div>
+    <div class="field"><label for="size-2">מידה</label>
+      <select class="control" id="size-2" aria-describedby="size-2-h"><option>בחירת מידה</option><option>S</option><option selected>M</option><option>L</option><option disabled>XL · אזל מהמלאי</option></select>
+      <p class="help" id="size-2-h">מידות שאזלו מסומנות ואי אפשר לבחור בהן.</p></div>
+  </div></div>
+  <div><h4>מצבים</h4><div style="display:grid;gap:16px;margin-top:8px">
+    <div class="loading" role="status"><p class="loading-label"><span class="spin" aria-hidden="true"></span>טוען מוצרים</p><div class="skel" aria-hidden="true"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div></div>
+    <section class="state" aria-labelledby="email-1-empty"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/><path d="M10 14h4"/></svg><p class="state-title" id="email-1-empty">העגלה שלך ריקה</p><p>אפשר לעיין בקטגוריות שלנו ולמצוא משהו שתאהבו.</p><div class="row"><a class="btn btn-primary" href="#">לכל הקטגוריות</a></div></section>
+    <section class="state state-error" role="alert" aria-labelledby="email-1-err"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><p class="state-title" id="email-1-err">אין חיבור לשרת</p><p>אין חיבור לשרת. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.</p><div class="row"><button class="btn btn-primary" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M19 4.5V8h-3.5"/></svg>ניסיון נוסף</button><a class="btn-link" href="#">לדף הבית</a></div></section>
+    <div class="notice notice-success" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><div><b>הפריט נוסף לעגלה</b>חולצת טי כותנה · מידה M · <a class="btn-link" style="min-height:0" href="#">מעבר לעגלה</a></div></div>
+    <p class="notice notice-info" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.3"/></svg><span>לא הצלחנו לרענן את הדף. מוצג המידע האחרון שנטען.</span></p>
+  </div></div>
+</div></div></div><div class="frame" dir="ltr" lang="en"><p class="frame-label" dir="ltr" lang="en">LTR · English</p><div class="frame-body"><div class="comp">
+  <div><h4>Buttons</h4><div class="row" style="margin-top:8px">
+    <button class="btn btn-primary" type="button">Add to cart</button>
+    <button class="btn btn-secondary" type="button">Browse categories</button>
+    <a class="btn-link" href="#">Continue shopping<svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div><div class="row" style="margin-top:12px">
+    <button class="btn btn-primary" type="button" disabled>Out of stock</button>
+    <button class="btn btn-primary" type="button" aria-disabled="true" aria-busy="true"><span class="spin" aria-hidden="true"></span>Adding to cart…</button>
+  </div></div>
+  <div><h4>Fields</h4><div style="display:grid;gap:16px;margin-top:8px">
+    <div class="field"><label for="email-3">Email</label>
+      <input class="control" id="email-3" type="email" value="name@example" aria-invalid="true" aria-describedby="email-3-h email-3-e" dir="ltr">
+      <p class="help" id="email-3-h">We'll send your order confirmation to this address.</p>
+      <p class="err" id="email-3-e"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><span><span class="vh">Error: </span>Enter a valid email address, for example name@example.com</span></p></div>
+    <div class="field"><label for="size-4">Size</label>
+      <select class="control" id="size-4" aria-describedby="size-4-h"><option>Choose a size</option><option>S</option><option selected>M</option><option>L</option><option disabled>XL · Out of stock</option></select>
+      <p class="help" id="size-4-h">Sold-out sizes are marked and can't be selected.</p></div>
+  </div></div>
+  <div><h4>States</h4><div style="display:grid;gap:16px;margin-top:8px">
+    <div class="loading" role="status"><p class="loading-label"><span class="spin" aria-hidden="true"></span>Loading products</p><div class="skel" aria-hidden="true"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div></div>
+    <section class="state" aria-labelledby="email-3-empty"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/><path d="M10 14h4"/></svg><p class="state-title" id="email-3-empty">Your cart is empty</p><p>Browse our categories to find something you like.</p><div class="row"><a class="btn btn-primary" href="#">Browse categories</a></div></section>
+    <section class="state state-error" role="alert" aria-labelledby="email-3-err"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><p class="state-title" id="email-3-err">Can't reach the server</p><p>We couldn't reach the server. Check your internet connection and try again.</p><div class="row"><button class="btn btn-primary" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M19 4.5V8h-3.5"/></svg>Try again</button><a class="btn-link" href="#">Go to the home page</a></div></section>
+    <div class="notice notice-success" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><div><b>Added to your cart</b>Cotton T-shirt · Size M · <a class="btn-link" style="min-height:0" href="#">View cart</a></div></div>
+    <p class="notice notice-info" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.3"/></svg><span>We couldn't refresh this page. Showing the last information we loaded.</span></p>
+  </div></div>
+</div></div></div></div>
+</section>
+
+<section class="sec" id="shell" aria-labelledby="h-shell">
+  <h2 id="h-shell">Storefront header and footer</h2>
+  <p class="lead">Typographic placeholder wordmark of the current store name (temporary, no logo mark). Departments in the navigation are a proposal: the final taxonomy is an open decision. Below 1280px the header uses two rows (departments scroll horizontally inside the header, language select at the end of that row); below 768px account and cart become icon buttons with accessible names (the cart is announced as "Cart, 2 items").</p>
+  <div class="frame" dir="rtl" lang="he"><p class="frame-label" dir="ltr" lang="en">RTL · Hebrew (default)</p><header class="site-header"><div class="hdr-row">
+  <a class="wordmark" href="#"><bdi>Clothing Store</bdi></a>
+  <nav class="dept-nav" aria-label="ראשי"><ul><li><a href="#" aria-current="page">נשים</a></li><li><a href="#">גברים</a></li><li><a href="#">ילדים</a></li><li><a href="#">נעליים</a></li><li><a href="#">אקססוריז</a></li></ul></nav>
+  <div class="hdr-utils">
+    <div class="hdr-lang"><label class="vh" for="lang-5">שפה</label>
+    <select class="control lang-select" id="lang-5"><option lang="he" selected>עברית</option><option lang="ar">العربية</option><option lang="en">English</option></select></div>
+    <a class="util-link account" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg><span class="util-text">החשבון שלי</span></a>
+    <a class="util-link cart" href="#" aria-label="עגלה, 2 פריטים"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="util-text" aria-hidden="true">עגלה</span><span class="count" aria-hidden="true">2</span></a>
+  </div>
+</div></header><div style="height:24px"></div><footer class="site-footer"><nav aria-label="קישורים בתחתית הדף"><div class="ft-cols"><div><p class="ft-h">קניות</p><ul><li><a href="#">נשים</a></li><li><a href="#">גברים</a></li><li><a href="#">ילדים</a></li><li><a href="#">נעליים</a></li><li><a href="#">אקססוריז</a></li></ul></div><div><p class="ft-h">שירות לקוחות</p><ul><li><a href="#">משלוחים ואיסוף</a></li><li><a href="#">החזרות והחלפות</a></li><li><a href="#">מדריך מידות</a></li><li><a href="#">יצירת קשר</a></li></ul></div><div><p class="ft-h">החשבון שלי</p><ul><li><a href="#">ההזמנות שלי</a></li><li><a href="#">כניסה</a></li><li><a href="#">הרשמה</a></li></ul></div></div></nav>
+  <div class="ft-bottom"><span class="ft-wordmark wordmark-sm"><bdi>Clothing Store</bdi></span><span>© 2026 Clothing Store</span></div>
+</footer></div>
+  <div class="frame" dir="ltr" lang="en"><p class="frame-label" dir="ltr" lang="en">LTR · English</p><header class="site-header"><div class="hdr-row">
+  <a class="wordmark" href="#"><bdi>Clothing Store</bdi></a>
+  <nav class="dept-nav" aria-label="Main"><ul><li><a href="#" aria-current="page">Women</a></li><li><a href="#">Men</a></li><li><a href="#">Kids</a></li><li><a href="#">Shoes</a></li><li><a href="#">Accessories</a></li></ul></nav>
+  <div class="hdr-utils">
+    <div class="hdr-lang"><label class="vh" for="lang-6">Language</label>
+    <select class="control lang-select" id="lang-6"><option lang="he">עברית</option><option lang="ar">العربية</option><option lang="en" selected>English</option></select></div>
+    <a class="util-link account" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg><span class="util-text">My account</span></a>
+    <a class="util-link cart" href="#" aria-label="Cart, 2 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="util-text" aria-hidden="true">Cart</span><span class="count" aria-hidden="true">2</span></a>
+  </div>
+</div></header><div style="height:24px"></div><footer class="site-footer"><nav aria-label="Footer"><div class="ft-cols"><div><p class="ft-h">Shop</p><ul><li><a href="#">Women</a></li><li><a href="#">Men</a></li><li><a href="#">Kids</a></li><li><a href="#">Shoes</a></li><li><a href="#">Accessories</a></li></ul></div><div><p class="ft-h">Customer service</p><ul><li><a href="#">Delivery and pickup</a></li><li><a href="#">Returns and exchanges</a></li><li><a href="#">Size guide</a></li><li><a href="#">Contact us</a></li></ul></div><div><p class="ft-h">My account</p><ul><li><a href="#">My orders</a></li><li><a href="#">Sign in</a></li><li><a href="#">Create account</a></li></ul></div></div></nav>
+  <div class="ft-bottom"><span class="ft-wordmark wordmark-sm"><bdi>Clothing Store</bdi></span><span>© 2026 Clothing Store</span></div>
+</footer></div>
+  <div class="frame" dir="rtl" lang="ar"><p class="frame-label" dir="ltr" lang="en">RTL · Arabic</p><header class="site-header"><div class="hdr-row">
+  <a class="wordmark" href="#"><bdi>Clothing Store</bdi></a>
+  <nav class="dept-nav" aria-label="الرئيسية"><ul><li><a href="#" aria-current="page">نساء</a></li><li><a href="#">رجال</a></li><li><a href="#">أطفال</a></li><li><a href="#">أحذية</a></li><li><a href="#">إكسسوارات</a></li></ul></nav>
+  <div class="hdr-utils">
+    <div class="hdr-lang"><label class="vh" for="lang-7">اللغة</label>
+    <select class="control lang-select" id="lang-7"><option lang="he">עברית</option><option lang="ar" selected>العربية</option><option lang="en">English</option></select></div>
+    <a class="util-link account" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg><span class="util-text">حسابي</span></a>
+    <a class="util-link cart" href="#" aria-label="السلة، منتجان"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="util-text" aria-hidden="true">السلة</span><span class="count" aria-hidden="true">2</span></a>
+  </div>
+</div></header></div>
+</section>
+
+<section class="sec" id="admin" aria-labelledby="h-admin">
+  <h2 id="h-admin">Mini admin shell</h2>
+  <p class="lead">Same tokens, operational density: sidebar navigation from 1024px, filters, result count and an orders table that becomes labelled cards below 768px. Statuses are written out; the dot is decorative.</p>
+  <div class="frame" dir="rtl" lang="he"><p class="frame-label" dir="ltr" lang="en">RTL · Hebrew (default)</p><div class="admin">
+  <aside class="adm-side"><div class="adm-brand"><span class="wordmark"><bdi>Clothing Store</bdi></span><span class="adm-area">ניהול</span></div>
+    <nav class="adm-nav" aria-label="ניווט ניהול"><ul><li><a href="#" aria-current="page">הזמנות</a></li><li><a href="#">מוצרים</a></li><li><a href="#">מלאי</a></li></ul></nav></aside>
+  <div class="adm-main">
+    <div class="adm-top"><h3>הזמנות</h3><div class="adm-user"><span dir="ltr">admin@example.com</span><button class="btn btn-secondary btn-sm" type="button">יציאה</button></div></div>
+    <form class="adm-filters" onsubmit="return false">
+      <div class="field"><label for="st-8">סטטוס</label><select class="control" id="st-8"><option>הכול</option><option>חדשה</option><option>מוכנה לאיסוף</option><option>נשלחה</option></select></div>
+      <div class="field"><label for="on-9">מספר הזמנה</label><input class="control" id="on-9" dir="ltr" placeholder="CS-…"></div>
+      <button class="btn btn-primary" type="submit">החלת מסננים</button>
+      <button class="btn-link" type="button">ניקוי</button>
+    </form>
+    <p class="adm-count">הזמנות שנמצאו: 3</p>
+    <table class="adm-table"><caption class="vh">הזמנות</caption>
+      <thead><tr><th scope="col">מספר הזמנה</th><th scope="col">תאריך</th><th scope="col">לקוח/ה</th><th scope="col">שיטה</th><th scope="col" class="num">סה״כ</th><th scope="col">סטטוס</th></tr></thead>
+      <tbody><tr><td data-label="מספר הזמנה"><a href="#" dir="ltr">CS-20261228-K7Q2MD</a></td><td data-label="תאריך" class="tabular">28.12.2026</td><td data-label="לקוח/ה">נועה כהן</td><td data-label="שיטה">משלוח</td><td data-label="סה״כ" class="num">‏349.90 ‏₪</td><td data-label="סטטוס"><span class="status st-new">חדשה</span></td></tr><tr><td data-label="מספר הזמנה"><a href="#" dir="ltr">CS-20261227-B3XR9T</a></td><td data-label="תאריך" class="tabular">27.12.2026</td><td data-label="לקוח/ה">אמיר חדד</td><td data-label="שיטה">איסוף</td><td data-label="סה״כ" class="num">‏199.80 ‏₪</td><td data-label="סטטוס"><span class="status st-ready">מוכנה לאיסוף</span></td></tr><tr><td data-label="מספר הזמנה"><a href="#" dir="ltr">CS-20261226-P8LW2C</a></td><td data-label="תאריך" class="tabular">26.12.2026</td><td data-label="לקוח/ה">סלמא ח׳ורי</td><td data-label="שיטה">משלוח</td><td data-label="סה״כ" class="num">‏529.70 ‏₪</td><td data-label="סטטוס"><span class="status st-shipped">נשלחה</span></td></tr></tbody>
+    </table>
+  </div>
+</div></div>
+  <div class="frame" dir="ltr" lang="en"><p class="frame-label" dir="ltr" lang="en">LTR · English</p><div class="admin">
+  <aside class="adm-side"><div class="adm-brand"><span class="wordmark"><bdi>Clothing Store</bdi></span><span class="adm-area">Admin</span></div>
+    <nav class="adm-nav" aria-label="Admin navigation"><ul><li><a href="#" aria-current="page">Orders</a></li><li><a href="#">Products</a></li><li><a href="#">Inventory</a></li></ul></nav></aside>
+  <div class="adm-main">
+    <div class="adm-top"><h3>Orders</h3><div class="adm-user"><span dir="ltr">admin@example.com</span><button class="btn btn-secondary btn-sm" type="button">Sign out</button></div></div>
+    <form class="adm-filters" onsubmit="return false">
+      <div class="field"><label for="st-10">Status</label><select class="control" id="st-10"><option>Any</option><option>New</option><option>Ready for pickup</option><option>Shipped</option></select></div>
+      <div class="field"><label for="on-11">Order number</label><input class="control" id="on-11" dir="ltr" placeholder="CS-…"></div>
+      <button class="btn btn-primary" type="submit">Apply filters</button>
+      <button class="btn-link" type="button">Clear</button>
+    </form>
+    <p class="adm-count">Orders found: 3</p>
+    <table class="adm-table"><caption class="vh">Orders</caption>
+      <thead><tr><th scope="col">Order number</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Method</th><th scope="col" class="num">Total</th><th scope="col">Status</th></tr></thead>
+      <tbody><tr><td data-label="Order number"><a href="#" dir="ltr">CS-20261228-K7Q2MD</a></td><td data-label="Date" class="tabular">28/12/2026</td><td data-label="Customer">Noa Cohen</td><td data-label="Method">Delivery</td><td data-label="Total" class="num">₪349.90</td><td data-label="Status"><span class="status st-new">New</span></td></tr><tr><td data-label="Order number"><a href="#" dir="ltr">CS-20261227-B3XR9T</a></td><td data-label="Date" class="tabular">27/12/2026</td><td data-label="Customer">Amir Haddad</td><td data-label="Method">Pickup</td><td data-label="Total" class="num">₪199.80</td><td data-label="Status"><span class="status st-ready">Ready for pickup</span></td></tr><tr><td data-label="Order number"><a href="#" dir="ltr">CS-20261226-P8LW2C</a></td><td data-label="Date" class="tabular">26/12/2026</td><td data-label="Customer">Salma Khoury</td><td data-label="Method">Delivery</td><td data-label="Total" class="num">₪529.70</td><td data-label="Status"><span class="status st-shipped">Shipped</span></td></tr></tbody>
+    </table>
+  </div>
+</div></div>
+</section>
+
+<section class="sec" id="screen" aria-labelledby="h-screen">
+  <h2 id="h-screen">Sample storefront screen: Home page (editorial hero, department index, new-in grid)</h2>
+  <p class="lead">Imagery is CSS placeholder only. Product names, prices and counts are sample content, not catalog data.</p>
+  <div class="frame" dir="rtl" lang="he"><p class="frame-label" dir="ltr" lang="en">RTL · Hebrew (default)</p><header class="site-header"><div class="hdr-row">
+  <a class="wordmark" href="#"><bdi>Clothing Store</bdi></a>
+  <nav class="dept-nav" aria-label="ראשי"><ul><li><a href="#" aria-current="page">נשים</a></li><li><a href="#">גברים</a></li><li><a href="#">ילדים</a></li><li><a href="#">נעליים</a></li><li><a href="#">אקססוריז</a></li></ul></nav>
+  <div class="hdr-utils">
+    <div class="hdr-lang"><label class="vh" for="lang-12">שפה</label>
+    <select class="control lang-select" id="lang-12"><option lang="he" selected>עברית</option><option lang="ar">العربية</option><option lang="en">English</option></select></div>
+    <a class="util-link account" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg><span class="util-text">החשבון שלי</span></a>
+    <a class="util-link cart" href="#" aria-label="עגלה, 2 פריטים"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="util-text" aria-hidden="true">עגלה</span><span class="count" aria-hidden="true">2</span></a>
+  </div>
+</div></header><div class="frame-body"><div class="screen d2-home">
+  <section class="hero">
+    <div class="hero-img ph ph-women" role="img" aria-label="תמונה לדוגמה"></div>
+    <div class="hero-copy">
+      <p class="kicker">קולקציית סתיו</p>
+      <h3 class="hero-title">שכבות רכות לימים קרירים</h3>
+      <p class="hero-text">סריגים, מעילים קלים וגזרות נקיות לכל המשפחה.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#">לקולקציה</a><a class="btn-link" href="#">כל החדשים<svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+  <nav class="dept-index" aria-label="קניה לפי מחלקה"><ol><li><a href="#"><span class="idx" aria-hidden="true">01</span><span>נשים</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">02</span><span>גברים</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">03</span><span>ילדים</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">04</span><span>נעליים</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">05</span><span>אקססוריז</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li></ol></nav>
+  <section class="newin">
+    <div class="sec-head"><h3>חדש באתר</h3><a class="btn-link" href="#">כל החדשים<svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    <div class="grid grid-3"><article class="card">
+  <div class="card-img ph ph-women" role="img" aria-label="תמונה לדוגמה"></div><span class="badge badge-new">חדש</span>
+  <h4 class="card-name"><a href="#">חולצת טי כותנה</a></h4>
+  <p class="card-price"><span class="price">‏79.90 ‏₪</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-men" role="img" aria-label="תמונה לדוגמה"></div>
+  <h4 class="card-name"><a href="#">ג׳ינס בגזרה ישרה</a></h4>
+  <p class="card-price"><span class="price">‏249.90 ‏₪</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-women" role="img" aria-label="תמונה לדוגמה"></div>
+  <h4 class="card-name"><a href="#">שמלת מידי</a></h4>
+  <p class="card-price"><span class="price-now"><span class="vh">מחיר מבצע: </span>‏149.90 ‏₪</span> <s class="price-was"><span class="vh">מחיר מקורי: </span>‏199.90 ‏₪</s></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-kids" role="img" aria-label="תמונה לדוגמה"></div><span class="badge badge-new">חדש</span>
+  <h4 class="card-name"><a href="#">סווטשירט ילדים</a></h4>
+  <p class="card-price"><span class="price">‏119.90 ‏₪</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-shoes" role="img" aria-label="תמונה לדוגמה"></div>
+  <h4 class="card-name"><a href="#">סניקרס עור</a></h4>
+  <p class="card-price"><span class="price">‏349.90 ‏₪</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-accessories" role="img" aria-label="תמונה לדוגמה"></div>
+  <h4 class="card-name"><a href="#">תיק צד</a></h4>
+  <p class="card-price"><span class="price">‏159.90 ‏₪</span></p>
+  
+</article></div>
+  </section>
+  <section class="band inverse">
+    <h3>מוצאים את המידה</h3><p>מידות גוף ומידות בגד לכל פריט, כשהמידע זמין.</p>
+    <a class="btn btn-on-inverse" href="#">למדריך המידות</a>
+  </section>
+</div></div></div>
+  <div class="frame" dir="ltr" lang="en"><p class="frame-label" dir="ltr" lang="en">LTR · English</p><header class="site-header"><div class="hdr-row">
+  <a class="wordmark" href="#"><bdi>Clothing Store</bdi></a>
+  <nav class="dept-nav" aria-label="Main"><ul><li><a href="#" aria-current="page">Women</a></li><li><a href="#">Men</a></li><li><a href="#">Kids</a></li><li><a href="#">Shoes</a></li><li><a href="#">Accessories</a></li></ul></nav>
+  <div class="hdr-utils">
+    <div class="hdr-lang"><label class="vh" for="lang-13">Language</label>
+    <select class="control lang-select" id="lang-13"><option lang="he">עברית</option><option lang="ar">العربية</option><option lang="en" selected>English</option></select></div>
+    <a class="util-link account" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg><span class="util-text">My account</span></a>
+    <a class="util-link cart" href="#" aria-label="Cart, 2 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="util-text" aria-hidden="true">Cart</span><span class="count" aria-hidden="true">2</span></a>
+  </div>
+</div></header><div class="frame-body"><div class="screen d2-home">
+  <section class="hero">
+    <div class="hero-img ph ph-women" role="img" aria-label="Sample image"></div>
+    <div class="hero-copy">
+      <p class="kicker">Autumn collection</p>
+      <h3 class="hero-title">Soft layers for cooler days</h3>
+      <p class="hero-text">Knitwear, light coats and clean cuts for the whole family.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#">Shop the collection</a><a class="btn-link" href="#">All new in<svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+  <nav class="dept-index" aria-label="Shop by department"><ol><li><a href="#"><span class="idx" aria-hidden="true">01</span><span>Women</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">02</span><span>Men</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">03</span><span>Kids</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">04</span><span>Shoes</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li><li><a href="#"><span class="idx" aria-hidden="true">05</span><span>Accessories</span><svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li></ol></nav>
+  <section class="newin">
+    <div class="sec-head"><h3>New in</h3><a class="btn-link" href="#">All new in<svg class="ic ic-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    <div class="grid grid-3"><article class="card">
+  <div class="card-img ph ph-women" role="img" aria-label="Sample image"></div><span class="badge badge-new">New</span>
+  <h4 class="card-name"><a href="#">Cotton T-shirt</a></h4>
+  <p class="card-price"><span class="price">₪79.90</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-men" role="img" aria-label="Sample image"></div>
+  <h4 class="card-name"><a href="#">Straight-leg jeans</a></h4>
+  <p class="card-price"><span class="price">₪249.90</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-women" role="img" aria-label="Sample image"></div>
+  <h4 class="card-name"><a href="#">Midi dress</a></h4>
+  <p class="card-price"><span class="price-now"><span class="vh">Sale price: </span>₪149.90</span> <s class="price-was"><span class="vh">Original price: </span>₪199.90</s></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-kids" role="img" aria-label="Sample image"></div><span class="badge badge-new">New</span>
+  <h4 class="card-name"><a href="#">Kids' sweatshirt</a></h4>
+  <p class="card-price"><span class="price">₪119.90</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-shoes" role="img" aria-label="Sample image"></div>
+  <h4 class="card-name"><a href="#">Leather sneakers</a></h4>
+  <p class="card-price"><span class="price">₪349.90</span></p>
+  
+</article><article class="card">
+  <div class="card-img ph ph-accessories" role="img" aria-label="Sample image"></div>
+  <h4 class="card-name"><a href="#">Crossbody bag</a></h4>
+  <p class="card-price"><span class="price">₪159.90</span></p>
+  
+</article></div>
+  </section>
+  <section class="band inverse">
+    <h3>Find your size</h3><p>Body and garment measurements for every item where we have them.</p>
+    <a class="btn btn-on-inverse" href="#">Open the size guide</a>
+  </section>
+</div></div></div>
+</section>
+
+<section class="sec" id="fit" aria-labelledby="h-fit">
+  <h2 id="h-fit">Fit for this store, and risks</h2>
+  <div class="procon"><div class="panel"><h3>Advantages</h3><ul><li>Highest perceived quality and brand desirability; most distinctive of the three.</li><li>Classic serifs exist in all three scripts, so the editorial voice works natively in Hebrew and Arabic.</li><li>Leaves room for seasonal campaign color to come from photography.</li></ul></div><div class="panel"><h3>Disadvantages and risks</h3><ul><li>Depends heavily on professional, art-directed photography that does not exist yet: placeholders will look empty.</li><li>Four font families, heaviest payload (≈214 KB), more QA for mixed-script lines.</li><li>Lower density means more scrolling for a five-department catalog; less room for promotions.</li></ul></div></div>
+  <p class="note">Compare with the other two boards in this folder and the README. Pending owner approval: nothing on this board is final.</p>
+</section>
+</div>
+<script>
+// Motion demo only: replays the cart-count bump when a primary "add" button is pressed.
+document.querySelectorAll('.comp .btn-primary:not([disabled])').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.cart').forEach(function(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')})})})
+</script>
+</body>
+</html>

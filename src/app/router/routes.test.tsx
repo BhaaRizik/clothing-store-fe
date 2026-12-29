@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { ThemeProvider } from 'styled-components'
@@ -13,6 +13,7 @@ import { getProductDetails } from '@/features/product-details/api/productDetails
 import { theme } from '@/shared/theme/theme'
 import { CART_ID, makeCart, makeCartItem } from '@/test/cart'
 import { countH1, ils, makeCategory, notFound } from '@/test/fixtures'
+import { footerNav, mainContent, siteHeader } from '@/test/layout'
 import { makeProducts, productPage } from '@/test/products'
 import { createRoutes } from './routes'
 
@@ -58,14 +59,17 @@ describe('app routes', () => {
     renderApp('/')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Welcome to Clothing Store' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Clothing Store' })).toHaveAttribute('href', '/')
-    const nav = screen.getByRole('navigation', { name: 'Main' })
-    expect(nav).toContainElement(screen.getByRole('link', { name: 'Categories' }))
-    expect(nav).toContainElement(screen.getByRole('link', { name: 'Cart' }))
+    const header = siteHeader()
+    expect(header.getByRole('link', { name: 'Clothing Store' })).toHaveAttribute('href', '/')
+    // The header lists the departments from the API (here: one category) instead of the "Categories" fallback.
+    const nav = within(screen.getByRole('navigation', { name: 'Main' }))
+    expect(await nav.findByRole('link', { name: 'Women' })).toHaveAttribute('href', '/categories/women')
+    expect(header.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/cart')
     expect(getCart).not.toHaveBeenCalled()
-    expect(await screen.findByRole('link', { name: 'Women' })).toHaveAttribute('href', '/categories/women')
-    expect(await screen.findByRole('link', { name: 'Product 1' })).toHaveAttribute('href', '/products/product-1')
-    expect(screen.getByRole('link', { name: 'View all categories' })).toHaveAttribute('href', '/categories')
+    const main = mainContent()
+    expect(await main.findByRole('link', { name: 'Women' })).toHaveAttribute('href', '/categories/women')
+    expect(await main.findByRole('link', { name: 'Product 1' })).toHaveAttribute('href', '/products/product-1')
+    expect(main.getByRole('link', { name: 'View all categories' })).toHaveAttribute('href', '/categories')
     expect(countH1()).toBe(1)
   })
 
@@ -74,8 +78,12 @@ describe('app routes', () => {
     renderApp('/categories')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Shop by category' })).toBeInTheDocument()
-    expect(await screen.findByRole('link', { name: 'Women' })).toHaveAttribute('href', '/categories/women')
-    expect(screen.getByRole('link', { name: 'Categories' })).toHaveAttribute('aria-current', 'page')
+    expect(await mainContent().findByRole('link', { name: 'Women' })).toHaveAttribute(
+      'href',
+      '/categories/women',
+    )
+    const footer = footerNav()
+    expect(footer.getByRole('link', { name: 'All categories' })).toHaveAttribute('aria-current', 'page')
     expect(countH1()).toBe(1)
   })
 
@@ -127,7 +135,7 @@ describe('app routes', () => {
     vi.mocked(getProductDetails).mockResolvedValue(productDetails)
     const { router, user } = renderApp('/categories')
 
-    await user.click(await screen.findByRole('link', { name: 'Women' }))
+    await user.click(await within(await screen.findByRole('main')).findByRole('link', { name: 'Women' }))
     await user.click(await screen.findByRole('link', { name: 'Product 1' }))
 
     expect(await screen.findByRole('link', { name: 'Back to Women' })).toBeInTheDocument()

@@ -5,6 +5,10 @@ import { defineConfig } from 'vitest/config'
 // https://vite.dev/config/ · https://vitest.dev/config/
 export default defineConfig({
   plugins: [react()],
+  build: {
+    // Fonts are always separate files: an inlined (base64) font would load on every page, defeating unicode-range.
+    assetsInlineLimit: (filePath) => (filePath.endsWith('.woff2') ? false : undefined),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

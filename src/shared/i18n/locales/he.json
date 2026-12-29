@@ -9,7 +9,13 @@
     "skipToContent": "דילוג לתוכן",
     "mainNavigation": "ראשי",
     "categories": "קטגוריות",
-    "copyright": "© {{year}} $t(brand.name)"
+    "copyright": "© {{year}} $t(brand.name)",
+    "footerNavigation": "ניווט בתחתית העמוד",
+    "footer": {
+      "shop": "קניות",
+      "allCategories": "כל הקטגוריות",
+      "account": "החשבון שלי"
+    }
   },
   "languageSwitcher": {
     "label": "שפה"

@@ -1,21 +1,19 @@
 import { useId, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
+import { Select as FieldSelect } from '@/shared/components/ui/FormField'
 import { VisuallyHidden } from '@/shared/components/ui/VisuallyHidden'
 import { isLanguage, LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from '@/shared/i18n/language'
 import { useLanguage } from '@/shared/i18n/useLanguage'
 
-const Select = styled.select`
-  min-height: 44px;
+/** Compact header select: 44px touch target and the small text size (components.md §1.7). */
+const Select = styled(FieldSelect)`
+  width: auto;
   max-width: 100%;
+  min-height: ${({ theme }) => theme.layout.touchTarget};
   padding-block: 0;
-  padding-inline: ${({ theme }) => theme.space.xs};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.md};
-  background: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.text};
-  font: inherit;
-  cursor: pointer;
+  padding-inline: ${({ theme }) => `${theme.space.sm} ${theme.space.xl}`};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
 `
 
 /**

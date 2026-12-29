@@ -9,7 +9,13 @@
     "skipToContent": "Skip to content",
     "mainNavigation": "Main",
     "categories": "Categories",
-    "copyright": "© {{year}} $t(brand.name)"
+    "copyright": "© {{year}} $t(brand.name)",
+    "footerNavigation": "Footer",
+    "footer": {
+      "shop": "Shop",
+      "allCategories": "All categories",
+      "account": "My account"
+    }
   },
   "languageSwitcher": {
     "label": "Language"

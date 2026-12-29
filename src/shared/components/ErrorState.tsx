@@ -21,12 +21,13 @@ export function ErrorState({ title, description, error, onRetry, actions, titleA
   return (
     <StateMessage
       role="alert"
+      tone="error"
       title={title ?? copy.title}
       description={description ?? copy.description}
       titleAs={titleAs}
       actions={
         <>
-          <Button onClick={onRetry}>{t('actions.tryAgain')}</Button>
+          <Button variant="primary" onClick={onRetry}>{t('actions.tryAgain')}</Button>
           {actions}
         </>
       }

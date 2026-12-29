@@ -25,7 +25,7 @@ for (const copy of ALL_LANGUAGES) {
       await expectUsableHeader(page, copy)
       await expectResponsivePage(page)
 
-      await page.getByRole('banner').getByRole('link', { name: copy.categoriesNav, exact: true }).click()
+      await page.getByRole('contentinfo').getByRole('link', { name: copy.allCategories, exact: true }).click()
       await expect(page).toHaveURL(/\/categories$/)
       await expect(page.getByRole('heading', { level: 1, name: copy.categoriesTitle })).toBeVisible()
       await expect(main.getByRole('link', { name: women, exact: true })).toBeVisible()
